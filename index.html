@@ -1,23 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hex Forge 4.3</title>
 <style>
 /* =====================================================================
-   海克斯构筑助手 0.9
-   样式表已整体重写：删除 0.8 中重复/互相覆盖的 .hero-grid / .hero /
-   .portrait / .hero b / .enemy-grid 规则，左右英雄卡片只保留一套标准。
+   娴峰厠鏂瀯绛戝姪鎵?0.9
+   鏍峰紡琛ㄥ凡鏁翠綋閲嶅啓锛氬垹闄?0.8 涓噸澶?浜掔浉瑕嗙洊鐨?.hero-grid / .hero /
+   .portrait / .hero b / .enemy-grid 瑙勫垯锛屽乏鍙宠嫳闆勫崱鐗囧彧淇濈暀涓€濂楁爣鍑嗐€?
    ===================================================================== */
 :root{
   --bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263651;--text:#edf3ff;
   --muted:#9aabc5;--gold:#e8bd67;--cyan:#6ed7e8;--green:#75d6a4;
-  /* 选人卡片唯一尺寸来源：改这四个值即可整体缩放两侧卡片 */
+  /* 閫変汉鍗＄墖鍞竴灏哄鏉ユ簮锛氭敼杩欏洓涓€煎嵆鍙暣浣撶缉鏀句袱渚у崱鐗?*/
   --card-h:44px;
   --card-gap:6px;
   --card-portrait:26px;
   --card-name:11px;
-  --card-rows:3;                      /* 固定三排可视 */
+  --card-rows:3;                      /* 鍥哄畾涓夋帓鍙 */
   --grid-h:calc(var(--card-h) * var(--card-rows) + var(--card-gap) * (var(--card-rows) - 1));
 }
 *{box-sizing:border-box}
@@ -41,30 +41,30 @@ p{margin:5px 0}
 .intro{margin-bottom:10px}
 .intro .muted,.intro .small{font-size:12px}
 
-/* ---------- 通用面板 ---------- */
+/* ---------- 閫氱敤闈㈡澘 ---------- */
 .panel{min-width:0;background:rgba(17,26,43,.95);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 12px 35px #0002}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;min-height:24px}
 .count{font-size:12px;color:var(--muted);white-space:nowrap}
 
-/* ---------- 输入框 ---------- */
+/* ---------- 杈撳叆妗?---------- */
 input.search,input.field{display:block;width:100%;background:#0d1525;border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none}
 .search,.field{padding:11px 13px;margin:12px 0}
 .search:focus,.field:focus{border-color:var(--cyan)}
 
 /* =====================================================================
-   选人页：左右两个面板完全对称
+   閫変汉椤碉細宸﹀彸涓や釜闈㈡澘瀹屽叏瀵圭О
    ===================================================================== */
 .selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 .selection-panel{margin:0;padding:14px;display:flex;flex-direction:column}
 .selection-panel .panel-head{margin-bottom:8px}
 
-/* 两侧搜索框：同一高度、同一字号、同一内边距 */
+/* 涓や晶鎼滅储妗嗭細鍚屼竴楂樺害銆佸悓涓€瀛楀彿銆佸悓涓€鍐呰竟璺?*/
 .selection-search{height:34px;padding:0 11px;margin:0 0 8px;font-size:12px;line-height:32px;border-radius:9px}
 
-/* 两侧说明行：同一高度，保证列表起始线对齐 */
+/* 涓や晶璇存槑琛岋細鍚屼竴楂樺害锛屼繚璇佸垪琛ㄨ捣濮嬬嚎瀵归綈 */
 .panel-status{height:32px;margin:0 0 8px;font-size:11px;line-height:16px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 
-/* ---------- 唯一的英雄网格（左右共用） ---------- */
+/* ---------- 鍞竴鐨勮嫳闆勭綉鏍硷紙宸﹀彸鍏辩敤锛?---------- */
 .hero-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -81,7 +81,7 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 .hero-grid::-webkit-scrollbar-thumb{background:#2c3d59;border-radius:3px}
 .hero-grid::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- 唯一的英雄卡片（左右共用，点击事件决定作用） ---------- */
+/* ---------- 鍞竴鐨勮嫳闆勫崱鐗囷紙宸﹀彸鍏辩敤锛岀偣鍑讳簨浠跺喅瀹氫綔鐢級 ---------- */
 .hero-card{
   appearance:none;width:100%;min-width:0;height:var(--card-h);min-height:var(--card-h);
   display:flex;align-items:center;gap:5px;
@@ -93,26 +93,26 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 .hero-card img{width:var(--card-portrait);height:var(--card-portrait);flex:none;object-fit:cover;border-radius:5px;border:1px solid #45617d;background:#17283d}
 .hero-card b{flex:1 1 auto;min-width:0;display:block;font-size:var(--card-name);font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-card:hover{border-color:var(--gold);background:#142033}
-/* 选中态：主英雄与对手英雄使用完全相同的颜色与描边 */
+/* 閫変腑鎬侊細涓昏嫳闆勪笌瀵规墜鑻遍泟浣跨敤瀹屽叏鐩稿悓鐨勯鑹蹭笌鎻忚竟 */
 .hero-card.selected{border-color:var(--gold);background:#2a2113;box-shadow:inset 0 0 0 1px #e8bd6733}
-/* 不可点（已选 / 已满 5 位） */
+/* 涓嶅彲鐐癸紙宸查€?/ 宸叉弧 5 浣嶏級 */
 .hero-card:disabled{opacity:.34;cursor:not-allowed;border-color:#2a3c58;background:#101b2d;box-shadow:none}
-/* 已选中的卡片即使 disabled 也保持完整金色描边，视觉与主英雄一致 */
+/* 宸查€変腑鐨勫崱鐗囧嵆浣?disabled 涔熶繚鎸佸畬鏁撮噾鑹叉弿杈癸紝瑙嗚涓庝富鑻遍泟涓€鑷?*/
 .hero-card.selected:disabled{opacity:1;cursor:default;border-color:var(--gold);background:#2a2113;box-shadow:inset 0 0 0 1px #e8bd6733}
 
-/* ---------- 标签 ---------- */
+/* ---------- 鏍囩 ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #31435e;background:#18263c;border-radius:7px;padding:3px 6px;font-size:11px;line-height:1.3;max-width:100%}
 .chip img{width:20px;height:20px;flex:none;object-fit:cover;border-radius:4px}
 .chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip button{background:none;border:0;color:#f3a4a5;padding:0 1px;font-size:14px;line-height:1}
 
-/* 两侧已选/提示行：固定高度，面板总高因此完全一致 */
+/* 涓や晶宸查€?鎻愮ず琛岋細鍥哄畾楂樺害锛岄潰鏉挎€婚珮鍥犳瀹屽叏涓€鑷?*/
 .panel-footer{height:38px;margin:0;margin-top:8px;padding-top:7px;border-top:1px solid #1f2d44;display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;overflow-y:auto}
 .panel-footer::-webkit-scrollbar{width:5px}
 .panel-footer::-webkit-scrollbar-thumb{background:#2c3d59;border-radius:3px}
 
-/* ---------- 按钮 ---------- */
+/* ---------- 鎸夐挳 ---------- */
 .btn{border:1px solid var(--line);background:#1b2a42;color:var(--text);padding:9px 13px;border-radius:10px}
 .btn.primary{background:linear-gradient(120deg,#b98a3d,#e6c16f);border:0;color:#17120a;font-weight:800}
 .btn.ghost{background:transparent}
@@ -122,7 +122,7 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 .hero-actions .actions{margin:0;align-items:center}
 #heroChoiceStatus{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ---------- 构筑页 ---------- */
+/* ---------- 鏋勭瓚椤?---------- */
 .headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .selected-hero{display:flex;align-items:center;gap:12px}
 .selected-hero img,.selected-hero .portrait{width:52px;height:52px;flex:none;object-fit:cover;border-radius:10px;border:1px solid #45617d;background:#17283d}
@@ -170,7 +170,7 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 .loading{padding:16px;color:var(--cyan);background:#0e1727;border-radius:10px}
 .footnote{font-size:11px;color:#7e8da5;margin-top:12px}
 
-/* ---------- 响应式：只调整排列，不改卡片尺寸 ---------- */
+/* ---------- 鍝嶅簲寮忥細鍙皟鏁存帓鍒楋紝涓嶆敼鍗＄墖灏哄 ---------- */
 @media(max-width:760px){
   .selection-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .selection-panel{padding:12px}
@@ -197,7 +197,7 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
   .band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* 1.2：乐队独立页、中心推荐、市场计时与实际选项流程 */
+/* 1.2锛氫箰闃熺嫭绔嬮〉銆佷腑蹇冩帹鑽愩€佸競鍦鸿鏃朵笌瀹為檯閫夐」娴佺▼ */
 .band-grid-page{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .band-grid-page .band-option{min-height:116px;align-items:center;text-align:center;gap:9px;padding:12px}
 .band-symbol{width:58px;height:58px;display:block;object-fit:contain;filter:drop-shadow(0 5px 10px #0006)}
@@ -271,8 +271,8 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 .compact-details{border:1px solid #293d58;border-radius:9px;background:#0d1727;margin-top:6px}
 .compact-details summary{cursor:pointer;list-style:none;padding:8px 9px;font-size:11px;color:#b8c9de;display:flex;justify-content:space-between;gap:8px}
 .compact-details summary::-webkit-details-marker{display:none}
-.compact-details summary:after{content:'＋';color:#8ea5c2}
-.compact-details[open] summary:after{content:'−'}
+.compact-details summary:after{content:'锛?;color:#8ea5c2}
+.compact-details[open] summary:after{content:'鈭?}
 .compact-details .details-body{padding:0 9px 9px;font-size:11px;line-height:1.55;color:#aebfd5}
 .compact-details p{font-size:11px;line-height:1.5;margin:5px 0;color:#b8c9de}
 .compact-details ol{padding-left:18px;margin:5px 0}
@@ -295,7 +295,7 @@ input.search,input.field{display:block;width:100%;background:#0d1525;border:1px 
 }
 
 
-/* 2.0：推荐优先的清爽布局 */
+/* 2.0锛氭帹鑽愪紭鍏堢殑娓呯埥甯冨眬 */
 .v12-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .v12-layout>.live{order:0;position:static;top:auto;max-height:none;overflow:visible}
 .v12-layout>div{order:1;min-width:0}
@@ -477,7 +477,7 @@ input.search,input.field{background:#0d1724;border-color:#34465c;border-radius:8
 
 
 
-/* ---------- 候选推荐证据展示 ---------- */
+/* ---------- 鍊欓€夋帹鑽愯瘉鎹睍绀?---------- */
 .hexforge-priority-option{align-items:flex-start}
 .hf-evidence-option-body{min-width:0;display:flex;flex-direction:column;gap:4px;flex:1}
 .hf-evidence-chips{display:flex;flex-wrap:wrap;gap:4px}
@@ -1366,54 +1366,54 @@ input.search,input.field{color:#eff1ff!important}
 
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand">HEX <span>FORGE</span> / 海克斯构筑助手</div><div class="tag">游戏数据版本 · 动态构筑参考</div></header>
+<header class="top"><div class="brand">HEX <span>FORGE</span> / 娴峰厠鏂瀯绛戝姪鎵?/div><div class="tag">娓告垙鏁版嵁鐗堟湰 路 鍔ㄦ€佹瀯绛戝弬鑰?/div></header>
 <section id="heroPage" class="page active">
- <div class="intro"><div class="tag">第 1 步 · 选择英雄</div><h1>选择本局英雄</h1><div class="small">选择你本局使用的英雄，系统会根据英雄和本局已选内容动态更新建议。</div></div>
+ <div class="intro"><div class="tag">绗?1 姝?路 閫夋嫨鑻遍泟</div><h1>閫夋嫨鏈眬鑻遍泟</h1><div class="small">閫夋嫨浣犳湰灞€浣跨敤鐨勮嫳闆勶紝绯荤粺浼氭牴鎹嫳闆勫拰鏈眬宸查€夊唴瀹瑰姩鎬佹洿鏂板缓璁€?/div></div>
  <div class="selection-grid">
-  <!-- 左侧面板：结构与右侧完全一致 -->
+  <!-- 宸︿晶闈㈡澘锛氱粨鏋勪笌鍙充晶瀹屽叏涓€鑷?-->
   <div class="panel selection-panel">
-   <div class="panel-head"><h2>我的英雄</h2><span class="count" id="heroChoiceStatus">尚未选择</span></div>
-   <input id="heroSearch" class="search selection-search" placeholder="搜索英雄名或常用外号…" autocomplete="off">
-   <div id="loadState" class="panel-status">正在读取英雄…</div>
+   <div class="panel-head"><h2>鎴戠殑鑻遍泟</h2><span class="count" id="heroChoiceStatus">灏氭湭閫夋嫨</span></div>
+   <input id="heroSearch" class="search selection-search" placeholder="鎼滅储鑻遍泟鍚嶆垨甯哥敤澶栧彿鈥? autocomplete="off">
+   <div id="loadState" class="panel-status">姝ｅ湪璇诲彇鑻遍泟鈥?/div>
    <div id="heroGrid" class="hero-grid"></div>
-   <div id="heroStartSelected" class="chips panel-footer"><span class="empty">尚未选择主英雄</span></div>
+   <div id="heroStartSelected" class="chips panel-footer"><span class="empty">灏氭湭閫夋嫨涓昏嫳闆?/span></div>
   </div>
-  <!-- 右侧面板：结构与左侧完全一致 -->
+  <!-- 鍙充晶闈㈡澘锛氱粨鏋勪笌宸︿晶瀹屽叏涓€鑷?-->
   <div class="panel selection-panel">
-   <div class="panel-head"><h2>对手英雄</h2><span class="count" id="enemySummaryCount">0 / 5 · 选填</span></div>
-   <input id="enemySearchStart" class="search selection-search" placeholder="搜索对手英雄…" autocomplete="off">
-   <div id="enemyPanelStatus" class="panel-status">最多可选 5 位 · 点击卡片加入</div>
+   <div class="panel-head"><h2>瀵规墜鑻遍泟</h2><span class="count" id="enemySummaryCount">0 / 5 路 閫夊～</span></div>
+   <input id="enemySearchStart" class="search selection-search" placeholder="鎼滅储瀵规墜鑻遍泟鈥? autocomplete="off">
+   <div id="enemyPanelStatus" class="panel-status">鏈€澶氬彲閫?5 浣?路 鐐瑰嚮鍗＄墖鍔犲叆</div>
    <div id="enemyStartCatalog" class="hero-grid"></div>
-   <div id="enemyStartSelected" class="chips panel-footer"><span class="empty">未填写对手阵容</span></div>
+   <div id="enemyStartSelected" class="chips panel-footer"><span class="empty">鏈～鍐欏鎵嬮樀瀹?/span></div>
   </div>
  </div>
- <div class="hero-actions"><div class="actions"><span class="small" id="heroChoiceHint">选择主英雄后即可继续</span><button class="btn primary" id="continueBuild" disabled>选择乐队 →</button></div></div>
- <p class="footnote">左右列表均固定显示三排（44px 卡片），超出后各自在列表内部滚动；调整窗口宽度时两侧卡片尺寸始终一致。</p>
+ <div class="hero-actions"><div class="actions"><span class="small" id="heroChoiceHint">閫夋嫨涓昏嫳闆勫悗鍗冲彲缁х画</span><button class="btn primary" id="continueBuild" disabled>閫夋嫨涔愰槦 鈫?/button></div></div>
+ <p class="footnote">宸﹀彸鍒楄〃鍧囧浐瀹氭樉绀轰笁鎺掞紙44px 鍗＄墖锛夛紝瓒呭嚭鍚庡悇鑷湪鍒楄〃鍐呴儴婊氬姩锛涜皟鏁寸獥鍙ｅ搴︽椂涓や晶鍗＄墖灏哄濮嬬粓涓€鑷淬€?/p>
 </section>
 <section id="bandPage" class="page">
- <div class="intro"><div class="tag">第 2 步 · 本局乐队</div><h1>选择本局乐队</h1><div class="small">选择本局实际出现的乐队后，系统开始记录本局市场时间。</div></div>
+ <div class="intro"><div class="tag">绗?2 姝?路 鏈眬涔愰槦</div><h1>閫夋嫨鏈眬涔愰槦</h1><div class="small">閫夋嫨鏈眬瀹為檯鍑虹幇鐨勪箰闃熷悗锛岀郴缁熷紑濮嬭褰曟湰灞€甯傚満鏃堕棿銆?/div></div>
  <div id="bandGrid" class="band-grid band-grid-page"></div>
- <div class="band-selected-row"><span id="bandSelectedLabel" class="small">请选择本局乐队</span><button class="btn primary" id="continueBand" disabled>进入对局 →</button></div>
+ <div class="band-selected-row"><span id="bandSelectedLabel" class="small">璇烽€夋嫨鏈眬涔愰槦</span><button class="btn primary" id="continueBand" disabled>杩涘叆瀵瑰眬 鈫?/button></div>
 </section>
 <section id="buildPage" class="page">
- <div class="headrow"><div class="selected-hero"><img id="heroAvatar" class="portrait" alt=""><div><div class="small">当前英雄</div><b id="heroName"></b></div></div><div id="matchTimer" class="match-timer" hidden>本局计时 <b>00:00</b></div><button class="btn ghost" id="changeHero">更换英雄</button></div>
+ <div class="headrow"><div class="selected-hero"><img id="heroAvatar" class="portrait" alt=""><div><div class="small">褰撳墠鑻遍泟</div><b id="heroName"></b></div></div><div id="matchTimer" class="match-timer" hidden>鏈眬璁℃椂 <b>00:00</b></div><button class="btn ghost" id="changeHero">鏇存崲鑻遍泟</button></div>
  <div class="guide-panel panel" id="guidedFlow" aria-live="polite"></div>
- <div class="layout v12-layout"><aside class="panel live v12-live"><div class="panel-head"><h2>当前参考构筑</h2><span class="live-status">● 实时更新</span></div><div class="live-intro">根据当前英雄、乐队和已选海克斯更新联动提示；只有存在可靠装备联动证据时，才调整装备路线。</div><div id="analysis"><div class="empty">正在载入数据…</div></div><div class="footnote" id="dataMeta">数据版本载入中…</div></aside><div>
-  <div class="panel workflow-panel"><div class="panel-head"><div class="workflow-title"><h2>本轮操作</h2><span>跟着下面三步完成选择，不需要提前填写后面的轮次</span></div><span id="hexCount" class="count">0 / 4</span></div>
+ <div class="layout v12-layout"><aside class="panel live v12-live"><div class="panel-head"><h2>褰撳墠鍙傝€冩瀯绛?/h2><span class="live-status">鈼?瀹炴椂鏇存柊</span></div><div class="live-intro">鏍规嵁褰撳墠鑻遍泟銆佷箰闃熷拰宸查€夋捣鍏嬫柉鏇存柊鑱斿姩鎻愮ず锛涘彧鏈夊瓨鍦ㄥ彲闈犺澶囪仈鍔ㄨ瘉鎹椂锛屾墠璋冩暣瑁呭璺嚎銆?/div><div id="analysis"><div class="empty">姝ｅ湪杞藉叆鏁版嵁鈥?/div></div><div class="footnote" id="dataMeta">鏁版嵁鐗堟湰杞藉叆涓€?/div></aside><div>
+  <div class="panel workflow-panel"><div class="panel-head"><div class="workflow-title"><h2>鏈疆鎿嶄綔</h2><span>璺熺潃涓嬮潰涓夋瀹屾垚閫夋嫨锛屼笉闇€瑕佹彁鍓嶅～鍐欏悗闈㈢殑杞</span></div><span id="hexCount" class="count">0 / 4</span></div>
    <div id="hexSelected" class="chips"></div><div id="hexStep"></div>
-   <div class="catalog-help" id="poolNotice">先从强化图鉴中录入本轮游戏实际出现的 3 张海克斯；确认后，系统只在这 3 张中排序推荐。不要录入未刷出的强化。</div>
-   <div class="offer-box"><div class="panel-head"><h3 id="offerBoxTitle">第 1 步 · 录入实际选项</h3><span class="count" id="offerCount" title="Candidate augment entries (0-3)">0 / 3</span></div><div id="offerSelected" class="chips"><span class="empty">尚未录入选项</span></div><button class="btn primary" id="confirmOffers" disabled>第 2 步：确认选项并查看推荐</button></div>
+   <div class="catalog-help" id="poolNotice">鍏堜粠寮哄寲鍥鹃壌涓綍鍏ユ湰杞父鎴忓疄闄呭嚭鐜扮殑 3 寮犳捣鍏嬫柉锛涚‘璁ゅ悗锛岀郴缁熷彧鍦ㄨ繖 3 寮犱腑鎺掑簭鎺ㄨ崘銆備笉瑕佸綍鍏ユ湭鍒峰嚭鐨勫己鍖栥€?/div>
+   <div class="offer-box"><div class="panel-head"><h3 id="offerBoxTitle">绗?1 姝?路 褰曞叆瀹為檯閫夐」</h3><span class="count" id="offerCount" title="Candidate augment entries (0-3)">0 / 3</span></div><div id="offerSelected" class="chips"><span class="empty">灏氭湭褰曞叆閫夐」</span></div><button class="btn primary" id="confirmOffers" disabled>绗?2 姝ワ細纭閫夐」骞舵煡鐪嬫帹鑽?/button></div>
    <div id="offerRanking"></div>
    <div id="tierFilters" class="tier-filters">
-    <button class="btn active" data-tier="all">全部阶层</button>
-    <button class="btn" data-tier="silver">白银</button>
-    <button class="btn" data-tier="gold">黄金</button>
-    <button class="btn" data-tier="prismatic">棱彩</button>
+    <button class="btn active" data-tier="all">鍏ㄩ儴闃跺眰</button>
+    <button class="btn" data-tier="silver">鐧介摱</button>
+    <button class="btn" data-tier="gold">榛勯噾</button>
+    <button class="btn" data-tier="prismatic">妫卞僵</button>
    </div>
    <div class="hf-picker-search"><input id="hexSearch" class="field" placeholder="?????????" autocomplete="off"><button type="button" class="btn ghost" id="toggleHexBrowse">&#27983;&#35272;&#20840;&#37096;&#24378;&#21270;</button></div>
    <div id="hexCatalog" class="catalog"></div>
   </div>
-  <div class="actions"><button class="btn ghost" id="backHero">← 返回英雄选择</button><button class="btn primary" id="resetBuild">清空本次填写</button></div>
+  <div class="actions"><button class="btn ghost" id="backHero">鈫?杩斿洖鑻遍泟閫夋嫨</button><button class="btn primary" id="resetBuild">娓呯┖鏈濉啓</button></div>
  </div>
 </div>
 </section>
@@ -1426,9 +1426,9 @@ const AUGMENT_URL='';
 const MAYHEM_ITEM_URL='';
 const MAYHEM_ICON_ROOT='https://pub-2322c7068eed43b08bc0dddf6528d1e2.r2.dev/v1/items/icons/';
 const aliasMap={
- '提莫':['提百万','蘑菇','迅捷斥候'],'符文法师':['瑞兹','Ryze','流瑞','流浪法师'],'蛮族之王':['蛮王'],'熔岩巨兽':['石头人','墨菲特'],
- '诺克萨斯之手':['诺手','断头台'],'盲僧':['李青','瞎子'],'德玛西亚之力':['盖伦'],
- '暗夜猎手':['VN'],'疾风剑豪':['亚索'],'赏金猎人':['女枪','好运姐'],'圣枪游侠':['卢锡安','奥巴马'],'符文法师':['瑞兹','Ryze','流瑞','流浪法师'],'诡术妖姬':['妖姬','乐芙兰'],'影流之主':['劫'],'刀锋舞者':['刀妹','艾瑞莉娅'],'无双剑姬':['剑姬'],'暗黑元首':['辛德拉'],'虚空之女':['卡莎'],'暴走萝莉':['金克丝'],'皮城女警':['女警'],'蒸汽机器人':['机器人','布里茨'],'曙光女神':['日女','蕾欧娜'],'魂锁典狱长':['锤石'],'探险家':['EZ','伊泽瑞尔'],'寒冰射手':['寒冰','艾希'],'德玛西亚皇子':['皇子','嘉文'],'狂野女猎手':['豹女','奈德丽'],'机械先驱':['三只手','维克托'],'沙漠皇帝':['沙皇','阿兹尔'],'盲僧':['李青','瞎子'],'虚空掠夺者':['螳螂','卡兹克'],'生化魔人':['扎克'],'潮汐海灵':['小鱼人','菲兹'],'九尾妖狐':['狐狸','阿狸'],'爆破鬼才':['炸弹人','吉格斯'],'麦林炮手':['小炮','崔丝塔娜'],'大发明家':['大头','黑默丁格'],'远古巫灵':['泽拉斯'],'英勇投弹手':['飞机','库奇'],'复仇之矛':['滑板鞋','卡莉丝塔'],'惩戒之箭':['韦鲁斯'],'虚空行者':['卡萨丁'],'猩红收割者':['吸血鬼','弗拉基米尔'],'蛮族之王':['蛮王'],'熔岩巨兽':['石头人','墨菲特']
+ '鎻愯帿':['鎻愮櫨涓?,'铇戣弴','杩呮嵎鏂ュ€?],'绗︽枃娉曞笀':['鐟炲吂','Ryze','娴佺憺','娴佹氮娉曞笀'],'铔棌涔嬬帇':['铔帇'],'鐔斿博宸ㄥ吔':['鐭冲ご浜?,'澧ㄨ彶鐗?],
+ '璇哄厠钀ㄦ柉涔嬫墜':['璇烘墜','鏂ご鍙?],'鐩插儳':['鏉庨潚','鐬庡瓙'],'寰风帥瑗夸簹涔嬪姏':['鐩栦鸡'],
+ '鏆楀鐚庢墜':['VN'],'鐤鹃鍓戣豹':['浜氱储'],'璧忛噾鐚庝汉':['濂虫灙','濂借繍濮?],'鍦ｆ灙娓镐緺':['鍗㈤敗瀹?,'濂ュ反椹?],'绗︽枃娉曞笀':['鐟炲吂','Ryze','娴佺憺','娴佹氮娉曞笀'],'璇℃湳濡栧К':['濡栧К','涔愯姍鍏?],'褰辨祦涔嬩富':['鍔?],'鍒€閿嬭垶鑰?:['鍒€濡?,'鑹剧憺鑾夊▍'],'鏃犲弻鍓戝К':['鍓戝К'],'鏆楅粦鍏冮':['杈涘痉鎷?],'铏氱┖涔嬪コ':['鍗¤帋'],'鏆磋蛋钀濊帀':['閲戝厠涓?],'鐨煄濂宠':['濂宠'],'钂告苯鏈哄櫒浜?:['鏈哄櫒浜?,'甯冮噷鑼?],'鏇欏厜濂崇':['鏃ュコ','钑炬濞?],'榄傞攣鍏哥嫳闀?:['閿ょ煶'],'鎺㈤櫓瀹?:['EZ','浼婃辰鐟炲皵'],'瀵掑啺灏勬墜':['瀵掑啺','鑹惧笇'],'寰风帥瑗夸簹鐨囧瓙':['鐨囧瓙','鍢夋枃'],'鐙傞噹濂崇寧鎵?:['璞瑰コ','濂堝痉涓?],'鏈烘鍏堥┍':['涓夊彧鎵?,'缁村厠鎵?],'娌欐紶鐨囧笣':['娌欑殗','闃垮吂灏?],'鐩插儳':['鏉庨潚','鐬庡瓙'],'铏氱┖鎺犲ず鑰?:['铻宠瀭','鍗″吂鍏?],'鐢熷寲榄斾汉':['鎵庡厠'],'娼睈娴风伒':['灏忛奔浜?,'鑿插吂'],'涔濆熬濡栫嫄':['鐙愮嫺','闃跨嫺'],'鐖嗙牬楝兼墠':['鐐稿脊浜?,'鍚夋牸鏂?],'楹︽灄鐐墜':['灏忕偖','宕斾笣濉斿'],'澶у彂鏄庡':['澶уご','榛戦粯涓佹牸'],'杩滃彜宸伒':['娉芥媺鏂?],'鑻卞媷鎶曞脊鎵?:['椋炴満','搴撳'],'澶嶄粐涔嬬煕':['婊戞澘闉?,'鍗¤帀涓濆'],'鎯╂垝涔嬬':['闊﹂瞾鏂?],'铏氱┖琛岃€?:['鍗¤惃涓?],'鐚╃孩鏀跺壊鑰?:['鍚歌楝?,'寮楁媺鍩虹背灏?],'铔棌涔嬬帇':['铔帇'],'鐔斿博宸ㄥ吔':['鐭冲ご浜?,'澧ㄨ彶鐗?]
 };
 let dataPackage=null;
 
@@ -1481,14 +1481,14 @@ function hexRoundLimit(){return BASE_HEX_ROUNDS+extraHexRounds;}
 function normalHexRoundCount(){return selectedHex.filter(x=>!x?.extraGranted).length;}
 function offerChoiceLimit(){return selectedBand?.id==='maestro'?4:3;}
 const bands=[
- {id:'kda',name:'K/DA',desc:'收集4张K/DA卡牌，获得额外一次强化符文选择',effect:'集齐4张卡片即可获得一个额外的强化符文。'},
- {id:'heartsteel',name:'心之钢',desc:'部分强化符文会附带成员专属贴纸加成',effect:'心之钢成员有几率为强化符文贴上贴纸；选择带贴纸的强化符文即可获得该成员的专属加成。'},
- {id:'truedamage',name:'真实伤害',desc:'多杀、终结连杀和摧毁防御塔可掉落锻造器',effect:'多杀、终结连杀以及摧毁防御塔会激励小兵，为你的队伍掉落锻造器。'},
- {id:'pentakill',name:'五杀乐队',desc:'开局强化一个基础技能，18级再强化一个',effect:'强化一个基础技能；达到18级时，再强化另一个技能，甚至可以是终极技能。'},
- {id:'spacegroove',name:'太空律动',desc:'在迪斯科灯球下起舞，为所有人获得金币',effect:'跳舞直到迪斯科灯球落下，为每个人提供1000金币。'},
- {id:'cafecuties',name:'咖啡甜心',desc:'治疗圣物获得额外治疗与移动速度效果',effect:'治疗圣物光环额外回复已损失生命值，并提供持续衰减的移动速度加成。'},
- {id:'bees',name:'小蜜蜂乐队',desc:'收集蜂蜜，同时躲避飞行的小蜜蜂',effect:'蜂蜜和蜜蜂会周期性地飞越地图；收集蜂蜜可获得金币和治疗，被蜜蜂蜇到会受到最大生命值伤害。'},
- {id:'commandline',name:'命令行',desc:'每轮第一次刷新会提高刷出强化符文的稀有度',effect:'每轮强化符文选择中的第一次刷新，还会提升被刷出强化符文的稀有度。'},{"id": "superfans", "name": "\u8d85\u7ea7\u7c89\u4e1d", "desc": "\u7b49\u7ea7\u4e0a\u9650\u63d0\u5347\u81f321\u7ea7\uff0c\u8fbe\u523021\u7ea7\u83b7\u5f97\u989d\u5916\u4e00\u8f6e\u5f3a\u5316\u7b26\u6587", "effect": "\u6240\u6709\u73a9\u5bb6\u7684\u7b49\u7ea7\u4e0a\u9650\u63d0\u5347\u81f321\u7ea7\uff0c\u8fbe\u523021\u7ea7\u540e\u89e6\u53d1\u989d\u5916\u4e00\u8f6e\u5f3a\u5316\u7b26\u6587\u9009\u62e9\u3002", "rule": "level-21-extra-round", "tip": "\u8fbe\u523021\u7ea7\u540e\uff0c\u5728\u5bf9\u5c40\u9875\u9762\u70b9\u51fb\u201c\u8bb0\u5f55\u989d\u5916\u8f6e\u6b21\u201d\u3002"},{"id": "arcade", "name": "\u8857\u673a\u4e50\u961f", "desc": "\u901a\u8fc7\u53c2\u4e0e\u51fb\u6740\u6536\u96c6\u4ee3\u5e01\uff0c\u9635\u4ea1\u65f6\u6d88\u80174\u679a\u4ee3\u5e01\u590d\u6d3b", "effect": "\u53c2\u4e0e\u51fb\u6740\u6536\u96c6\u4ee3\u5e01\uff1b\u9635\u4ea1\u65f6\u53ef\u6d88\u80174\u679a\u4ee3\u5e01\u590d\u6d3b\u3002", "rule": "revive", "tip": "\u7559\u610f\u4ee3\u5e01\u6570\u91cf\uff0c\u9700\u8981\u590d\u6d3b\u65f6\u6d88\u80174\u679a\u3002"},{"id": "debonair", "name": "\u6267\u4e8b\u4e50\u961f\u00b7\u52ab", "desc": "\u9009\u62e9\u5f3a\u5316\u7b26\u6587\u65f6\u83b7\u5f97\u989d\u5916\u91d1\u5e01", "effect": "\u9009\u62e9\u5f3a\u5316\u7b26\u6587\u4f1a\u989d\u5916\u83b7\u5f97\u91d1\u5e01\u3002", "rule": "augment-gold", "tip": "\u628a\u989d\u5916\u91d1\u5e01\u8ba1\u5165\u672c\u8f6e\u88c5\u5907\u8d2d\u4e70\u8282\u594f\u3002"},{"id": "laillusion", "name": "\u5f7c\u5cb8\u7075\u82b1", "desc": "\u53cb\u519b\u9635\u4ea1\u540e\u7559\u4e0b\u8721\u70db\uff0c\u62fe\u53d6\u540e\u4e3a\u9644\u8fd1\u961f\u53cb\u63d0\u4f9b\u62a4\u76fe", "effect": "\u53cb\u519b\u9635\u4ea1\u65f6\u6389\u843d\u8721\u70db\uff1b\u62fe\u53d6\u540e\u4e3a\u81ea\u5df1\u548c\u9644\u8fd1\u961f\u53cb\u63d0\u4f9b\u62a4\u76fe\u3002", "rule": "candle-shield", "tip": "\u961f\u53cb\u9635\u4ea1\u540e\u7559\u610f\u8721\u70db\uff0c\u9760\u8fd1\u62fe\u53d6\u4e3a\u56e2\u961f\u8865\u5145\u62a4\u76fe\u3002"},{"id": "maestro", "name": "\u97f3\u4e50\u5927\u5e08\u00b7\u70ec", "desc": "\u6bcf\u8f6e\u4ece4\u4e2a\u5f3a\u5316\u7b26\u6587\u5019\u9009\u4e2d\u9009\u62e9", "effect": "\u6bcf\u8f6e\u5f3a\u5316\u7b26\u6587\u9009\u62e9\u4f1a\u63d0\u4f9b4\u4e2a\u5019\u9009\uff0c\u6bd4\u5e38\u89c4\u4e09\u9009\u4e00\u591a\u4e00\u4e2a\u3002", "rule": "four-offers", "tip": "\u6bcf\u8f6e\u5f55\u51654\u4e2a\u5b9e\u9645\u51fa\u73b0\u7684\u5019\u9009\uff0c\u7b2c4\u4e2a\u5f55\u5165\u540e\u81ea\u52a8\u751f\u6210\u63a8\u8350\u3002"}
+ {id:'kda',name:'K/DA',desc:'鏀堕泦4寮燢/DA鍗＄墝锛岃幏寰楅澶栦竴娆″己鍖栫鏂囬€夋嫨',effect:'闆嗛綈4寮犲崱鐗囧嵆鍙幏寰椾竴涓澶栫殑寮哄寲绗︽枃銆?},
+ {id:'heartsteel',name:'蹇冧箣閽?,desc:'閮ㄥ垎寮哄寲绗︽枃浼氶檮甯︽垚鍛樹笓灞炶创绾稿姞鎴?,effect:'蹇冧箣閽㈡垚鍛樻湁鍑犵巼涓哄己鍖栫鏂囪创涓婅创绾革紱閫夋嫨甯﹁创绾哥殑寮哄寲绗︽枃鍗冲彲鑾峰緱璇ユ垚鍛樼殑涓撳睘鍔犳垚銆?},
+ {id:'truedamage',name:'鐪熷疄浼ゅ',desc:'澶氭潃銆佺粓缁撹繛鏉€鍜屾懅姣侀槻寰″鍙帀钀介敾閫犲櫒',effect:'澶氭潃銆佺粓缁撹繛鏉€浠ュ強鎽ф瘉闃插尽濉斾細婵€鍔卞皬鍏碉紝涓轰綘鐨勯槦浼嶆帀钀介敾閫犲櫒銆?},
+ {id:'pentakill',name:'浜旀潃涔愰槦',desc:'寮€灞€寮哄寲涓€涓熀纭€鎶€鑳斤紝18绾у啀寮哄寲涓€涓?,effect:'寮哄寲涓€涓熀纭€鎶€鑳斤紱杈惧埌18绾ф椂锛屽啀寮哄寲鍙︿竴涓妧鑳斤紝鐢氳嚦鍙互鏄粓鏋佹妧鑳姐€?},
+ {id:'spacegroove',name:'澶┖寰嬪姩',desc:'鍦ㄨ开鏂鐏悆涓嬭捣鑸烇紝涓烘墍鏈変汉鑾峰緱閲戝竵',effect:'璺宠垶鐩村埌杩柉绉戠伅鐞冭惤涓嬶紝涓烘瘡涓汉鎻愪緵1000閲戝竵銆?},
+ {id:'cafecuties',name:'鍜栧暋鐢滃績',desc:'娌荤枟鍦ｇ墿鑾峰緱棰濆娌荤枟涓庣Щ鍔ㄩ€熷害鏁堟灉',effect:'娌荤枟鍦ｇ墿鍏夌幆棰濆鍥炲宸叉崯澶辩敓鍛藉€硷紝骞舵彁渚涙寔缁“鍑忕殑绉诲姩閫熷害鍔犳垚銆?},
+ {id:'bees',name:'灏忚湝铚備箰闃?,desc:'鏀堕泦铚傝湝锛屽悓鏃惰翰閬块琛岀殑灏忚湝铚?,effect:'铚傝湝鍜岃湝铚備細鍛ㄦ湡鎬у湴椋炶秺鍦板浘锛涙敹闆嗚渹铚滃彲鑾峰緱閲戝竵鍜屾不鐤楋紝琚湝铚傝渿鍒颁細鍙楀埌鏈€澶х敓鍛藉€间激瀹炽€?},
+ {id:'commandline',name:'鍛戒护琛?,desc:'姣忚疆绗竴娆″埛鏂颁細鎻愰珮鍒峰嚭寮哄寲绗︽枃鐨勭█鏈夊害',effect:'姣忚疆寮哄寲绗︽枃閫夋嫨涓殑绗竴娆″埛鏂帮紝杩樹細鎻愬崌琚埛鍑哄己鍖栫鏂囩殑绋€鏈夊害銆?},{"id": "superfans", "name": "\u8d85\u7ea7\u7c89\u4e1d", "desc": "\u7b49\u7ea7\u4e0a\u9650\u63d0\u5347\u81f321\u7ea7\uff0c\u8fbe\u523021\u7ea7\u83b7\u5f97\u989d\u5916\u4e00\u8f6e\u5f3a\u5316\u7b26\u6587", "effect": "\u6240\u6709\u73a9\u5bb6\u7684\u7b49\u7ea7\u4e0a\u9650\u63d0\u5347\u81f321\u7ea7\uff0c\u8fbe\u523021\u7ea7\u540e\u89e6\u53d1\u989d\u5916\u4e00\u8f6e\u5f3a\u5316\u7b26\u6587\u9009\u62e9\u3002", "rule": "level-21-extra-round", "tip": "\u8fbe\u523021\u7ea7\u540e\uff0c\u5728\u5bf9\u5c40\u9875\u9762\u70b9\u51fb\u201c\u8bb0\u5f55\u989d\u5916\u8f6e\u6b21\u201d\u3002"},{"id": "arcade", "name": "\u8857\u673a\u4e50\u961f", "desc": "\u901a\u8fc7\u53c2\u4e0e\u51fb\u6740\u6536\u96c6\u4ee3\u5e01\uff0c\u9635\u4ea1\u65f6\u6d88\u80174\u679a\u4ee3\u5e01\u590d\u6d3b", "effect": "\u53c2\u4e0e\u51fb\u6740\u6536\u96c6\u4ee3\u5e01\uff1b\u9635\u4ea1\u65f6\u53ef\u6d88\u80174\u679a\u4ee3\u5e01\u590d\u6d3b\u3002", "rule": "revive", "tip": "\u7559\u610f\u4ee3\u5e01\u6570\u91cf\uff0c\u9700\u8981\u590d\u6d3b\u65f6\u6d88\u80174\u679a\u3002"},{"id": "debonair", "name": "\u6267\u4e8b\u4e50\u961f\u00b7\u52ab", "desc": "\u9009\u62e9\u5f3a\u5316\u7b26\u6587\u65f6\u83b7\u5f97\u989d\u5916\u91d1\u5e01", "effect": "\u9009\u62e9\u5f3a\u5316\u7b26\u6587\u4f1a\u989d\u5916\u83b7\u5f97\u91d1\u5e01\u3002", "rule": "augment-gold", "tip": "\u628a\u989d\u5916\u91d1\u5e01\u8ba1\u5165\u672c\u8f6e\u88c5\u5907\u8d2d\u4e70\u8282\u594f\u3002"},{"id": "laillusion", "name": "\u5f7c\u5cb8\u7075\u82b1", "desc": "\u53cb\u519b\u9635\u4ea1\u540e\u7559\u4e0b\u8721\u70db\uff0c\u62fe\u53d6\u540e\u4e3a\u9644\u8fd1\u961f\u53cb\u63d0\u4f9b\u62a4\u76fe", "effect": "\u53cb\u519b\u9635\u4ea1\u65f6\u6389\u843d\u8721\u70db\uff1b\u62fe\u53d6\u540e\u4e3a\u81ea\u5df1\u548c\u9644\u8fd1\u961f\u53cb\u63d0\u4f9b\u62a4\u76fe\u3002", "rule": "candle-shield", "tip": "\u961f\u53cb\u9635\u4ea1\u540e\u7559\u610f\u8721\u70db\uff0c\u9760\u8fd1\u62fe\u53d6\u4e3a\u56e2\u961f\u8865\u5145\u62a4\u76fe\u3002"},{"id": "maestro", "name": "\u97f3\u4e50\u5927\u5e08\u00b7\u70ec", "desc": "\u6bcf\u8f6e\u4ece4\u4e2a\u5f3a\u5316\u7b26\u6587\u5019\u9009\u4e2d\u9009\u62e9", "effect": "\u6bcf\u8f6e\u5f3a\u5316\u7b26\u6587\u9009\u62e9\u4f1a\u63d0\u4f9b4\u4e2a\u5019\u9009\uff0c\u6bd4\u5e38\u89c4\u4e09\u9009\u4e00\u591a\u4e00\u4e2a\u3002", "rule": "four-offers", "tip": "\u6bcf\u8f6e\u5f55\u51654\u4e2a\u5b9e\u9645\u51fa\u73b0\u7684\u5019\u9009\uff0c\u7b2c4\u4e2a\u5f55\u5165\u540e\u81ea\u52a8\u751f\u6210\u63a8\u8350\u3002"}
 ];
 const $=id=>document.getElementById(id);
 function estimatePurchaseStageIndex(){
@@ -1517,12 +1517,12 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 function safeText(s){return String(s??'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ')}
 function img(src,alt='',fallback=''){const safe=String(src||'').replace(/"/g,'&quot;');const fb=String(fallback||'').replace(/"/g,'&quot;');return `<img src="${safe}" alt="${alt}" loading="lazy" data-fallback="${fb}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.style.opacity='.2';this.style.background='#263651'}">`}
 
-/* 唯一的英雄卡片构造器：左右两侧都调用它，只有点击回调不同 */
+/* 鍞竴鐨勮嫳闆勫崱鐗囨瀯閫犲櫒锛氬乏鍙充袱渚ч兘璋冪敤瀹冿紝鍙湁鐐瑰嚮鍥炶皟涓嶅悓 */
 function makeHeroCard(h,{selected=false,blocked=false,onclick=null}={}){
  const b=document.createElement('button');
  b.type='button';
  b.className='hero-card'+(selected?' selected':'');
- b.title=h.name+(h.title?' · '+h.title:'');
+ b.title=h.name+(h.title?' 路 '+h.title:'');
  b.innerHTML=img(h.icon,h.name)+`<b>${h.name}</b>`;
  b.disabled=!!blocked;
  if(onclick)b.onclick=onclick;
@@ -1531,12 +1531,12 @@ function makeHeroCard(h,{selected=false,blocked=false,onclick=null}={}){
 
 async function init(){
  try{
-  let response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'no-store'});
+  let response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'default'});
   if(!response.ok)throw new Error('Owner-only experiment data missing; public fallback is disabled.');
-  if(!response.ok)throw new Error('数据库数据包加载失败：HTTP '+response.status);
+  if(!response.ok)throw new Error('鏁版嵁搴撴暟鎹寘鍔犺浇澶辫触锛欻TTP '+response.status);
   dataPackage=await response.json();
   try{
-   const branchResponse=await fetch('./data/26.23/community-playstyle-branches.json',{cache:'no-store'});
+   const branchResponse=await fetch('./data/26.23/community-playstyle-branches.json',{cache:'default'});
    if(branchResponse.ok){
     const branchPackage=await branchResponse.json();
     dataPackage.community_playstyle_branches=Array.isArray(branchPackage.branches)?branchPackage.branches:[];
@@ -1544,7 +1544,7 @@ async function init(){
    }else dataPackage.community_playstyle_branches=[];
   }catch(branchLoadError){dataPackage.community_playstyle_branches=[];}
   try{
-   const roleGuideResponse=await fetch('./data/26.23/role-based-playstyle-guides.json',{cache:'no-store'});
+   const roleGuideResponse=await fetch('./data/26.23/role-based-playstyle-guides.json',{cache:'default'});
    if(roleGuideResponse.ok){
     const roleGuidePackage=await roleGuideResponse.json();
     const existingGuides=Array.isArray(dataPackage.community_build_guides)?dataPackage.community_build_guides:[];
@@ -1554,22 +1554,22 @@ async function init(){
     dataPackage.role_based_playstyle_guide_meta=roleGuidePackage.summary||{};
    }
   }catch(roleGuideLoadError){}
-  if(!['2.6','2.7'].includes(String(dataPackage.schema_version)))throw new Error('数据包版本不兼容：'+dataPackage.schema_version+'（当前网页需要 2.5）');
+  if(!['2.6','2.7'].includes(String(dataPackage.schema_version)))throw new Error('鏁版嵁鍖呯増鏈笉鍏煎锛?+dataPackage.schema_version+'锛堝綋鍓嶇綉椤甸渶瑕?2.5锛?);
   heroes=(dataPackage.champions||[]).map(c=>({id:c.champion_key,name:c.name,title:'',icon:c.image,aliases:c.aliases||[],abilities:c.abilities||[]}));
   items=(dataPackage.items||[]).map(x=>({id:String(x.item_id),slug:x.external_key,name:x.name,englishName:x.name_en,description:getSafeItemDescription(x),image:x.image,price:Number(x.cost)||0,category:'mayhem',tags:[]}));
-  augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:a.name||a.name_en||a.external_key||'\u672a\u77e5\u6d77\u514b\u65af',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'效果数值待核实，暂不展示未核实的描述。',image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
-  $('loadState').textContent='数据库已连接 · '+heroes.length+' 位英雄 · '+augments.length+' 个海克斯';
-  $('loadState').title='SQLite → JSON 数据包：版本 '+dataPackage.schema_version+'；游戏版本 '+dataPackage.game_patch+'；'+items.length+' 件装备；'+dataPackage.builds.length+' 条构筑记录；补充玩法候选 '+(dataPackage.community_playstyle_branches||[]).length+' 条。';
+  augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:a.name||a.name_en||a.external_key||'\u672a\u77e5\u6d77\u514b\u65af',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'鏁堟灉鏁板€煎緟鏍稿疄锛屾殏涓嶅睍绀烘湭鏍稿疄鐨勬弿杩般€?,image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
+  $('loadState').textContent='鏁版嵁搴撳凡杩炴帴 路 '+heroes.length+' 浣嶈嫳闆?路 '+augments.length+' 涓捣鍏嬫柉';
+  $('loadState').title='SQLite 鈫?JSON 鏁版嵁鍖咃細鐗堟湰 '+dataPackage.schema_version+'锛涙父鎴忕増鏈?'+dataPackage.game_patch+'锛?+items.length+' 浠惰澶囷紱'+dataPackage.builds.length+' 鏉℃瀯绛戣褰曪紱琛ュ厖鐜╂硶鍊欓€?'+(dataPackage.community_playstyle_branches||[]).length+' 鏉°€?;
   $('dataMeta').innerHTML='?????<b>'+dataPackage.game_patch+'</b>??????<b>'+dataPackage.statistics_through+'</b>????????'+new Date(dataPackage.generated_at).toLocaleString('zh-CN')+'?????????????????????';
   renderHeroes();
  }catch(e){
-  $('loadState').textContent='数据库连接失败：'+e.message;
+  $('loadState').textContent='鏁版嵁搴撹繛鎺ュけ璐ワ細'+e.message;
   $('loadState').title=$('loadState').textContent;
-  $('dataMeta').textContent='请使用文件夹内的“启动HexForge网站.bat”打开网站；不要直接双击 HTML。';
+  $('dataMeta').textContent='璇蜂娇鐢ㄦ枃浠跺す鍐呯殑鈥滃惎鍔℉exForge缃戠珯.bat鈥濇墦寮€缃戠珯锛涗笉瑕佺洿鎺ュ弻鍑?HTML銆?;
  }
 }
-function normalizeSearch(v){return String(v||'').toLocaleLowerCase().replace(/[\s·・_-]/g,'').replace(/[　]/g,'');}
-function heroSearchValues(h){return [h.name,h.id,h.title,...(h.aliases||[]),...(h.id==='Ryze'?['瑞兹','流瑞','流浪法师','符文法师','ryze']:[])].map(normalizeSearch).filter(Boolean);}
+function normalizeSearch(v){return String(v||'').toLocaleLowerCase().replace(/[\s路銉籣-]/g,'').replace(/[銆€]/g,'');}
+function heroSearchValues(h){return [h.name,h.id,h.title,...(h.aliases||[]),...(h.id==='Ryze'?['鐟炲吂','娴佺憺','娴佹氮娉曞笀','绗︽枃娉曞笀','ryze']:[])].map(normalizeSearch).filter(Boolean);}
 function heroMatches(h,q){const query=normalizeSearch(q);if(!query)return true;const exactExists=heroes.some(x=>heroSearchValues(x).some(v=>v===query));const values=heroSearchValues(h);return exactExists?values.some(v=>v===query):values.some(v=>v.includes(query));}
 function renderHeroes(q=''){
  const grid=$('heroGrid');
@@ -1581,16 +1581,16 @@ function renderHeroes(q=''){
    onclick:()=>chooseHero(h)
   }));
  });
- if(!list.length&&heroes.length)grid.innerHTML='<div class="empty">没有找到对应英雄。</div>';
+ if(!list.length&&heroes.length)grid.innerHTML='<div class="empty">娌℃湁鎵惧埌瀵瑰簲鑻遍泟銆?/div>';
 
- // 左侧“已选”行：与右侧对手行同一容器样式，保证面板等高
+ // 宸︿晶鈥滃凡閫夆€濊锛氫笌鍙充晶瀵规墜琛屽悓涓€瀹瑰櫒鏍峰紡锛屼繚璇侀潰鏉跨瓑楂?
  $('heroStartSelected').innerHTML=selectedHeroForStart
   ? `<span class="chip">${img(selectedHeroForStart.icon,selectedHeroForStart.name)}<span>${selectedHeroForStart.name}</span></span>`
-  : '<span class="empty">尚未选择主英雄</span>';
+  : '<span class="empty">灏氭湭閫夋嫨涓昏嫳闆?/span>';
 
- $('heroChoiceHint').textContent=selectedHeroForStart?`主英雄：${selectedHeroForStart.name}`:'选择主英雄后即可继续';
- $('heroChoiceStatus').textContent=selectedHeroForStart?`✓ ${selectedHeroForStart.name}`:'尚未选择';
- $('heroChoiceStatus').title=selectedHeroForStart?selectedHeroForStart.name:'尚未选择';
+ $('heroChoiceHint').textContent=selectedHeroForStart?`涓昏嫳闆勶細${selectedHeroForStart.name}`:'閫夋嫨涓昏嫳闆勫悗鍗冲彲缁х画';
+ $('heroChoiceStatus').textContent=selectedHeroForStart?`鉁?${selectedHeroForStart.name}`:'灏氭湭閫夋嫨';
+ $('heroChoiceStatus').title=selectedHeroForStart?selectedHeroForStart.name:'灏氭湭閫夋嫨';
  $('continueBuild').disabled=!selectedHeroForStart;
  renderStartEnemies();
 }
@@ -1618,14 +1618,14 @@ function renderStartEnemies(){
    }
   }));
  });
- if(!list.length)grid.innerHTML='<div class="empty">没有匹配的英雄。</div>';
+ if(!list.length)grid.innerHTML='<div class="empty">娌℃湁鍖归厤鐨勮嫳闆勩€?/div>';
 
- $('enemySummaryCount').textContent=`${selectedEnemies.length} / 5 · ${selectedEnemies.length?'已选':'选填'}`;
- $('enemyPanelStatus').textContent=full?'已选满 5 位，先点下方 × 删除再加':'最多可选 5 位 · 点击卡片加入';
+ $('enemySummaryCount').textContent=`${selectedEnemies.length} / 5 路 ${selectedEnemies.length?'宸查€?:'閫夊～'}`;
+ $('enemyPanelStatus').textContent=full?'宸查€夋弧 5 浣嶏紝鍏堢偣涓嬫柟 脳 鍒犻櫎鍐嶅姞':'鏈€澶氬彲閫?5 浣?路 鐐瑰嚮鍗＄墖鍔犲叆';
 
  $('enemyStartSelected').innerHTML=selectedEnemies.length
-  ? selectedEnemies.map((h,i)=>`<span class="chip">${img(h.icon,h.name)}<span>${h.name}</span><button data-i="${i}" aria-label="删除">×</button></span>`).join('')
-  : '<span class="empty">未填写对手阵容</span>';
+  ? selectedEnemies.map((h,i)=>`<span class="chip">${img(h.icon,h.name)}<span>${h.name}</span><button data-i="${i}" aria-label="鍒犻櫎">脳</button></span>`).join('')
+  : '<span class="empty">鏈～鍐欏鎵嬮樀瀹?/span>';
  $('enemyStartSelected').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   selectedEnemies.splice(+b.dataset.i,1);
   renderStartEnemies();
@@ -1639,7 +1639,7 @@ async function enterBuild(){
  renderBands();$('continueBand').disabled=true;showPage('bandPage');
 }
 function chips(el,arr,remove,kind){
- el.innerHTML=arr.length?arr.map((x,i)=>`<span class="chip">${kind==='hex'||kind==='item'?img(x.image,x.name,kind==='hex'?x.fallbackImage:''):''}<span>${x.extraGranted?'\u989d\u5916\u83b7\u5f97 \u00b7 ':''}${x.name}${x.chosenAbilitySlot?' \u00b7 '+x.chosenAbilitySlot:''}</span><button aria-label="删除" data-i="${i}">×</button></span>`).join(''):'<span class="empty">暂无选择</span>';
+ el.innerHTML=arr.length?arr.map((x,i)=>`<span class="chip">${kind==='hex'||kind==='item'?img(x.image,x.name,kind==='hex'?x.fallbackImage:''):''}<span>${x.extraGranted?'\u989d\u5916\u83b7\u5f97 \u00b7 ':''}${x.name}${x.chosenAbilitySlot?' \u00b7 '+x.chosenAbilitySlot:''}</span><button aria-label="鍒犻櫎" data-i="${i}">脳</button></span>`).join(''):'<span class="empty">鏆傛棤閫夋嫨</span>';
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>remove(+b.dataset.i));
 }
 function renderCatalog(el,arr,q,chosen,add,kind){
@@ -1648,16 +1648,16 @@ function renderCatalog(el,arr,q,chosen,add,kind){
   const b=document.createElement('button');b.className='pick';
   const eligibility=kind==='hex'?getAugmentEligibility(x,current):{status:'eligible'};
   b.disabled=chosen.some(y=>y.id===x.id)||eligibility.status==='ineligible';
-  let rarity=kind==='hex'?'<i class="rarity '+x.rarity+'">'+(x.rarity==='prismatic'?'棱彩':x.rarity==='gold'?'黄金':'白银')+'</i>':'';
+  let rarity=kind==='hex'?'<i class="rarity '+x.rarity+'">'+(x.rarity==='prismatic'?'妫卞僵':x.rarity==='gold'?'榛勯噾':'鐧介摱')+'</i>':'';
   if(eligibility.status==='ineligible'){
-   b.classList.add('is-ineligible');b.title=eligibility.reason||'不适用于当前英雄';
-   b.innerHTML=img(x.image,x.name,kind==='hex'?x.fallbackImage:'')+'<span>'+x.name+'</span><i class="eligibility-flag">不适用当前英雄</i>'+rarity;
+   b.classList.add('is-ineligible');b.title=eligibility.reason||'涓嶉€傜敤浜庡綋鍓嶈嫳闆?;
+   b.innerHTML=img(x.image,x.name,kind==='hex'?x.fallbackImage:'')+'<span>'+x.name+'</span><i class="eligibility-flag">涓嶉€傜敤褰撳墠鑻遍泟</i>'+rarity;
    el.append(b);return;
   }
-  b.innerHTML=img(x.image,x.name,kind==='hex'?x.fallbackImage:'')+'<span>'+(chosen.some(y=>y.id===x.id)?'✓ ':'＋ ')+x.name+'</span>'+rarity;
-  b.onclick=()=>{add(x);if(chosen.some(y=>y.id===x.id)){b.disabled=true;const label=b.querySelector('span');if(label)label.textContent='✓ '+x.name;}};el.append(b);
+  b.innerHTML=img(x.image,x.name,kind==='hex'?x.fallbackImage:'')+'<span>'+(chosen.some(y=>y.id===x.id)?'鉁?':'锛?')+x.name+'</span>'+rarity;
+  b.onclick=()=>{add(x);if(chosen.some(y=>y.id===x.id)){b.disabled=true;const label=b.querySelector('span');if(label)label.textContent='鉁?'+x.name;}};el.append(b);
  });
- if(!el.children.length)el.innerHTML='<div class="empty">没有匹配结果。</div>';
+ if(!el.children.length)el.innerHTML='<div class="empty">娌℃湁鍖归厤缁撴灉銆?/div>';
 }
 const bandMarks={"kda": "\ud83c\udfa4", "heartsteel": "\ud83d\udc97", "truedamage": "\ud83c\udfa7", "pentakill": "\ud83c\udfb8", "spacegroove": "\ud83d\udc83", "cafecuties": "\u2615", "bees": "\ud83d\udc1d", "commandline": "\ud83d\udcbb", "worlds": "\u2b50", "superfans": "\u2728", "arcade": "\ud83d\udd79", "debonair": "\ud83d\udc54", "laillusion": "\ud83d\udd6f", "maestro": "\ud83c\udfbc"};
 function renderBands(){
@@ -1665,7 +1665,7 @@ function renderBands(){
  $('bandGrid').querySelectorAll('[data-band]').forEach(btn=>btn.onclick=()=>{
   selectedBand=bands.find(b=>b.id===btn.dataset.band)||null;
   $('continueBand').disabled=false;
-  $('bandSelectedLabel').textContent=`已选择：${selectedBand.name}`;
+  $('bandSelectedLabel').textContent=`宸查€夋嫨锛?{selectedBand.name}`;
   renderBands();renderAnalysis();
  });
 }
@@ -1681,7 +1681,7 @@ function renderGuidedFlow(){
  const labels=['\u5f55\u5165\u672c\u8f6e\u9009\u9879','\u786e\u8ba4\u5e76\u67e5\u770b\u63a8\u8350','\u9009\u62e9\u4e00\u5f20\u6d77\u514b\u65af'];
  const extraButton='<button class="btn ghost" data-add-extra-augment>\u8bb0\u5f55\u989d\u5916\u83b7\u5f97\u7684\u6d77\u514b\u65af\uff08\u5982\u8d28\u53d8\uff1a\u6df7\u6c8c\uff09</button>';
  const message=phase==='done'?`<b>\u5f53\u524d\u5df2\u5b8c\u6210 ${limit} \u8f6e\u6b63\u5e38\u6d77\u514b\u65af\u9009\u62e9\u3002</b> \u5df2\u8bb0\u5f55 ${selectedHex.length} \u5f20\uff08\u5305\u542b\u989d\u5916\u83b7\u5f97\u9879\uff09\u3002\u4f60\u53ef\u4ee5\u68c0\u67e5\u672c\u5c40\u6784\u7b51\u4e0e\u88c5\u5907\u5efa\u8bae\u3002${['kda','superfans'].includes(selectedBand?.id)&&extraHexRounds<1?'<button class="btn ghost" data-add-extra-round>\u8bb0\u5f55\u5df2\u83b7\u5f97\u7684\u989d\u5916\u9009\u62e9\u8f6e\u6b21</button>':''}${extraButton}`
-  :phase==='variant'?`<b>\u8bf7\u9009\u62e9\u300c${pendingAugmentChoice.name}\u300d\u8981\u6307\u5b9a\u7684\u6280\u80fd。</b><div class="skill-choice-options">${['Q','W','E','R'].map(slot=>`<button class="btn ghost" data-ability-slot="${slot}">${slot}</button>`).join('')}</div><button class="btn ghost" data-cancel-pending-augment>\u53d6\u6d88</button>`
+  :phase==='variant'?`<b>\u8bf7\u9009\u62e9\u300c${pendingAugmentChoice.name}\u300d\u8981\u6307\u5b9a\u7684\u6280\u80fd銆?/b><div class="skill-choice-options">${['Q','W','E','R'].map(slot=>`<button class="btn ghost" data-ability-slot="${slot}">${slot}</button>`).join('')}</div><button class="btn ghost" data-cancel-pending-augment>\u53d6\u6d88</button>`
   :phase==='extra'?`<b>\u8bb0\u5f55\u989d\u5916\u83b7\u5f97\u7684\u6d77\u514b\u65af\uff1a</b>\u5728\u4e0b\u65b9\u641c\u7d22\u5e76\u6dfb\u52a0\u6e38\u620f\u5b9e\u9645\u53d1\u7ed9\u4f60\u7684\u6d77\u514b\u65af\u3002\u6bcf\u6dfb\u52a0\u4e00\u5f20\u90fd\u4f1a\u7acb\u5373\u7eb3\u5165\u672c\u5c40\u63a8\u8350\uff0c\u4e0d\u4f1a\u5360\u7528\u6b63\u5e38\u9009\u62e9\u8f6e\u6b21\u3002<button class="btn ghost" data-cancel-extra-augment>\u53d6\u6d88\u5f55\u5165</button>`
   :phase==='input'?`<b>\u7b2c ${round} \u8f6e\uff1a</b>\u5148\u628a\u6e38\u620f\u91cc\u5b9e\u9645\u51fa\u73b0\u7684 ${max} \u5f20\u6d77\u514b\u65af\u9010\u4e00\u6dfb\u52a0\u8fdb\u6765\u3002\u7cfb\u7edf\u4e0d\u4f1a\u66ff\u4f60\u731c\u9009\u9879\u3002${extraButton}`
   :phase==='confirm'?`<b>\u9009\u9879\u5df2\u5f55\u5165\u3002</b> \u8bf7\u786e\u8ba4\u540e\u67e5\u770b\u6392\u5e8f\uff1b\u5982\u679c\u5f55\u9519\u4e86\uff0c\u53ef\u4ee5\u5148\u5220\u9664\u518d\u8865\u5145\u3002${extraButton}`
@@ -1715,14 +1715,14 @@ function renderAll(){
 function renderOfferState(){
  const max=offerChoiceLimit(),done=normalHexRoundCount()>=hexRoundLimit();
  const blocked=currentOffers.filter(x=>getAugmentEligibility(x,current).status==='ineligible').length;
- $('offerCount').textContent=done?'本局已选满':String(currentOffers.length-blocked)+' / '+max;
- if(done)$('offerSelected').innerHTML='<span class="empty">本局海克斯已选满，无需继续录入候选。</span>';
+ $('offerCount').textContent=done?'鏈眬宸查€夋弧':String(currentOffers.length-blocked)+' / '+max;
+ if(done)$('offerSelected').innerHTML='<span class="empty">鏈眬娴峰厠鏂凡閫夋弧锛屾棤闇€缁х画褰曞叆鍊欓€夈€?/span>';
  else chips($('offerSelected'),currentOffers,i=>{currentOffers.splice(i,1);offersConfirmed=false;renderOfferState();renderAnalysis()},'hex');
  $('confirmOffers').disabled=currentOffers.length!==max||done||blocked>0;
  $('confirmOffers').style.display='none';
- $('confirmOffers').textContent='第 2 步：确认选项并查看推荐';
+ $('confirmOffers').textContent='绗?2 姝ワ細纭閫夐」骞舵煡鐪嬫帹鑽?;
  $('offerRanking').innerHTML=offersConfirmed&&!done?renderOfferRanking():'';
- $('offerBoxTitle').textContent=done?'本局海克斯已选满':offersConfirmed?'本轮已确认选项':'第 1 步 · 录入实际选项';
+ $('offerBoxTitle').textContent=done?'鏈眬娴峰厠鏂凡閫夋弧':offersConfirmed?'鏈疆宸茬‘璁ら€夐」':'绗?1 姝?路 褰曞叆瀹為檯閫夐」';
  renderGuidedFlow();
 }
 function renderOfferRanking(){
@@ -1738,8 +1738,8 @@ function renderOfferRanking(){
   return '<div class="recommend-row"><div class="recommend-main"><b>'+(x.tie?'\u5e76\u5217 \u00b7 '+esc(x.name):(i+1)+'. '+esc(x.name))+'</b><span>'+esc(x.reason)+'</span>'+routeText+'</div><button class="btn '+(i===0&&!x.tie?'primary':'')+' recommend-add" data-offer-id="'+esc(String(x.id))+'">\u9009\u62e9</button></div>';
  }).join('')+'<p class="small">'+note+'</p></div>';
 }
-function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return a?.name||a?.name_en||String(nameEn||'未知海克斯').replace(/_/g,' ');}
-function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:(rule?.rule_key||'特化构建');}
+function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return a?.name||a?.name_en||String(nameEn||'鏈煡娴峰厠鏂?).replace(/_/g,' ');}
+function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:(rule?.rule_key||'鐗瑰寲鏋勫缓');}
 function buildRulePriority(r){
  const all=(r.trigger_all_augment_keys||[]).length,any=(r.trigger_any_augment_keys||[]).length,none=(r.trigger_none_augment_keys||[]).length;
  // Evidence/status fields are deliberately neutral. Only trigger specificity and route structure affect ordering.
@@ -1936,7 +1936,7 @@ function getAugmentMechanismContext(augmentId,selectedAugmentIds){
  const rank=id=>{const rows=(idx.tagsByEntity.get('augment:'+Number(augmentId))||[]).filter(t=>Number(t.term_id)===id&&valid(t));return rows.some(t=>Number(t.patch_id)===Number(dataPackage?.active_patch_id))?1:0;};
  return {shared:[...candidate].filter(id=>selected.has(id)).sort((a,b)=>rank(b)-rank(a)).map(label).filter(Boolean).slice(0,4),added:[...candidate].filter(id=>!selected.has(id)).map(label).filter(Boolean).slice(0,4)};
 }
-function cleanEffectText(raw){return String(raw||'').replace(/<[^>]*>/g,' ').replace(/@([A-Za-z0-9_*]+)@/g,'数值待核实').replace(/required\s+number/ig,'数值待核实').replace(/\{\{SpellName\}\}/g,'相关技能').replace(/\{\{[^}]+\}\}/g,'相关条件待核实').replace(/\s+/g,' ').trim();}
+function cleanEffectText(raw){return String(raw||'').replace(/<[^>]*>/g,' ').replace(/@([A-Za-z0-9_*]+)@/g,'鏁板€煎緟鏍稿疄').replace(/required\s+number/ig,'鏁板€煎緟鏍稿疄').replace(/\{\{SpellName\}\}/g,'鐩稿叧鎶€鑳?).replace(/\{\{[^}]+\}\}/g,'鐩稿叧鏉′欢寰呮牳瀹?).replace(/\s+/g,' ').trim();}
 function getSafeAugmentEffectText(a){
  if(!a)return '';
  const id=Number(a.augment_id||a.dbId||0);
@@ -1957,7 +1957,7 @@ function getChampionRangeClass(champion){
  return overrides[key]||'unknown';
 }
 function getAugmentEligibility(augment,champion=current){
- if(!augment||!champion)return {status:'unknown',reason:'缺少英雄或强化资料'};
+ if(!augment||!champion)return {status:'unknown',reason:'缂哄皯鑻遍泟鎴栧己鍖栬祫鏂?};
  const dbId=Number(augment.dbId||augment.augment_id||0);
  const source=(dataPackage?.augments||[]).find(a=>Number(a.augment_id)===dbId||String(a.external_key||'')===String(augment.slug||augment.external_key||''));
  const text=[augment.effect_text_en,augment.description_en,source?.effect_text_en,source?.official_effect_text_en].filter(Boolean).join(' ').toLowerCase();
@@ -1966,8 +1966,8 @@ function getAugmentEligibility(augment,champion=current){
  else if(/only\s+available\s+(?:for|to)\s+melee\s+champions?/.test(text))required='melee';
  if(!required)return {status:'eligible'};
  const actual=getChampionRangeClass(champion);
- if(actual==='unknown')return {status:'unknown',required,reason:'当前英雄攻击距离分类资料不足，暂不能确认这张强化是否适用'};
- if(actual!==required)return {status:'ineligible',required,actual,reason:required==='ranged'?'该强化仅限远程英雄，当前英雄为近战英雄':'该强化仅限近战英雄，当前英雄为远程英雄'};
+ if(actual==='unknown')return {status:'unknown',required,reason:'褰撳墠鑻遍泟鏀诲嚮璺濈鍒嗙被璧勬枡涓嶈冻锛屾殏涓嶈兘纭杩欏紶寮哄寲鏄惁閫傜敤'};
+ if(actual!==required)return {status:'ineligible',required,actual,reason:required==='ranged'?'璇ュ己鍖栦粎闄愯繙绋嬭嫳闆勶紝褰撳墠鑻遍泟涓鸿繎鎴樿嫳闆?:'璇ュ己鍖栦粎闄愯繎鎴樿嫳闆勶紝褰撳墠鑻遍泟涓鸿繙绋嬭嫳闆?};
  return {status:'eligible',required,actual};
 }
 function getAugmentTriggerMechanismHint(augment,champion=current){
@@ -1976,11 +1976,11 @@ function getAugmentTriggerMechanismHint(augment,champion=current){
  if(!/immobilizing|grounding|\u5b9a\u8eab|\u7f1a\u5730/.test(text))return '';
  const abilities=(champion.abilities||[]).filter(ab=>/\bstun(?:ning)?\b|\broot(?:ed)?\b|\bsnare\b|immobiliz|ground|knock.?up|airborne|\u7981\u9522|\u5b9a\u8eab|\u7f1a\u5730|\u7729\u6655|\u51fb\u98de/i.test([ab.description_en||'',ab.description||'',ab.name_en||''].join(' ')));
  if(!abilities.length)return '';
- const slots=abilities.map(ab=>String(ab.slot||'技能')).join('、');
- return '机制匹配（推断）：'+slots+' 技能描述包含眩晕/定身效果，可对应强化的定身触发条件；这不是社区实测路线或胜率结论。';
+ const slots=abilities.map(ab=>String(ab.slot||'鎶€鑳?)).join('銆?);
+ return '鏈哄埗鍖归厤锛堟帹鏂級锛?+slots+' 鎶€鑳芥弿杩板寘鍚湬鏅?瀹氳韩鏁堟灉锛屽彲瀵瑰簲寮哄寲鐨勫畾韬Е鍙戞潯浠讹紱杩欎笉鏄ぞ鍖哄疄娴嬭矾绾挎垨鑳滅巼缁撹銆?;
 }
 function getSafeItemDescription(x){
- if(!x)return '装备效果待核实。';
+ if(!x)return '瑁呭鏁堟灉寰呮牳瀹炪€?;
  const id=Number(x.item_id||x.id||0);
  let raw='';
  if(id===201)raw=x.stats_text||x.official_description_zh||x.effect_text||'';
@@ -1988,10 +1988,10 @@ function getSafeItemDescription(x){
  else raw=x.official_plaintext_zh||x.official_description_zh||x.effect_text||x.stats_text||'';
  let text=cleanEffectText(raw);
  if([16,44,54,76,80,190,191,196].includes(id)){
-  text=text.replace(/(?<![0-9])0(?:\.0+)?(?=\s*(?:额外)?(?:%|秒|点|移动速度|攻击速度|治疗|护盾强度|生命值|魔法伤害|物理伤害))/g,'待核实').replace(/\(\s*0\s*\)/g,'(待核实)').replace(/自身0(?=\s*攻击特效)/g,'自身数值待核实');
-  text+=' 部分动态效果数值尚未解析，当前不作为精确数值依据。';
+  text=text.replace(/(?<![0-9])0(?:\.0+)?(?=\s*(?:棰濆)?(?:%|绉抾鐐箌绉诲姩閫熷害|鏀诲嚮閫熷害|娌荤枟|鎶ょ浘寮哄害|鐢熷懡鍊紎榄旀硶浼ゅ|鐗╃悊浼ゅ))/g,'寰呮牳瀹?).replace(/\(\s*0\s*\)/g,'(寰呮牳瀹?').replace(/鑷韩0(?=\s*鏀诲嚮鐗规晥)/g,'鑷韩鏁板€煎緟鏍稿疄');
+  text+=' 閮ㄥ垎鍔ㄦ€佹晥鏋滄暟鍊煎皻鏈В鏋愶紝褰撳墠涓嶄綔涓虹簿纭暟鍊间緷鎹€?;
  }
- if(!text)text='完整效果文本待核实；请勿将缺失数值理解为0。';
+ if(!text)text='瀹屾暣鏁堟灉鏂囨湰寰呮牳瀹烇紱璇峰嬁灏嗙己澶辨暟鍊肩悊瑙ｄ负0銆?;
  return text;
 }
 
@@ -2003,7 +2003,7 @@ function classifyAugmentEffects(augment){
  const text=[augment?.effect_text_en,officialText,augment?.effect_text,augment?.secondary_effect_text,augment?.mechanics_notes].filter(Boolean).join(' ').toLowerCase();
  const has=re=>re.test(text),tags=[];
  const add=(key,label)=>{if(!tags.some(x=>x.key===key))tags.push({key,label});};
- if(has(/execute|execution threshold|on takedown|on kill|kill a champion|champion kill/))add('kill_trigger','击杀与斩杀触发');
+ if(has(/execute|execution threshold|on takedown|on kill|kill a champion|champion kill/))add('kill_trigger','鍑绘潃涓庢柀鏉€瑙﹀彂');
  if(has(/gold|\bgp\b|shop|purchase|discount|anvil|reroll|money|coin|\u91d1\u5e01|\u5546\u5e97|\u8d2d\u4e70|\u6298\u6263|\u91cd\u968f/))add('economy','\u7ecf\u6d4e\u6536\u76ca');
  if(has(/on-hit|on hit|item effect|item proc|trigger(?:s|ed)? an item|item(?:s)? trigger|apply(?:ing|ies)? .*item|burn|sunfire|liandry|ravenous|titanic|upgrade.*(?:hourglass|armguard|witchcap)|\u88c5\u5907\u89e6\u53d1|\u653b\u51fb\u7279\u6548|\u89e6\u53d1.{0,12}\u88c5\u5907|\u88c5\u5907.{0,12}\u89e6\u53d1/))add('item_proc','\u88c5\u5907\u4e0e\u89e6\u53d1\u6548\u679c');
  if(has(/(?:your\s+)?(?:abilities|ability|spells|spell|skills|skill)\s+(?:now\s+)?(?:deal|apply|trigger|grant|restore|heal|slow|stun|cause|count as)|(?:ability|spell|skill)\s+(?:damage|effects?)\s+(?:is|are)?\s*(?:increased|enhanced|reduced)|(?:increased|enhanced|reduced)\s+(?:ability|spell|skill)\s+(?:damage|effects?)/))add('skill_enhance','\u6280\u80fd\u5f3a\u5316');
@@ -2158,7 +2158,7 @@ function rankCurrentOffers(){
    acc.armor+=(Number(st.FlatArmorMod)||0);
    acc.magic_resist+=(Number(st.FlatSpellBlockMod)||0);
    try{acc.itemTags.push(...(JSON.parse(it.official_stats_json||'{}').tags||[]));}catch(e){}
-   const safeItemText=getSafeItemDescription(it);if(safeItemText&&!safeItemText.includes('待核实'))acc.itemEffects.push(safeItemText);
+   const safeItemText=getSafeItemDescription(it);if(safeItemText&&!safeItemText.includes('寰呮牳瀹?))acc.itemEffects.push(safeItemText);
    acc.itemNames.push(it.name||bi.item_name||'');
   });
   return acc;
@@ -2304,7 +2304,7 @@ function rankCurrentOffers(){
   return {archetype:a,keys,matches};
  }).filter(x=>x.matches.length>0);
  const routeEligibleArchetypes=activeArchetypes.filter(x=>x.matches.length>=2||x.archetype.single_augment_route===true);
- const forgeText={attack_speed:'属性锻造器优先攻击速度',attack_damage:'属性锻造器优先攻击力',ability_power:'属性锻造器优先法强',crit_chance:'属性锻造器优先暴击率',health:'属性锻造器优先生命值',mana_or_health:'属性锻造器优先法力值，必要时补生命值',mana_or_attack_damage:'属性锻造器优先补法力值或攻击力'};
+ const forgeText={attack_speed:'灞炴€ч敾閫犲櫒浼樺厛鏀诲嚮閫熷害',attack_damage:'灞炴€ч敾閫犲櫒浼樺厛鏀诲嚮鍔?,ability_power:'灞炴€ч敾閫犲櫒浼樺厛娉曞己',crit_chance:'灞炴€ч敾閫犲櫒浼樺厛鏆村嚮鐜?,health:'灞炴€ч敾閫犲櫒浼樺厛鐢熷懡鍊?,mana_or_health:'灞炴€ч敾閫犲櫒浼樺厛娉曞姏鍊硷紝蹇呰鏃惰ˉ鐢熷懡鍊?,mana_or_attack_damage:'灞炴€ч敾閫犲櫒浼樺厛琛ユ硶鍔涘€兼垨鏀诲嚮鍔?};
  const rankedOffers=currentOffers.filter(x=>!isAugmentAlreadySelected(x)).map(x=>{
   const a=augRows.find(z=>String(z.name_en||'').toLowerCase()===String(x.englishName||'').toLowerCase());
   const candidateKey=normalizeBuildAugmentKey(a?.external_key||String(x.englishName||'').toLowerCase().replace(/[^a-z0-9]+/g,'_'));
@@ -2527,7 +2527,7 @@ function rankCurrentOffers(){
   let priority=3;
   if(rule){
    const core=(rule.core_item_keys||[]).map(k=>itemRows.find(it=>it.external_key===k)?.name).filter(Boolean);
-   reason='可以开启「'+(rule.playstyle_zh||'特化构筑')+'」；优先考虑'+(core.length?core.join('、'):'联动装备')+'。'+(forgeText[rule.attribute_forge_choice]||'');
+   reason='鍙互寮€鍚€?+(rule.playstyle_zh||'鐗瑰寲鏋勭瓚')+'銆嶏紱浼樺厛鑰冭檻'+(core.length?core.join('銆?):'鑱斿姩瑁呭')+'銆?+(forgeText[rule.attribute_forge_choice]||'');
    // Equal-evidence policy: build-rule evidence/status labels do not change recommendation priority.
    priority=0.60;
   }else if(mechanismLink){
@@ -2556,7 +2556,7 @@ function rankCurrentOffers(){
    priority=1.05;
   }else if(championFitPositive.length){
    const f=championFitPositive.slice().sort((u,v)=>(v.patch===dataPackage.game_patch?1:0)-(u.patch===dataPackage.game_patch?1:0)||(Number(v.confidence)||0)-(Number(u.confidence)||0))[0];
-   const fitDetail=f.explanation||'存在英雄技能与海克斯的条件联动'; reason=fitDetail;
+   const fitDetail=f.explanation||'瀛樺湪鑻遍泟鎶€鑳戒笌娴峰厠鏂殑鏉′欢鑱斿姩'; reason=fitDetail;
    priority=0.65;
   }else if(matchingArchetypes.length&&!championFitPenaltyWarnings.length){
    const matched=matchingArchetypes.slice().sort((a,b)=>{
@@ -2569,22 +2569,22 @@ function rankCurrentOffers(){
    priority=1.5;
   }else if(pairSourceMatches.length){
    const pair=pairSourceMatches.slice().sort((u,v)=>(Number(u.source_rank)||99)-(Number(v.source_rank)||99))[0];
-   reason='已选海克斯与「'+x.name+'」在该英雄的组合资料中共同出现，可纳入当前构筑方向。';
+   reason='宸查€夋捣鍏嬫柉涓庛€?+x.name+'銆嶅湪璇ヨ嫳闆勭殑缁勫悎璧勬枡涓叡鍚屽嚭鐜帮紝鍙撼鍏ュ綋鍓嶆瀯绛戞柟鍚戙€?;
    priority=0.85+(Number(pair.source_rank)||1)*0.04;
   }else if(playerBuildMatches.length){
    const cluster=playerBuildMatches[0];
-   reason='当前英雄的玩家构筑资料包含「'+(cluster.playstyle_zh||'该玩法')+'」，并与已选海克斯匹配。';
+   reason='褰撳墠鑻遍泟鐨勭帺瀹舵瀯绛戣祫鏂欏寘鍚€?+(cluster.playstyle_zh||'璇ョ帺娉?)+'銆嶏紝骞朵笌宸查€夋捣鍏嬫柉鍖归厤銆?;
    priority=1.1;
   }else if(guideMatches.length){
    const guide=guideMatches[0];
-   reason='当前英雄的构筑资料包含这张海克斯，可沿「'+(guide.playstyle_zh||'对应玩法')+'」方向考虑。';
+   reason='褰撳墠鑻遍泟鐨勬瀯绛戣祫鏂欏寘鍚繖寮犳捣鍏嬫柉锛屽彲娌裤€?+(guide.playstyle_zh||'瀵瑰簲鐜╂硶')+'銆嶆柟鍚戣€冭檻銆?;
    priority=1.25;
   }else if(combo&&!championFitPenaltyWarnings.length){
-   let desc=String(combo.description_zh||'').replace(/^(?:S\+?|A|B|C)级(?:联动|组合)?[：:\s]*/,'');
+   let desc=String(combo.description_zh||'').replace(/^(?:S\+?|A|B|C)绾??:鑱斿姩|缁勫悎)?[锛?\s]*/,'');
    augRows.forEach(z=>{if(z.name_en&&z.name)desc=desc.split(z.name_en).join(z.name);});
    itemRows.forEach(it=>{if(it.name_en&&it.name)desc=desc.split(it.name_en).join(it.name);});
-   const mentioned=(combo.mentioned_item_names_zh||[]).join('、');
-   reason='可以组成「'+(combo.augment_names_zh||[]).join(' + ')+'」玩法。'+desc+(mentioned?' 联动装备可考虑：'+mentioned+'。':'');
+   const mentioned=(combo.mentioned_item_names_zh||[]).join('銆?);
+   reason='鍙互缁勬垚銆?+(combo.augment_names_zh||[]).join(' + ')+'銆嶇帺娉曘€?+desc+(mentioned?' 鑱斿姩瑁呭鍙€冭檻锛?+mentioned+'銆?:'');
    priority=1.0; // All current-patch combo records receive the same base priority, independent of status.
   }else if(candidateMechanismLink){
    const abilityId=candidateMechanismLink.from_entity_type==='champion_ability'?candidateMechanismLink.from_entity_id:candidateMechanismLink.to_entity_id;
@@ -2594,7 +2594,7 @@ function rankCurrentOffers(){
    reason=effect.replace(/[\u3002\uff1b;\uff0c,]+$/,'')+'\uff1b\u6682\u4e0d\u89e6\u53d1\u7279\u5316\u8def\u7ebf\uff0c\u4fdd\u7559\u6838\u5fc3\u88c5\u5907\u3002';
    priority=2;
   }else{
-   reason='当前没有足够清晰的效果说明或装备联动，暂不建议为了它改变整套构筑。';
+   reason='褰撳墠娌℃湁瓒冲娓呮櫚鐨勬晥鏋滆鏄庢垨瑁呭鑱斿姩锛屾殏涓嶅缓璁负浜嗗畠鏀瑰彉鏁村鏋勭瓚銆?;
   }
   // All available current-hero research sources contribute to the same ranking, regardless of verification state.
   // Additive evidence model: keep the strongest fit as a base and combine independent source families.
@@ -2681,9 +2681,9 @@ function rankCurrentOffers(){
   const totalPenalty=Object.values(scorePenalties).reduce((sum,value)=>sum+value,0);
   priority=Math.max(0.05,Math.min(5,priority*(1-cappedEvidenceBonus)+totalPenalty));
    if(activeBuildRule&&!rule)reason+=(reason?' ':'')+'\u5f53\u524d\u5df2\u9009\u6d77\u514b\u65af\u5df2\u5f62\u6210\u300c'+(activeBuildRule.playstyle_zh||'\u7279\u5316\u6784\u7b51')+'\u300d\u8def\u7ebf\uff1b\u672c\u8f6e\u5019\u9009\u6309\u8fd9\u6761\u8def\u7ebf\u7ee7\u7eed\u6bd4\u8f83\u3002';
-  const contributionLabels={augment_pair_data:'\u82f1\u96c4\u6d77\u514b\u65af\u7ec4\u5408\u8d44\u6599',player_build_evidence:'\u73a9\u5bb6\u6784\u7b51\u8d44\u6599',legacy_player_build_hints:'版本未注明的玩家构筑线索',community_playstyle_branches:'补充玩法候选（版本未确认）',historical_community_guides:'历史版本社区攻略',unversioned_build_candidates:'版本未注明的构筑候选',current_patch_build_candidates:'当前版本构筑候选',unversioned_archetypes:'版本未注明的流派候选',community_guides:'\u793e\u533a\u653b\u7565',guide_claims:'\u653b\u7565\u89c2\u70b9',community_combos:'\u5f53\u524d\u7248\u672c\u793e\u533a\u7ec4\u5408',pair_rule_signals:'\u6784\u7b51\u89c4\u5219\u8054\u52a8',archetypes:'\u73a9\u6cd5\u6d41\u6d3e',legacy_augment_statistics:'\u5386\u53f2\u6d77\u514b\u65af\u7edf\u8ba1',legacy_build_candidates:'\u5386\u53f2\u6784\u7b51\u5206\u652f',champion_fit:'\u82f1\u96c4\u4e13\u5c5e\u9002\u914d',champion_mechanism_terms:'\u6280\u80fd\u673a\u5236\u5339\u914d',champion_baseline_rank:'\u82f1\u96c4\u4e13\u5c5e\u6392\u540d',current_patch_augment_popularity:'\u5f53\u524d\u7248\u672c\u51fa\u73b0\u7387',research_hypotheses:'\u7814\u7a76\u5047\u8bbe',shared_mechanism_terms:'\u5df2\u9009\u6d77\u514b\u65af\u673a\u5236\u4ea4\u96c6',proposed_mechanism_relation:'\u673a\u5236\u5173\u7cfb\u7ebf\u7d22',augment_item_signals:'\u88c5\u5907\u5173\u8054\u8d44\u6599'};
+  const contributionLabels={augment_pair_data:'\u82f1\u96c4\u6d77\u514b\u65af\u7ec4\u5408\u8d44\u6599',player_build_evidence:'\u73a9\u5bb6\u6784\u7b51\u8d44\u6599',legacy_player_build_hints:'鐗堟湰鏈敞鏄庣殑鐜╁鏋勭瓚绾跨储',community_playstyle_branches:'琛ュ厖鐜╂硶鍊欓€夛紙鐗堟湰鏈‘璁わ級',historical_community_guides:'鍘嗗彶鐗堟湰绀惧尯鏀荤暐',unversioned_build_candidates:'鐗堟湰鏈敞鏄庣殑鏋勭瓚鍊欓€?,current_patch_build_candidates:'褰撳墠鐗堟湰鏋勭瓚鍊欓€?,unversioned_archetypes:'鐗堟湰鏈敞鏄庣殑娴佹淳鍊欓€?,community_guides:'\u793e\u533a\u653b\u7565',guide_claims:'\u653b\u7565\u89c2\u70b9',community_combos:'\u5f53\u524d\u7248\u672c\u793e\u533a\u7ec4\u5408',pair_rule_signals:'\u6784\u7b51\u89c4\u5219\u8054\u52a8',archetypes:'\u73a9\u6cd5\u6d41\u6d3e',legacy_augment_statistics:'\u5386\u53f2\u6d77\u514b\u65af\u7edf\u8ba1',legacy_build_candidates:'\u5386\u53f2\u6784\u7b51\u5206\u652f',champion_fit:'\u82f1\u96c4\u4e13\u5c5e\u9002\u914d',champion_mechanism_terms:'\u6280\u80fd\u673a\u5236\u5339\u914d',champion_baseline_rank:'\u82f1\u96c4\u4e13\u5c5e\u6392\u540d',current_patch_augment_popularity:'\u5f53\u524d\u7248\u672c\u51fa\u73b0\u7387',research_hypotheses:'\u7814\u7a76\u5047\u8bbe',shared_mechanism_terms:'\u5df2\u9009\u6d77\u514b\u65af\u673a\u5236\u4ea4\u96c6',proposed_mechanism_relation:'\u673a\u5236\u5173\u7cfb\u7ebf\u7d22',augment_item_signals:'\u88c5\u5907\u5173\u8054\u8d44\u6599'};
    const contributionText=Object.keys(scoreContributions).filter(k=>scoreContributions[k]>0).map(k=>contributionLabels[k]||k);
-   const penaltyLabels={missing_effect_text:'\u6548\u679c\u8bf4\u660e\u7f3a\u5931\uff0c\u4e0d\u80fd\u4ec5\u51ed\u731c\u6d4b\u4f5c\u4e3a\u4f18\u5148\u63a8\u8350',item_route_mismatch:'强化装备不在当前英雄核心出装路线',mechanism_does_not_trigger:'\u8be5\u6280\u80fd\u4e0d\u80fd\u89e6\u53d1\u6b64\u6548\u679c',mechanism_does_not_amplify:'\u8be5\u6280\u80fd\u4e0d\u4f1a\u653e\u5927\u6b64\u6548\u679c',diminishing_returns:'\u7ec4\u5408\u6536\u76ca\u9012\u51cf',overlap_limited:'\u7ec4\u5408\u6548\u679c\u5b58\u5728\u53e0\u52a0\u9650\u5236',hard_conflict:'\u5b58\u5728\u660e\u786e\u51b2\u7a81'};
+   const penaltyLabels={missing_effect_text:'\u6548\u679c\u8bf4\u660e\u7f3a\u5931\uff0c\u4e0d\u80fd\u4ec5\u51ed\u731c\u6d4b\u4f5c\u4e3a\u4f18\u5148\u63a8\u8350',item_route_mismatch:'寮哄寲瑁呭涓嶅湪褰撳墠鑻遍泟鏍稿績鍑鸿璺嚎',mechanism_does_not_trigger:'\u8be5\u6280\u80fd\u4e0d\u80fd\u89e6\u53d1\u6b64\u6548\u679c',mechanism_does_not_amplify:'\u8be5\u6280\u80fd\u4e0d\u4f1a\u653e\u5927\u6b64\u6548\u679c',diminishing_returns:'\u7ec4\u5408\u6536\u76ca\u9012\u51cf',overlap_limited:'\u7ec4\u5408\u6548\u679c\u5b58\u5728\u53e0\u52a0\u9650\u5236',hard_conflict:'\u5b58\u5728\u660e\u786e\u51b2\u7a81'};
    const penaltyText=Object.keys(scorePenalties).filter(k=>scorePenalties[k]>0).map(k=>penaltyLabels[k]||k);
    if(contributionText.length)reason+=(reason?' ':'')+'\u7efc\u5408\u4f9d\u636e\uff1a'+contributionText.join('\u3001')+'\u3002';
    if(penaltyText.length)reason+=(reason?' ':'')+'\u4ee3\u4ef7/\u9650\u5236\uff1a'+penaltyText.join('\u3001')+'\u3002';
@@ -2695,7 +2695,7 @@ function rankCurrentOffers(){
   const hardChampionConflict=championFitPenaltyWarnings.some(r=>['conflicts_with'].includes(r.interaction_type));
   if(hardPairConflict||hardChampionConflict){
    priority=Math.max(priority,4.5);
-   reason='与已经选择的海克斯或当前英雄机制存在冲突，本轮不推荐继续走这条路线；保留已选路线，改选其他方向。';
+   reason='涓庡凡缁忛€夋嫨鐨勬捣鍏嬫柉鎴栧綋鍓嶈嫳闆勬満鍒跺瓨鍦ㄥ啿绐侊紝鏈疆涓嶆帹鑽愮户缁蛋杩欐潯璺嚎锛涗繚鐣欏凡閫夎矾绾匡紝鏀归€夊叾浠栨柟鍚戙€?;
   }else if(pairInteractions.some(r=>r.interaction_type==='diminishing_returns')||championFitPenaltyWarnings.some(r=>r.interaction_type==='diminishing_returns')){
    priority=Math.max(priority,2.8);
   }
@@ -2704,7 +2704,7 @@ function rankCurrentOffers(){
    const details=pairInteractions.map(r=>(labels[r.interaction_type]||'\u7ec4\u5408\u5173\u7cfb')+'\uff1a'+(r.explanation||'')).join('\uff1b');
    reason+=(reason?' ':'')+'\u7ec4\u5408\u673a\u5236\u63d0\u793a\uff1a'+details;
   }
-  if(championFitWarnings.length){reason+=(reason?' ':'')+championFitWarnings.map(r=>r.explanation||'存在技能触发限制').join('\\uff1b');}
+  if(championFitWarnings.length){reason+=(reason?' ':'')+championFitWarnings.map(r=>r.explanation||'瀛樺湪鎶€鑳借Е鍙戦檺鍒?).join('\\uff1b');}
   const hasChampionFit=!!(rule||triggeredRuleTie||activeRuleTie||mechanismLink||candidateMechanismLink||abilityHasteFit||tankRoleFit||healthScalingFit||tradeoffFit||buildFit||(combo&&!championFitPenaltyWarnings.length)||championFitPositive.length||(matchingArchetypes.length&&!championFitPenaltyWarnings.length));
   const hasRelevantEvidence=!!(hasChampionFit||candidateStats.length||candidateBranchMatches.length||pairSourceMatches.length||playerBuildMatches.length||communityPlayerBuildMatches.length||communityPlaystyleBranchMatches.length||guideMatches.length||guideClaimMatches.length||matchingArchetypes.length||pairInteractions.length||championFitWarnings.length||candidateBaselineRows.length||candidateStatSnapshots.length||candidateResearchHypotheses.length||(mechanismContext?.shared||[]).length||candidateMechanismLink||candidateMechanismHypothesisLink||candidateItemSignalMatches.length);
   const noRelevantEvidence=!hasRelevantEvidence;
@@ -2722,12 +2722,12 @@ function rankCurrentOffers(){
    if(proposed.length)alternativeRoute={route_name:routeRule.playstyle_zh||'\\u6682\\u65e0\\u8bf4\\u660e',source:'explicit_dynamic_rule',evidence_status:routeRule.status||'candidate',items:proposed,explanation:routeRule.explanation_zh||'',transition_note:'\\u6682\\u65e0\\u8bf4\\u660e'};
   }else if(candidateBranchMatches.length&&!heroItemSignals.length){
    const branch=candidateBranchMatches[0];
-   const names=String(branch.item_sequence||'').split(/[;；]/).map(x=>x.trim()).filter(Boolean);
+   const names=String(branch.item_sequence||'').split(/[;锛沒/).map(x=>x.trim()).filter(Boolean);
    const proposed=names.map((name,index)=>{
     const it=itemRows.find(z=>z.name===name||z.name_en===name||z.external_key===name);
     return it?{item_key:it.external_key,item_name:it.name,purchase_order:index+1,role:'community_branch',action:baselineRoute.some(b=>b.item_key===it.external_key)?'keep_if_owned':'optional_future_purchase'}:null;
    }).filter(Boolean);
-   if(proposed.length)alternativeRoute={route_name:branch.branch_name||'构筑分支',source:'commercial_build_branch',items:proposed,explanation:branch.branch_detail||'',transition_note:'按当前装备目录保留可用装备；不要求出售已购买装备。'};
+   if(proposed.length)alternativeRoute={route_name:branch.branch_name||'鏋勭瓚鍒嗘敮',source:'commercial_build_branch',items:proposed,explanation:branch.branch_detail||'',transition_note:'鎸夊綋鍓嶈澶囩洰褰曚繚鐣欏彲鐢ㄨ澶囷紱涓嶈姹傚嚭鍞凡璐拱瑁呭銆?};
   }else if(combo){
    const keys=(combo.mentioned_item_keys||[]).filter(Boolean);
    const proposed=keys.map((key,index)=>{const it=itemRows.find(z=>z.external_key===key);return it?{item_key:key,item_name:it.name,purchase_order:index+1,role:'community_suggested',action:baselineRoute.some(b=>b.item_key===key)?'keep_if_owned':'optional_future_purchase'}:null;}).filter(Boolean);
@@ -2772,33 +2772,33 @@ function rankCurrentOffers(){
    };
    evidenceDetails.push(detail);
   };
-  pairSourceMatches.slice(0,3).forEach(r=>addEvidenceDetail('英雄强化组合资料',r,{title:r.augment_a_en+' + '+r.augment_b_en}));
-  playerBuildMatches.slice(0,3).forEach(r=>addEvidenceDetail('玩家构筑簇',r));
+  pairSourceMatches.slice(0,3).forEach(r=>addEvidenceDetail('鑻遍泟寮哄寲缁勫悎璧勬枡',r,{title:r.augment_a_en+' + '+r.augment_b_en}));
+  playerBuildMatches.slice(0,3).forEach(r=>addEvidenceDetail('鐜╁鏋勭瓚绨?,r));
   communityPlaystyleBranchMatches.slice(0,3).forEach(r=>evidenceDetails.push({
-   evidence_id:'HF-PLAYSTYLE-'+String(r.branch_id),family:'补充玩法候选',
-   title:r.title||'玩家玩法候选',patch:r.patch_context||'未注明',
+   evidence_id:'HF-PLAYSTYLE-'+String(r.branch_id),family:'琛ュ厖鐜╂硶鍊欓€?,
+   title:r.title||'鐜╁鐜╂硶鍊欓€?,patch:r.patch_context||'鏈敞鏄?,
    status:r.patch_status||'patch_unconfirmed',grade:null,
-   origin:r.evidence_type||'player_shared',confidence_basis:'社区玩家玩法线索；不代表当前版本实测',
+   origin:r.evidence_type||'player_shared',confidence_basis:'绀惧尯鐜╁鐜╂硶绾跨储锛涗笉浠ｈ〃褰撳墠鐗堟湰瀹炴祴',
    sample_count:r.source_count||r.submission_count||1,
-   confidence:null,notes:r.kind==='video_playstyle_candidate'?'视频玩法方向线索；强化和装备顺序未完整确认。':'玩家构筑提及；具体强化与装备关联不代表固定组合或购买顺序。'
+   confidence:null,notes:r.kind==='video_playstyle_candidate'?'瑙嗛鐜╂硶鏂瑰悜绾跨储锛涘己鍖栧拰瑁呭椤哄簭鏈畬鏁寸‘璁ゃ€?:'鐜╁鏋勭瓚鎻愬強锛涘叿浣撳己鍖栦笌瑁呭鍏宠仈涓嶄唬琛ㄥ浐瀹氱粍鍚堟垨璐拱椤哄簭銆?
   }));
-  communityPlayerBuildMatches.slice(0,3).forEach(r=>addEvidenceDetail('玩家构筑记录',r));
-  guideMatches.slice(0,3).forEach(r=>addEvidenceDetail('社区攻略',r));
-  guideClaimMatches.slice(0,3).forEach(r=>addEvidenceDetail('攻略观点',r));
-  if(combo)addEvidenceDetail('社区组合目录',combo,{source_name:'ARAM Mayhem 社区组合目录'});
-  championFitPositive.slice(0,3).forEach(r=>addEvidenceDetail('英雄专属适配',r));
-  candidateBaselineRows.slice(0,2).forEach(r=>addEvidenceDetail('英雄基础排序',r));
-  candidateStatSnapshots.slice(0,2).forEach(r=>addEvidenceDetail('当前版本出现率',r));
+  communityPlayerBuildMatches.slice(0,3).forEach(r=>addEvidenceDetail('鐜╁鏋勭瓚璁板綍',r));
+  guideMatches.slice(0,3).forEach(r=>addEvidenceDetail('绀惧尯鏀荤暐',r));
+  guideClaimMatches.slice(0,3).forEach(r=>addEvidenceDetail('鏀荤暐瑙傜偣',r));
+  if(combo)addEvidenceDetail('绀惧尯缁勫悎鐩綍',combo,{source_name:'ARAM Mayhem 绀惧尯缁勫悎鐩綍'});
+  championFitPositive.slice(0,3).forEach(r=>addEvidenceDetail('鑻遍泟涓撳睘閫傞厤',r));
+  candidateBaselineRows.slice(0,2).forEach(r=>addEvidenceDetail('鑻遍泟鍩虹鎺掑簭',r));
+  candidateStatSnapshots.slice(0,2).forEach(r=>addEvidenceDetail('褰撳墠鐗堟湰鍑虹幇鐜?,r));
   candidateResearchHypotheses.slice(0,2).forEach(r=>{
-   addEvidenceDetail('研究假设',r);
-   (r.evidence||[]).slice(0,3).forEach(ev=>addEvidenceDetail('假设支持材料',ev,{title:ev.claim_summary||ev.short_excerpt}));
+   addEvidenceDetail('鐮旂┒鍋囪',r);
+   (r.evidence||[]).slice(0,3).forEach(ev=>addEvidenceDetail('鍋囪鏀寔鏉愭枡',ev,{title:ev.claim_summary||ev.short_excerpt}));
   });
   if(candidateMechanismLink)addEvidenceDetail('????????',candidateMechanismLink);
   if(candidateMechanismHypothesisLink)addEvidenceDetail('???????',{...candidateMechanismHypothesisLink,evidence_basis:'ai_inference',explanation:'AI ?????????????????????????????????????????????????'});
-  candidateItemSignalMatches.slice(0,2).forEach(r=>addEvidenceDetail('装备关联资料',r));
-  championFitWarnings.slice(0,2).forEach(r=>addEvidenceDetail('机制限制/冲突',r));
+  candidateItemSignalMatches.slice(0,2).forEach(r=>addEvidenceDetail('瑁呭鍏宠仈璧勬枡',r));
+  championFitWarnings.slice(0,2).forEach(r=>addEvidenceDetail('鏈哄埗闄愬埗/鍐茬獊',r));
   const evidenceFamilyCount=new Set(evidenceDetails.map(z=>z.family)).size;
-  return Object.assign({},x,{rank:priority,effectCategory:augmentTaxonomy.label,effectCategoryKey:augmentTaxonomy.primary,effectTags:augmentTaxonomy.tags.map(t=>t.label),taxonomyFit:taxonomyFit,scoreContributions:scoreContributions,scorePenalties:scorePenalties,evidenceBonus:cappedEvidenceBonus,reason:reason,routeOptions:routeOptions,evidence:rule||mechanismLink||candidateMechanismLink||((tankRoleFit||healthScalingFit)?{evidence_basis:'role_health_inference'}:null)||tradeoffFit||buildFit||abilityHasteFit||championFitPositive[0]||((combo&&!championFitPenaltyWarnings.length)?combo:null)||(matchingArchetypes[0]||null),noEvidence:noRelevantEvidence,evidenceDetails:evidenceDetails,pairNote:[...pairInteractions.map(r=>r.explanation||''),...championFitWarnings.map(r=>r.explanation||'')].join('\uff1b'),pairInteractionAssessment:pairInteractionAssessment,pairNoteLabel:'机制提醒：'});
+  return Object.assign({},x,{rank:priority,effectCategory:augmentTaxonomy.label,effectCategoryKey:augmentTaxonomy.primary,effectTags:augmentTaxonomy.tags.map(t=>t.label),taxonomyFit:taxonomyFit,scoreContributions:scoreContributions,scorePenalties:scorePenalties,evidenceBonus:cappedEvidenceBonus,reason:reason,routeOptions:routeOptions,evidence:rule||mechanismLink||candidateMechanismLink||((tankRoleFit||healthScalingFit)?{evidence_basis:'role_health_inference'}:null)||tradeoffFit||buildFit||abilityHasteFit||championFitPositive[0]||((combo&&!championFitPenaltyWarnings.length)?combo:null)||(matchingArchetypes[0]||null),noEvidence:noRelevantEvidence,evidenceDetails:evidenceDetails,pairNote:[...pairInteractions.map(r=>r.explanation||''),...championFitWarnings.map(r=>r.explanation||'')].join('\uff1b'),pairInteractionAssessment:pairInteractionAssessment,pairNoteLabel:'鏈哄埗鎻愰啋锛?});
  }).sort((a,b)=>a.rank-b.rank||((b.evidence?1:0)-(a.evidence?1:0))||String(a.name||'').localeCompare(String(b.name||''),'zh-CN')).map((x,i,all)=>{
   const topRank=all[0]?.rank;
   const topCount=all.filter(y=>y.rank===topRank).length;
@@ -2825,12 +2825,12 @@ function renderAnalysis(){
   const byZh=items.find(x=>String(x.name||'').trim()===String(it.item_name||'').trim());
   return (byId||byName||byZh)?.image||'';
  };
- if(!current||!dataPackage){$('analysis').innerHTML='<div class="empty">等待英雄与数据库资料…</div>';return;}
+ if(!current||!dataPackage){$('analysis').innerHTML='<div class="empty">绛夊緟鑻遍泟涓庢暟鎹簱璧勬枡鈥?/div>';return;}
  const guides=(dataPackage.builds||[]).filter(b=>b.champion_id===current.id);
   const routeCount=b=>(b.items||[]).filter(x=>Number(x.purchase_order)>=1&&Number(x.purchase_order)<=6).length;
   guides.sort((a,b)=>routeCount(b)-routeCount(a));
  const g=guides[0]||null;
- const status=g?(g.verification_status==='verified'?'实测验证':g.origin==='player_submission'?'玩家玩法参考':g.origin==='statistical_reference'?'当前版本基础路线':g.origin==='research_curated'?'整理后的基础路线':'构筑参考'):'资料不足';
+ const status=g?(g.verification_status==='verified'?'瀹炴祴楠岃瘉':g.origin==='player_submission'?'鐜╁鐜╂硶鍙傝€?:g.origin==='statistical_reference'?'褰撳墠鐗堟湰鍩虹璺嚎':g.origin==='research_curated'?'鏁寸悊鍚庣殑鍩虹璺嚎':'鏋勭瓚鍙傝€?):'璧勬枡涓嶈冻';
  const selectedKeys=selectedHex.map(x=>String(x.englishName||'').toLowerCase());
  const selectedAugKeys=selectedHex.map(x=>{const a=(dataPackage.augments||[]).find(z=>String(z.name_en||'').toLowerCase()===String(x.englishName||'').toLowerCase());return a?.external_key||normItemName(x.englishName);});
  const selectedAugmentIdsForPairs=selectedHex.map(x=>(dataPackage.augments||[]).find(a=>String(a.name_en||'').toLowerCase()===String(x.englishName||'').toLowerCase())?.augment_id).filter(Boolean);
@@ -2856,7 +2856,7 @@ function renderAnalysis(){
  const selectedBuildItems=getBuildItemsFromRule(selectedBuildRule);
  const dynamicRouteReady=selectedBuildItems.length===6&&!lockedRouteInvalid;
  const dynamicRouteAmbiguous=!!resolvedActiveRules.tie&&!chosenRouteKey&&!lockedRouteKey;
- const displayStatus=lockedRouteInvalid?'?????????':dynamicRouteReady?'本局特化路线':status;
+ const displayStatus=lockedRouteInvalid?'?????????':dynamicRouteReady?'鏈眬鐗瑰寲璺嚎':status;
  const selectedAugNames=selectedHex.map(x=>String(x.name||''));
  const playerBuildClusters=(dataPackage.community_player_build_clusters||[]).filter(x=>x.champion_id===current.id&&true);
  const matchingPlayerClusters=playerBuildClusters.filter(x=>{
@@ -2867,10 +2867,10 @@ function renderAnalysis(){
  }).sort((a,b)=>(b.support_count||0)-(a.support_count||0)||(b.independent_source_count||0)-(a.independent_source_count||0));
  const selectedEffectRows=selectedHex.map(x=>{
    const a=(dataPackage.augments||[]).find(z=>String(z.name_en||'').toLowerCase()===String(x.englishName||'').toLowerCase());
-   if(!a)return {name:x.name,effect:'当前数据包没有找到这张海克斯的详细记录；保留已选状态，暂不推断具体影响。'};
+   if(!a)return {name:x.name,effect:'褰撳墠鏁版嵁鍖呮病鏈夋壘鍒拌繖寮犳捣鍏嬫柉鐨勮缁嗚褰曪紱淇濈暀宸查€夌姸鎬侊紝鏆備笉鎺ㄦ柇鍏蜂綋褰卞搷銆?};
    const effect=getSafeAugmentEffectText(a);
    const mechanismHint=getAugmentTriggerMechanismHint(a,current);
-   if(!effect)return {name:a.name||x.name,effect:'当前数据包没有可安全展示的中文效果说明；保留已选状态，暂不推断具体影响。',mechanismHint};
+   if(!effect)return {name:a.name||x.name,effect:'褰撳墠鏁版嵁鍖呮病鏈夊彲瀹夊叏灞曠ず鐨勪腑鏂囨晥鏋滆鏄庯紱淇濈暀宸查€夌姸鎬侊紝鏆備笉鎺ㄦ柇鍏蜂綋褰卞搷銆?,mechanismHint};
    return {name:a.name||x.name,effect,mechanismHint};
  }).filter(Boolean);
 
@@ -2891,34 +2891,34 @@ function renderAnalysis(){
   const a=String(p.augment_a_en||'').toLowerCase(),b=String(p.augment_b_en||'').toLowerCase();
   return (selectedKeys.includes(a)&&currentOffers.some(o=>String(o.englishName||'').toLowerCase()===b))||(selectedKeys.includes(b)&&currentOffers.some(o=>String(o.englishName||'').toLowerCase()===a));
  });
- let html='<div class="simple-recommend"><div class="simple-rec-head"><div class="simple-rec-hero">'+img(current.icon,current.name)+'<div><div class="simple-kicker">当前英雄 · '+esc(dataPackage.game_patch)+'</div><h2>'+esc(current.name+(dynamicRouteReady?' \u00b7 \u672c\u5c40\u7279\u5316\u6784\u7b51':' \u00b7 \u5f53\u524d\u57fa\u7840\u6784\u7b51'))+'</h2><div class="simple-playstyle">'+esc(selectedBuildRule?.playstyle_zh||(g?.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'\u5f53\u524d\u7248\u672c\u5e38\u89c1\u73a9\u6cd5'))+'</div></div></div><span class="simple-status">'+esc(displayStatus)+'</span></div>';
+ let html='<div class="simple-recommend"><div class="simple-rec-head"><div class="simple-rec-hero">'+img(current.icon,current.name)+'<div><div class="simple-kicker">褰撳墠鑻遍泟 路 '+esc(dataPackage.game_patch)+'</div><h2>'+esc(current.name+(dynamicRouteReady?' \u00b7 \u672c\u5c40\u7279\u5316\u6784\u7b51':' \u00b7 \u5f53\u524d\u57fa\u7840\u6784\u7b51'))+'</h2><div class="simple-playstyle">'+esc(selectedBuildRule?.playstyle_zh||(g?.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'\u5f53\u524d\u7248\u672c\u5e38\u89c1\u73a9\u6cd5'))+'</div></div></div><span class="simple-status">'+esc(displayStatus)+'</span></div>';
  const initialBuildNotes=String(g?.notes||'');
  const initialSample=(initialBuildNotes.match(/HF_SAMPLE_COUNT=(\d+)/)||[])[1]||'';
  const initialShare=(initialBuildNotes.match(/HF_BUILD_SHARE=([\d.]+)/)||[])[1]||'';
  const initialRouteItems=(g?.items||[]).filter(x=>Number(x.purchase_order)>=1&&Number(x.purchase_order)<=6).slice().sort((a,b)=>Number(a.purchase_order)-Number(b.purchase_order));
  const currentMatchedCombos=matchingCombos.filter(x=>x._matchCount>0);
- const planPhase=lockedRouteInvalid?'?????????? ? ??????':!selectedHex.length?'初始完整构建预案':dynamicRouteAmbiguous?'多条特化路线并列 · 待进一步比较':dynamicRouteReady?'已切换为本局特化构建':selectedBuildRule?'已命中构建规则 · 装备路线待确认':currentMatchedCombos.length?'原方案基础上调整海克斯方向':matchedSelected.length?'沿用并强化初始构建':'暂时沿用初始装备路线';
+ const planPhase=lockedRouteInvalid?'?????????? ? ??????':!selectedHex.length?'鍒濆瀹屾暣鏋勫缓棰勬':dynamicRouteAmbiguous?'澶氭潯鐗瑰寲璺嚎骞跺垪 路 寰呰繘涓€姝ユ瘮杈?:dynamicRouteReady?'宸插垏鎹负鏈眬鐗瑰寲鏋勫缓':selectedBuildRule?'宸插懡涓瀯寤鸿鍒?路 瑁呭璺嚎寰呯‘璁?:currentMatchedCombos.length?'鍘熸柟妗堝熀纭€涓婅皟鏁存捣鍏嬫柉鏂瑰悜':matchedSelected.length?'娌跨敤骞跺己鍖栧垵濮嬫瀯寤?:'鏆傛椂娌跨敤鍒濆瑁呭璺嚎';
  const planReason=lockedRouteInvalid?'?????????????????????????????????????????????????????????????????':!selectedHex.length
-  ?(g?'先以当前版本可用的英雄构筑资料建立完整预案；后续每次海克斯选择都会重新评估。':'当前没有足够可靠的完整六格构筑资料，先展示可用的组合与玩法线索，不拼凑虚假的最优方案。')
-  :dynamicRouteAmbiguous?'同时满足多条证据排序并列、装备路线不同的特化规则；暂以默认参考路线展示，并列出其他路线，不将其视为唯一最优。'
-  :dynamicRouteReady?'已匹配到包含六件装备的本局专属构建规则，下面的装备路线已按已选海克斯切换。'
-  :selectedBuildRule?'已找到对应构建规则，但装备顺序或六格资料尚不完整；暂不把缺失部分补成确定推荐。'
-  :currentMatchedCombos.length?'已选海克斯命中当前英雄的组合线索；继续比较后续选择。尚未触发完整装备规则时，先保留基础装备路线。'
-  :matchedSelected.length?'已选海克斯仍与初始构建的基础海克斯池相符，暂时保持原方向。'
-  :'当前选择尚未命中足够明确的完整构建路线；保留初始装备预案，不因单张海克斯强行换装。';
- const planEvidence=g?(g.origin==='statistical_reference'?'当前版本参考数据':g.origin==='research_curated'?'整理后的构筑资料':g.verification_status==='verified'?'实测验证构筑':'构筑参考'):'资料不足';
- html+='<section class="hf-build-overview"><div class="hf-build-overview-head"><div><span class="hf-build-overview-kicker">HEX FORGE · BUILD PLAN</span><h3>本局构建总览</h3></div><span class="hf-build-overview-state">'+esc(planPhase)+'</span></div>';
+  ?(g?'鍏堜互褰撳墠鐗堟湰鍙敤鐨勮嫳闆勬瀯绛戣祫鏂欏缓绔嬪畬鏁撮妗堬紱鍚庣画姣忔娴峰厠鏂€夋嫨閮戒細閲嶆柊璇勪及銆?:'褰撳墠娌℃湁瓒冲鍙潬鐨勫畬鏁村叚鏍兼瀯绛戣祫鏂欙紝鍏堝睍绀哄彲鐢ㄧ殑缁勫悎涓庣帺娉曠嚎绱紝涓嶆嫾鍑戣櫄鍋囩殑鏈€浼樻柟妗堛€?)
+  :dynamicRouteAmbiguous?'鍚屾椂婊¤冻澶氭潯璇佹嵁鎺掑簭骞跺垪銆佽澶囪矾绾夸笉鍚岀殑鐗瑰寲瑙勫垯锛涙殏浠ラ粯璁ゅ弬鑰冭矾绾垮睍绀猴紝骞跺垪鍑哄叾浠栬矾绾匡紝涓嶅皢鍏惰涓哄敮涓€鏈€浼樸€?
+  :dynamicRouteReady?'宸插尮閰嶅埌鍖呭惈鍏欢瑁呭鐨勬湰灞€涓撳睘鏋勫缓瑙勫垯锛屼笅闈㈢殑瑁呭璺嚎宸叉寜宸查€夋捣鍏嬫柉鍒囨崲銆?
+  :selectedBuildRule?'宸叉壘鍒板搴旀瀯寤鸿鍒欙紝浣嗚澶囬『搴忔垨鍏牸璧勬枡灏氫笉瀹屾暣锛涙殏涓嶆妸缂哄け閮ㄥ垎琛ユ垚纭畾鎺ㄨ崘銆?
+  :currentMatchedCombos.length?'宸查€夋捣鍏嬫柉鍛戒腑褰撳墠鑻遍泟鐨勭粍鍚堢嚎绱紱缁х画姣旇緝鍚庣画閫夋嫨銆傚皻鏈Е鍙戝畬鏁磋澶囪鍒欐椂锛屽厛淇濈暀鍩虹瑁呭璺嚎銆?
+  :matchedSelected.length?'宸查€夋捣鍏嬫柉浠嶄笌鍒濆鏋勫缓鐨勫熀纭€娴峰厠鏂睜鐩哥锛屾殏鏃朵繚鎸佸師鏂瑰悜銆?
+  :'褰撳墠閫夋嫨灏氭湭鍛戒腑瓒冲鏄庣‘鐨勫畬鏁存瀯寤鸿矾绾匡紱淇濈暀鍒濆瑁呭棰勬锛屼笉鍥犲崟寮犳捣鍏嬫柉寮鸿鎹㈣銆?;
+ const planEvidence=g?(g.origin==='statistical_reference'?'褰撳墠鐗堟湰鍙傝€冩暟鎹?:g.origin==='research_curated'?'鏁寸悊鍚庣殑鏋勭瓚璧勬枡':g.verification_status==='verified'?'瀹炴祴楠岃瘉鏋勭瓚':'鏋勭瓚鍙傝€?):'璧勬枡涓嶈冻';
+ html+='<section class="hf-build-overview"><div class="hf-build-overview-head"><div><span class="hf-build-overview-kicker">HEX FORGE 路 BUILD PLAN</span><h3>鏈眬鏋勫缓鎬昏</h3></div><span class="hf-build-overview-state">'+esc(planPhase)+'</span></div>';
  if(g){
-  html+='<div class="hf-build-overview-main"><b>'+esc(g.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'当前英雄基础构建')+'</b><span>'+esc(planEvidence)+(initialShare?' · 对局占比 '+esc(initialShare)+'%':'')+(initialSample?' · 样本 '+Number(initialSample).toLocaleString('zh-CN')+' 场':'')+'</span></div>';
-  if(initialRouteItems.length)html+='<p class="hf-build-overview-route"><b>初始装备路线：</b>'+initialRouteItems.map(x=>esc(x.item_name||'装备待匹配')).join(' → ')+'</p>';
-  if(baseAugments.length)html+='<p class="hf-build-overview-route"><b>基础海克斯池：</b>'+baseAugments.slice().sort((a,b)=>(Number(a.priority)||99)-(Number(b.priority)||99)).slice(0,5).map(x=>esc(x.augment_name||'海克斯')).join('、')+'</p>';
+  html+='<div class="hf-build-overview-main"><b>'+esc(g.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'褰撳墠鑻遍泟鍩虹鏋勫缓')+'</b><span>'+esc(planEvidence)+(initialShare?' 路 瀵瑰眬鍗犳瘮 '+esc(initialShare)+'%':'')+(initialSample?' 路 鏍锋湰 '+Number(initialSample).toLocaleString('zh-CN')+' 鍦?:'')+'</span></div>';
+  if(initialRouteItems.length)html+='<p class="hf-build-overview-route"><b>鍒濆瑁呭璺嚎锛?/b>'+initialRouteItems.map(x=>esc(x.item_name||'瑁呭寰呭尮閰?)).join(' 鈫?')+'</p>';
+  if(baseAugments.length)html+='<p class="hf-build-overview-route"><b>鍩虹娴峰厠鏂睜锛?/b>'+baseAugments.slice().sort((a,b)=>(Number(a.priority)||99)-(Number(b.priority)||99)).slice(0,5).map(x=>esc(x.augment_name||'娴峰厠鏂?)).join('銆?)+'</p>';
   if(!selectedHex.length&&matchingCombos.length){
-   html+='<div class="hf-build-overview-branches"><b>可考虑的海克斯组合方向</b><div>'+matchingCombos.slice(0,2).map(x=>'<span>'+esc((x.augment_names_zh||[]).join(' + ')||x.title_zh||'组合线索')+' · '+esc(x.tier||'未评级')+'</span>').join('')+'</div></div>';
+   html+='<div class="hf-build-overview-branches"><b>鍙€冭檻鐨勬捣鍏嬫柉缁勫悎鏂瑰悜</b><div>'+matchingCombos.slice(0,2).map(x=>'<span>'+esc((x.augment_names_zh||[]).join(' + ')||x.title_zh||'缁勫悎绾跨储')+' 路 '+esc(x.tier||'鏈瘎绾?)+'</span>').join('')+'</div></div>';
   }
  }else{
-  html+='<div class="hf-build-overview-main"><b>暂未形成可靠的完整构建预案</b><span>不会把单条社区线索或机制推断拼成“最优六格”。</span></div>';
+  html+='<div class="hf-build-overview-main"><b>鏆傛湭褰㈡垚鍙潬鐨勫畬鏁存瀯寤洪妗?/b><span>涓嶄細鎶婂崟鏉＄ぞ鍖虹嚎绱㈡垨鏈哄埗鎺ㄦ柇鎷兼垚鈥滄渶浼樺叚鏍尖€濄€?/span></div>';
  }
- html+='<p class="hf-build-overview-reason">'+esc(planReason)+'</p><small>推荐会随本局实际选择更新；各类依据不会被混算，不等同于胜率保证。</small></section>';
+ html+='<p class="hf-build-overview-reason">'+esc(planReason)+'</p><small>鎺ㄨ崘浼氶殢鏈眬瀹為檯閫夋嫨鏇存柊锛涘悇绫讳緷鎹笉浼氳娣风畻锛屼笉绛夊悓浜庤儨鐜囦繚璇併€?/small></section>';
  const heroRules=(getMechanismIndexes().rulesByChampion.get(current.id)||[]).filter(r=>true);
  const ruleAssessments=heroRules.map(r=>{
   const all=r.trigger_all_augment_keys||[],any=r.trigger_any_augment_keys||[],none=r.trigger_none_augment_keys||[];
@@ -2937,10 +2937,10 @@ function renderAnalysis(){
  const baselineHexHits=selectedHex.filter(x=>baselineHexNames.includes(String(x.englishName||'').toLowerCase())).length;
  const ruleEvidenceLabel=r=>{
   const p=buildRulePriority(r);
-  const test=String(r.game_test_status||'').toLowerCase()==='tested'?'已实测':String(r.game_test_status||'').toLowerCase()==='needs_test'?'待实测':'未实测';
-  const mech=/official/.test(String(r.mechanism_confidence||''))?'机制匹配线索':/community/.test(String(r.mechanism_confidence||''))?'机制线索':'机制依据待补';
-  const build=/multi_source/.test(String(r.build_confidence||''))?'构筑候选':/community|guide/.test(String(r.build_confidence||''))?'构筑线索':/statistical/.test(String(r.build_confidence||''))?'构筑参考':'构筑证据有限';
-  return test+' · '+mech+' · '+build+' · '+(r.status==='supported'?'已支持':r.status==='partially_supported'?'部分支持':'候选');
+  const test=String(r.game_test_status||'').toLowerCase()==='tested'?'宸插疄娴?:String(r.game_test_status||'').toLowerCase()==='needs_test'?'寰呭疄娴?:'鏈疄娴?;
+  const mech=/official/.test(String(r.mechanism_confidence||''))?'鏈哄埗鍖归厤绾跨储':/community/.test(String(r.mechanism_confidence||''))?'鏈哄埗绾跨储':'鏈哄埗渚濇嵁寰呰ˉ';
+  const build=/multi_source/.test(String(r.build_confidence||''))?'鏋勭瓚鍊欓€?:/community|guide/.test(String(r.build_confidence||''))?'鏋勭瓚绾跨储':/statistical/.test(String(r.build_confidence||''))?'鏋勭瓚鍙傝€?:'鏋勭瓚璇佹嵁鏈夐檺';
+  return test+' 路 '+mech+' 路 '+build+' 路 '+(r.status==='supported'?'宸叉敮鎸?:r.status==='partially_supported'?'閮ㄥ垎鏀寔':'鍊欓€?);
  };
  const activeRuleRouteGroups=[];
  activeSynergyRules.slice().sort(compareBuildRules).forEach(rule=>{
@@ -2950,30 +2950,30 @@ function renderAnalysis(){
   group.rules.push(rule);
  });
  const activeRuleCompareHtml=activeSynergyRules.length>1
-  ?'<div class="hf-rule-compare"><div class="hf-rule-compare-head"><b>同时命中的特化构建</b><span>'+activeSynergyRules.length+' 条规则 · '+activeRuleRouteGroups.length+' 条不同装备路线</span></div>'+activeRuleRouteGroups.slice(0,4).map((group,index)=>{
+  ?'<div class="hf-rule-compare"><div class="hf-rule-compare-head"><b>鍚屾椂鍛戒腑鐨勭壒鍖栨瀯寤?/b><span>'+activeSynergyRules.length+' 鏉¤鍒?路 '+activeRuleRouteGroups.length+' 鏉′笉鍚岃澶囪矾绾?/span></div>'+activeRuleRouteGroups.slice(0,4).map((group,index)=>{
     const rule=group.rule,triggerNames=[...(rule.trigger_all_augment_keys||[]),...(rule.trigger_any_augment_keys||[])].map(localizedAugmentName);
-    return '<div class="hf-rule-option '+(String(rule.rule_key||'')===String(selectedBuildRule?.rule_key||'')?'is-default':'')+'"><div class="hf-rule-option-head"><b>'+(index===0?'当前默认参考':'备选路线 '+(index+1))+' · '+esc(displayBuildRuleName(rule))+'</b><span>'+group.items.length+'/6 件</span></div><p><b>触发组合：</b>'+esc(triggerNames.join(' + ')||'触发条件未标注')+'</p><p><b>装备路线：</b>'+esc(group.items.map(x=>x.item_name||'装备待匹配').join(' → ')||'暂无完整装备路线')+'</p><small>'+esc(ruleEvidenceLabel(rule))+(group.rules.length>1?' · 另有 '+(group.rules.length-1)+' 条规则指向同一路线':'')+'</small></div>';
-   }).join('')+(activeRuleRouteGroups.length>4?'<small>另有 '+(activeRuleRouteGroups.length-4)+' 条路线暂未展开。</small>':'')+'<small>默认参考按规则具体程度、机制依据、装备路线完整度排序；如果不同路线证据接近，不把排序当成胜率结论。</small></div>'
+    return '<div class="hf-rule-option '+(String(rule.rule_key||'')===String(selectedBuildRule?.rule_key||'')?'is-default':'')+'"><div class="hf-rule-option-head"><b>'+(index===0?'褰撳墠榛樿鍙傝€?:'澶囬€夎矾绾?'+(index+1))+' 路 '+esc(displayBuildRuleName(rule))+'</b><span>'+group.items.length+'/6 浠?/span></div><p><b>瑙﹀彂缁勫悎锛?/b>'+esc(triggerNames.join(' + ')||'瑙﹀彂鏉′欢鏈爣娉?)+'</p><p><b>瑁呭璺嚎锛?/b>'+esc(group.items.map(x=>x.item_name||'瑁呭寰呭尮閰?).join(' 鈫?')||'鏆傛棤瀹屾暣瑁呭璺嚎')+'</p><small>'+esc(ruleEvidenceLabel(rule))+(group.rules.length>1?' 路 鍙︽湁 '+(group.rules.length-1)+' 鏉¤鍒欐寚鍚戝悓涓€璺嚎':'')+'</small></div>';
+   }).join('')+(activeRuleRouteGroups.length>4?'<small>鍙︽湁 '+(activeRuleRouteGroups.length-4)+' 鏉¤矾绾挎殏鏈睍寮€銆?/small>':'')+'<small>榛樿鍙傝€冩寜瑙勫垯鍏蜂綋绋嬪害銆佹満鍒朵緷鎹€佽澶囪矾绾垮畬鏁村害鎺掑簭锛涘鏋滀笉鍚岃矾绾胯瘉鎹帴杩戯紝涓嶆妸鎺掑簭褰撴垚鑳滅巼缁撹銆?/small></div>'
   :'';
  if(selectedHex.length){
-  const baseFit=g?(baselineHexNames.length?baselineHexHits+'/'+selectedHex.length+' 张已选海克斯命中基础统计海克斯池':'基础统计构筑未提供海克斯字段，无法据此判断海克斯适配'):'没有可比较的基础统计构筑';
+  const baseFit=g?(baselineHexNames.length?baselineHexHits+'/'+selectedHex.length+' 寮犲凡閫夋捣鍏嬫柉鍛戒腑鍩虹缁熻娴峰厠鏂睜':'鍩虹缁熻鏋勭瓚鏈彁渚涙捣鍏嬫柉瀛楁锛屾棤娉曟嵁姝ゅ垽鏂捣鍏嬫柉閫傞厤'):'娌℃湁鍙瘮杈冪殑鍩虹缁熻鏋勭瓚';
   const specialFit=selectedBuildRule
-   ?'已命中特化规则 '+(selectedBuildRule.trigger_all_augment_keys||[]).length+' 条必需海克斯'+((selectedBuildRule.trigger_any_augment_keys||[]).length?'，并满足可选触发组':'')+'；装备路线 '+selectedBuildItems.length+'/6 格'
+   ?'宸插懡涓壒鍖栬鍒?'+(selectedBuildRule.trigger_all_augment_keys||[]).length+' 鏉″繀闇€娴峰厠鏂?+((selectedBuildRule.trigger_any_augment_keys||[]).length?'锛屽苟婊¤冻鍙€夎Е鍙戠粍':'')+'锛涜澶囪矾绾?'+selectedBuildItems.length+'/6 鏍?
    :pendingRule
-    ?'已命中 '+pendingRule.triggerHit+'/'+pendingRule.triggerTotal+' 个触发条件；还缺 '+pendingRule.missing.map(localizedAugmentName).join('、')+'；当前规则装备路线 '+pendingRule.route.length+'/6 格'
-    :'尚未命中可用的本局特化构建规则';
-  const comparisonDecision=dynamicRouteAmbiguous?'多条特化路线并列，先展示默认参考':dynamicRouteReady?'切换到本局特化构建':pendingRule?'暂不切换，等待关键海克斯补齐':'保持初始基础构建';
-  html+='<section class="hf-fit-compare"><div class="hf-fit-head"><b>整套构建适配比较</b><span>'+esc(comparisonDecision)+'</span></div><div class="hf-fit-grid"><div class="hf-fit-card"><small>初始方案 · '+esc(g?.playstyle||'基础构建')+'</small><b>'+(g?'基础统计路线':'暂无基础统计路线')+'</b><p>'+esc(baseFit)+'</p><p>装备完整度：'+(initialRouteItems.length||0)+'/6 格</p>'+(g?'<em>'+esc(planEvidence)+' · '+esc(g.evidence_grade||'证据等级未标注')+(initialSample?' · '+Number(initialSample).toLocaleString('zh-CN')+' 场':'')+'</em>':'')+'</div><div class="hf-fit-card '+(dynamicRouteReady?'is-active':'')+'"><small>本局方案 · 海克斯触发规则</small><b>'+(dynamicRouteReady?'特化路线已成立':pendingRule?'存在待成型方向':'暂无更强特化证据')+'</b><p>'+esc(specialFit)+'</p>'+(selectedBuildRule?'<p>'+esc((selectedBuildItems||[]).map(x=>x.item_name).join(' → '))+'</p><em>'+esc(ruleEvidenceLabel(selectedBuildRule))+'</em>':pendingRule?'<p>'+esc(pendingRule.route.map(x=>x.item_name).join(' → ')||'尚无可展示的完整装备路线')+'</p><em>'+esc(ruleEvidenceLabel(pendingRule.rule))+'</em>':'<em>不会因为单张海克斯就推翻基础路线</em>')+'</div></div>'+activeRuleCompareHtml+'<p class="hf-fit-conclusion">'+esc(dynamicRouteAmbiguous?'多条特化路线的排序依据相同，但装备路线不同。当前仅把默认参考路线置顶，同时展示其他路线；不能据此断言它是唯一最优解。':dynamicRouteReady?'已满足特化规则的海克斯触发条件，并有完整六格装备路线；本局优先采用特化方案。':pendingRule?'当前已有部分触发条件命中，但关键海克斯尚未齐全；继续保留基础路线，等后续选择再比较。':'目前没有足够证据证明另一套完整构建更适合；先沿用初始方案，后续海克斯出现后重新评估。')+'</p><small>比较依据：海克斯触发覆盖、装备路线完整度、机制依据、机制匹配程度。不把排序包装成虚构胜率或百分制分数。</small></section>';
+    ?'宸插懡涓?'+pendingRule.triggerHit+'/'+pendingRule.triggerTotal+' 涓Е鍙戞潯浠讹紱杩樼己 '+pendingRule.missing.map(localizedAugmentName).join('銆?)+'锛涘綋鍓嶈鍒欒澶囪矾绾?'+pendingRule.route.length+'/6 鏍?
+    :'灏氭湭鍛戒腑鍙敤鐨勬湰灞€鐗瑰寲鏋勫缓瑙勫垯';
+  const comparisonDecision=dynamicRouteAmbiguous?'澶氭潯鐗瑰寲璺嚎骞跺垪锛屽厛灞曠ず榛樿鍙傝€?:dynamicRouteReady?'鍒囨崲鍒版湰灞€鐗瑰寲鏋勫缓':pendingRule?'鏆備笉鍒囨崲锛岀瓑寰呭叧閿捣鍏嬫柉琛ラ綈':'淇濇寔鍒濆鍩虹鏋勫缓';
+  html+='<section class="hf-fit-compare"><div class="hf-fit-head"><b>鏁村鏋勫缓閫傞厤姣旇緝</b><span>'+esc(comparisonDecision)+'</span></div><div class="hf-fit-grid"><div class="hf-fit-card"><small>鍒濆鏂规 路 '+esc(g?.playstyle||'鍩虹鏋勫缓')+'</small><b>'+(g?'鍩虹缁熻璺嚎':'鏆傛棤鍩虹缁熻璺嚎')+'</b><p>'+esc(baseFit)+'</p><p>瑁呭瀹屾暣搴︼細'+(initialRouteItems.length||0)+'/6 鏍?/p>'+(g?'<em>'+esc(planEvidence)+' 路 '+esc(g.evidence_grade||'璇佹嵁绛夌骇鏈爣娉?)+(initialSample?' 路 '+Number(initialSample).toLocaleString('zh-CN')+' 鍦?:'')+'</em>':'')+'</div><div class="hf-fit-card '+(dynamicRouteReady?'is-active':'')+'"><small>鏈眬鏂规 路 娴峰厠鏂Е鍙戣鍒?/small><b>'+(dynamicRouteReady?'鐗瑰寲璺嚎宸叉垚绔?:pendingRule?'瀛樺湪寰呮垚鍨嬫柟鍚?:'鏆傛棤鏇村己鐗瑰寲璇佹嵁')+'</b><p>'+esc(specialFit)+'</p>'+(selectedBuildRule?'<p>'+esc((selectedBuildItems||[]).map(x=>x.item_name).join(' 鈫?'))+'</p><em>'+esc(ruleEvidenceLabel(selectedBuildRule))+'</em>':pendingRule?'<p>'+esc(pendingRule.route.map(x=>x.item_name).join(' 鈫?')||'灏氭棤鍙睍绀虹殑瀹屾暣瑁呭璺嚎')+'</p><em>'+esc(ruleEvidenceLabel(pendingRule.rule))+'</em>':'<em>涓嶄細鍥犱负鍗曞紶娴峰厠鏂氨鎺ㄧ炕鍩虹璺嚎</em>')+'</div></div>'+activeRuleCompareHtml+'<p class="hf-fit-conclusion">'+esc(dynamicRouteAmbiguous?'澶氭潯鐗瑰寲璺嚎鐨勬帓搴忎緷鎹浉鍚岋紝浣嗚澶囪矾绾夸笉鍚屻€傚綋鍓嶄粎鎶婇粯璁ゅ弬鑰冭矾绾跨疆椤讹紝鍚屾椂灞曠ず鍏朵粬璺嚎锛涗笉鑳芥嵁姝ゆ柇瑷€瀹冩槸鍞竴鏈€浼樿В銆?:dynamicRouteReady?'宸叉弧瓒崇壒鍖栬鍒欑殑娴峰厠鏂Е鍙戞潯浠讹紝骞舵湁瀹屾暣鍏牸瑁呭璺嚎锛涙湰灞€浼樺厛閲囩敤鐗瑰寲鏂规銆?:pendingRule?'褰撳墠宸叉湁閮ㄥ垎瑙﹀彂鏉′欢鍛戒腑锛屼絾鍏抽敭娴峰厠鏂皻鏈綈鍏紱缁х画淇濈暀鍩虹璺嚎锛岀瓑鍚庣画閫夋嫨鍐嶆瘮杈冦€?:'鐩墠娌℃湁瓒冲璇佹嵁璇佹槑鍙︿竴濂楀畬鏁存瀯寤烘洿閫傚悎锛涘厛娌跨敤鍒濆鏂规锛屽悗缁捣鍏嬫柉鍑虹幇鍚庨噸鏂拌瘎浼般€?)+'</p><small>姣旇緝渚濇嵁锛氭捣鍏嬫柉瑙﹀彂瑕嗙洊銆佽澶囪矾绾垮畬鏁村害銆佹満鍒朵緷鎹€佹満鍒跺尮閰嶇▼搴︺€備笉鎶婃帓搴忓寘瑁呮垚铏氭瀯鑳滅巼鎴栫櫨鍒嗗埗鍒嗘暟銆?/small></section>';
  }
  const hasIcathiasFall=selectedAugKeys.includes('void_immolation');
  if(hasIcathiasFall){
   const questItem=key=>(dataPackage.items||[]).find(it=>it.external_key===key||String(it.item_id)===String(key)||String(it.name_en||'').toLowerCase()===String(key).toLowerCase());
   const questChip=(key,label)=>{const it=questItem(key),image=it?.image||(String(key)==='202'?'./assets/item-placeholder.svg':'');return '<span class="hf-quest-item">'+(image?img(image,label):'')+'<b>'+esc(label)+'</b></span>';};
-  html+='<section class="hf-augment-quest"><div class="hf-quest-head"><div><span class="hf-quest-kicker">任务型海克斯 · 独立装备路线</span><h3>艾卡西亚的陷落</h3></div><span class="hf-quest-tag">不计入普通六格推荐</span></div>';
-  html+='<div class="hf-quest-step"><b>1 · 立即获得</b><p>获得斑比的熔渣，并解锁同时购买两件献祭装备的资格。</p><div class="hf-quest-items">'+questChip('bamis_cinder','斑比的熔渣')+'</div></div>';
-  html+='<div class="hf-quest-step"><b>2 · 完成任务要求</b><p>持有以下两件装备：</p><div class="hf-quest-items">'+questChip('sunfire_aegis','日炎圣盾')+questChip('hollow_radiance','璀璨回响')+'</div></div>';
-  html+='<div class="hf-quest-step"><b>3 · 领取任务奖励</b><p>两件任务装备合成为虚空献祭，获得对应的击杀范围魔法伤害效果。</p><div class="hf-quest-items">'+questChip('202','虚空献祭')+'</div></div>';
-  html+='<p class="hf-quest-note">这条任务装备线单独展示，不应被当作潘森常规 AD 六格核心路线，也不会自动读取游戏内购买进度。</p></section>';
+  html+='<section class="hf-augment-quest"><div class="hf-quest-head"><div><span class="hf-quest-kicker">浠诲姟鍨嬫捣鍏嬫柉 路 鐙珛瑁呭璺嚎</span><h3>鑹惧崱瑗夸簹鐨勯櫡钀?/h3></div><span class="hf-quest-tag">涓嶈鍏ユ櫘閫氬叚鏍兼帹鑽?/span></div>';
+  html+='<div class="hf-quest-step"><b>1 路 绔嬪嵆鑾峰緱</b><p>鑾峰緱鏂戞瘮鐨勭啍娓ｏ紝骞惰В閿佸悓鏃惰喘涔颁袱浠剁尞绁澶囩殑璧勬牸銆?/p><div class="hf-quest-items">'+questChip('bamis_cinder','鏂戞瘮鐨勭啍娓?)+'</div></div>';
+  html+='<div class="hf-quest-step"><b>2 路 瀹屾垚浠诲姟瑕佹眰</b><p>鎸佹湁浠ヤ笅涓や欢瑁呭锛?/p><div class="hf-quest-items">'+questChip('sunfire_aegis','鏃ョ値鍦ｇ浘')+questChip('hollow_radiance','鐠€鐠ㄥ洖鍝?)+'</div></div>';
+  html+='<div class="hf-quest-step"><b>3 路 棰嗗彇浠诲姟濂栧姳</b><p>涓や欢浠诲姟瑁呭鍚堟垚涓鸿櫄绌虹尞绁紝鑾峰緱瀵瑰簲鐨勫嚮鏉€鑼冨洿榄旀硶浼ゅ鏁堟灉銆?/p><div class="hf-quest-items">'+questChip('202','铏氱┖鐚キ')+'</div></div>';
+  html+='<p class="hf-quest-note">杩欐潯浠诲姟瑁呭绾垮崟鐙睍绀猴紝涓嶅簲琚綋浣滄綐妫父瑙?AD 鍏牸鏍稿績璺嚎锛屼篃涓嶄細鑷姩璇诲彇娓告垙鍐呰喘涔拌繘搴︺€?/p></section>';
  }
  if(offersConfirmed&&currentOffers.length){
   const ranked=rankCurrentOffers().slice(0,3);
@@ -2982,24 +2982,24 @@ function renderAnalysis(){
   const bestLabel=topTied?'\u5e76\u5217\u53c2\u8003':'\u672c\u8f6e\u6700\u4f18\u5339\u914d';
   html+='<section class="hexforge-priority-panel"><div class="hexforge-priority-head"><div><span class="hexforge-priority-kicker">\u672c\u8f6e\u4f18\u5148\u63a8\u8350 \u00b7 \u7b2c '+(normalHexRoundCount()+1)+' \u8f6e</span><h3>'+(topTied?'\u5e76\u5217\uff1a'+ranked.filter(x=>x.tie).map(x=>x.name).join(' / '):best?'\u4f18\u5148\u8003\u8651\uff1a'+esc(best.name):'\u7b49\u5f85\u5019\u9009\u6d77\u514b\u65af')+'</h3></div><span class="hexforge-priority-tag">'+bestLabel+'</span></div>';
   if(best)html+='<p class="hexforge-priority-reason">'+esc(best.reason)+'</p>';else if(topTied)html+='<p class="hexforge-priority-reason">\u5f53\u524d\u6700\u9ad8\u5339\u914d\u5206\u76f8\u540c\uff0c\u8fd9\u4e9b\u9009\u9879\u5e76\u5217\uff0c\u4e0d\u6309\u5f55\u5165\u987a\u5e8f\u533a\u5206\u3002</p>';
-  const evidenceNames={augment_pair_data:'英雄强化组合记录',player_build_evidence:'玩家构筑记录',community_guides:'社区攻略',guide_claims:'攻略观点',community_combos:'社区组合目录',pair_rule_signals:'构筑规则联动',archetypes:'玩法流派',legacy_augment_statistics:'历史强化统计',legacy_build_candidates:'历史构筑分支',champion_fit:'英雄专属适配',champion_mechanism_terms:'技能机制匹配',champion_baseline_rank:'英雄基础排序',current_patch_augment_popularity:'当前版本出现率',research_hypotheses:'研究假设',shared_mechanism_terms:'已选强化机制交集',proposed_mechanism_relation:'机制关系线索',augment_item_signals:'强化装备关联'};
+  const evidenceNames={augment_pair_data:'鑻遍泟寮哄寲缁勫悎璁板綍',player_build_evidence:'鐜╁鏋勭瓚璁板綍',community_guides:'绀惧尯鏀荤暐',guide_claims:'鏀荤暐瑙傜偣',community_combos:'绀惧尯缁勫悎鐩綍',pair_rule_signals:'鏋勭瓚瑙勫垯鑱斿姩',archetypes:'鐜╂硶娴佹淳',legacy_augment_statistics:'鍘嗗彶寮哄寲缁熻',legacy_build_candidates:'鍘嗗彶鏋勭瓚鍒嗘敮',champion_fit:'鑻遍泟涓撳睘閫傞厤',champion_mechanism_terms:'鎶€鑳芥満鍒跺尮閰?,champion_baseline_rank:'鑻遍泟鍩虹鎺掑簭',current_patch_augment_popularity:'褰撳墠鐗堟湰鍑虹幇鐜?,research_hypotheses:'鐮旂┒鍋囪',shared_mechanism_terms:'宸查€夊己鍖栨満鍒朵氦闆?,proposed_mechanism_relation:'鏈哄埗鍏崇郴绾跨储',augment_item_signals:'寮哄寲瑁呭鍏宠仈'};
   const evidenceGroup=x=>{
    const keys=Object.keys(x.scoreContributions||{}).filter(k=>Number(x.scoreContributions[k])>0),groups=[];
-   if(keys.some(k=>['champion_baseline_rank','current_patch_augment_popularity','legacy_augment_statistics'].includes(k)))groups.push('统计/基础排序');
-   if(keys.some(k=>['augment_pair_data','player_build_evidence','community_guides','guide_claims','community_combos','pair_rule_signals','legacy_build_candidates'].includes(k)))groups.push('社区/构筑记录');
-   if(keys.some(k=>['champion_fit','champion_mechanism_terms','shared_mechanism_terms','proposed_mechanism_relation','augment_item_signals','archetypes','research_hypotheses'].includes(k)))groups.push('机制/适配推理');
-   if(Object.values(x.scorePenalties||{}).some(v=>Number(v)>0))groups.push('存在限制或冲突');
+   if(keys.some(k=>['champion_baseline_rank','current_patch_augment_popularity','legacy_augment_statistics'].includes(k)))groups.push('缁熻/鍩虹鎺掑簭');
+   if(keys.some(k=>['augment_pair_data','player_build_evidence','community_guides','guide_claims','community_combos','pair_rule_signals','legacy_build_candidates'].includes(k)))groups.push('绀惧尯/鏋勭瓚璁板綍');
+   if(keys.some(k=>['champion_fit','champion_mechanism_terms','shared_mechanism_terms','proposed_mechanism_relation','augment_item_signals','archetypes','research_hypotheses'].includes(k)))groups.push('鏈哄埗/閫傞厤鎺ㄧ悊');
+   if(Object.values(x.scorePenalties||{}).some(v=>Number(v)>0))groups.push('瀛樺湪闄愬埗鎴栧啿绐?);
    return groups;
   };
   html+='<div class="hexforge-priority-list">'+ranked.map((x,i)=>{
    const keys=Object.keys(x.scoreContributions||{}).filter(k=>Number(x.scoreContributions[k])>0),groups=evidenceGroup(x);
-   const chips=groups.length?groups.map(g=>'<i class="hf-evidence-chip">'+esc(g)+'</i>').join(''):'<i class="hf-evidence-chip is-empty">暂无直接证据</i>';
-   const details=keys.map(k=>evidenceNames[k]||k).join('、');
-   const evidenceLine=details?'<small class="hf-evidence-detail">依据：'+esc(details)+'</small>':(x.noEvidence?'<small class="hf-evidence-detail">当前没有匹配到可用的英雄专属统计、构筑或机制证据；仅作为候选保留。</small>':'');
-   const limitLine=Object.values(x.scorePenalties||{}).some(v=>Number(v)>0)?'<small class="hf-evidence-detail is-warning">注意：存在机制限制、收益递减或冲突提示。</small>':'';
+   const chips=groups.length?groups.map(g=>'<i class="hf-evidence-chip">'+esc(g)+'</i>').join(''):'<i class="hf-evidence-chip is-empty">鏆傛棤鐩存帴璇佹嵁</i>';
+   const details=keys.map(k=>evidenceNames[k]||k).join('銆?);
+   const evidenceLine=details?'<small class="hf-evidence-detail">渚濇嵁锛?+esc(details)+'</small>':(x.noEvidence?'<small class="hf-evidence-detail">褰撳墠娌℃湁鍖归厤鍒板彲鐢ㄧ殑鑻遍泟涓撳睘缁熻銆佹瀯绛戞垨鏈哄埗璇佹嵁锛涗粎浣滀负鍊欓€変繚鐣欍€?/small>':'');
+   const limitLine=Object.values(x.scorePenalties||{}).some(v=>Number(v)>0)?'<small class="hf-evidence-detail is-warning">娉ㄦ剰锛氬瓨鍦ㄦ満鍒堕檺鍒躲€佹敹鐩婇€掑噺鎴栧啿绐佹彁绀恒€?/small>':'';
    const evidenceRecords=(x.evidenceDetails||[]).slice(0,8);
-   const detailHtml=evidenceRecords.length?'<details class="hf-evidence-details"><summary>查看 '+evidenceRecords.length+' 条依据说明</summary>'+evidenceRecords.map(d=>'<div class="hf-evidence-record"><b>'+esc(d.family)+' · '+esc(d.title)+'</b><small>版本：'+esc(d.patch||'未注明')+'　状态：'+esc(d.status||'未注明')+(d.grade?'　等级：'+esc(d.grade):'')+(d.sample_count!==null?'　样本/支持数：'+esc(d.sample_count):'')+'</small>'+(d.confidence_basis?'<small>置信依据：'+esc(d.confidence_basis)+'</small>':'')+(d.notes?'<small class="hf-evidence-detail">'+esc(String(d.notes).slice(0,260))+'</small>':'')+'</div>').join('')+'</details>':'';
-   return '<div class="hexforge-priority-option '+(i===0&&!topTied?'is-first':'')+'"><span class="hexforge-priority-number">'+(x.tie?'并列':(i+1))+'</span><div class="hf-evidence-option-body"><b>'+esc(x.name)+'</b><small>'+(x.tie?'相同匹配度':'当前选择匹配度')+'</small><span class="hf-evidence-chips">'+chips+'</span>'+evidenceLine+limitLine+detailHtml+'</div></div>';
+   const detailHtml=evidenceRecords.length?'<details class="hf-evidence-details"><summary>鏌ョ湅 '+evidenceRecords.length+' 鏉′緷鎹鏄?/summary>'+evidenceRecords.map(d=>'<div class="hf-evidence-record"><b>'+esc(d.family)+' 路 '+esc(d.title)+'</b><small>鐗堟湰锛?+esc(d.patch||'鏈敞鏄?)+'銆€鐘舵€侊細'+esc(d.status||'鏈敞鏄?)+(d.grade?'銆€绛夌骇锛?+esc(d.grade):'')+(d.sample_count!==null?'銆€鏍锋湰/鏀寔鏁帮細'+esc(d.sample_count):'')+'</small>'+(d.confidence_basis?'<small>缃俊渚濇嵁锛?+esc(d.confidence_basis)+'</small>':'')+(d.notes?'<small class="hf-evidence-detail">'+esc(String(d.notes).slice(0,260))+'</small>':'')+'</div>').join('')+'</details>':'';
+   return '<div class="hexforge-priority-option '+(i===0&&!topTied?'is-first':'')+'"><span class="hexforge-priority-number">'+(x.tie?'骞跺垪':(i+1))+'</span><div class="hf-evidence-option-body"><b>'+esc(x.name)+'</b><small>'+(x.tie?'鐩稿悓鍖归厤搴?:'褰撳墠閫夋嫨鍖归厤搴?)+'</small><span class="hf-evidence-chips">'+chips+'</span>'+evidenceLine+limitLine+detailHtml+'</div></div>';
   }).join('')+'</div></section>';
  }
  if(g||activeSynergyRules.length){
@@ -3018,10 +3018,10 @@ function renderAnalysis(){
   const byOrder=new Map();
   finalItems.forEach(it=>{const n=Number(it.purchase_order);if(!byOrder.has(n))byOrder.set(n,[]);byOrder.get(n).push(it);});
   const hasRoute=[...byOrder.values()].some(x=>x.length);
-  const augmentZh=en=>{const a=(dataPackage.augments||[]).find(x=>String(x.name_en||'').toLowerCase()===String(en||'').toLowerCase());return a?.name||'官方中文名称待补';};
-  html+='<section class="simple-rec-section"><div class="simple-section-title">完整六格出装 <span>核心顺序 + 高频后续补位</span></div>';
+  const augmentZh=en=>{const a=(dataPackage.augments||[]).find(x=>String(x.name_en||'').toLowerCase()===String(en||'').toLowerCase());return a?.name||'瀹樻柟涓枃鍚嶇О寰呰ˉ';};
+  html+='<section class="simple-rec-section"><div class="simple-section-title">瀹屾暣鍏牸鍑鸿 <span>鏍稿績椤哄簭 + 楂橀鍚庣画琛ヤ綅</span></div>';
   if(starts.length){
-    html+='<div class="simple-item-subrow"><b>开局购买</b><div class="simple-item-options">';
+    html+='<div class="simple-item-subrow"><b>寮€灞€璐拱</b><div class="simple-item-options">';
     starts.forEach(it=>{const image=itemImage(it);html+='<span class="simple-boot-chip">'+(image?img(image,it.item_name):'')+'<span>'+esc(it.item_name)+'</span></span>';});
     html+='</div></div>';
   }
@@ -3033,50 +3033,50 @@ function renderAnalysis(){
       const completed=progressStates.some(x=>x==='owned'),hasParts=progressStates.some(x=>x==='components');
 
       if(!group.length){
-        html+='<div class="simple-item simple-item-missing"><span class="simple-item-number">'+slot+'</span><div class="simple-item-placeholder">待补数据</div><b>第 '+slot+' 格</b><small>当前资料未给出</small></div>';
+        html+='<div class="simple-item simple-item-missing"><span class="simple-item-number">'+slot+'</span><div class="simple-item-placeholder">寰呰ˉ鏁版嵁</div><b>绗?'+slot+' 鏍?/b><small>褰撳墠璧勬枡鏈粰鍑?/small></div>';
         continue;
       }
       const stages=group.map(x=>String(x.purchase_stage||''));
       const isRangePair=group.length>1&&stages.every(x=>x==='double_range');
       let label='';
-      if(group.length>1)label=isRangePair?'双射程海克斯条件组合':'同一购买阶段的备选';
+      if(group.length>1)label=isRangePair?'鍙屽皠绋嬫捣鍏嬫柉鏉′欢缁勫悎':'鍚屼竴璐拱闃舵鐨勫閫?;
       else{
         const stage=stages[0];
         const share=(String(group[0].recommendation_reason||'').match(/(\d+(?:\.\d+)?)%/)||[])[1];
-        label=stage==='core'?'核心第 '+slot+' 件':stage==='boot_in_build'?'常见鞋子 · 购买时机灵活':stage==='post_core_high_frequency'?'核心后高频补位'+(share?' · '+share+'%':''):stage==='mode_replacement'?'当前模式替换 · 第 '+slot+' 件':'后续选择';
+        label=stage==='core'?'鏍稿績绗?'+slot+' 浠?:stage==='boot_in_build'?'甯歌闉嬪瓙 路 璐拱鏃舵満鐏垫椿':stage==='post_core_high_frequency'?'鏍稿績鍚庨珮棰戣ˉ浣?+(share?' 路 '+share+'%':''):stage==='mode_replacement'?'褰撳墠妯″紡鏇挎崲 路 绗?'+slot+' 浠?:'鍚庣画閫夋嫨';
       }
       let visual='';
       if(group.length===1){
         const image=itemImage(group[0]);
-        visual=image?img(image,group[0].item_name):'<div class="simple-item-placeholder">装备</div>';
+        visual=image?img(image,group[0].item_name):'<div class="simple-item-placeholder">瑁呭</div>';
       }else{
         visual='<div class="simple-alt-icons">';
-        group.forEach(it=>{const image=itemImage(it);visual+=image?img(image,it.item_name):'<div class="simple-item-placeholder">装备</div>';});
+        group.forEach(it=>{const image=itemImage(it);visual+=image?img(image,it.item_name):'<div class="simple-item-placeholder">瑁呭</div>';});
         visual+='</div>';
       }
       const joiner=isRangePair?' + ':' / ';
-      html+='<div class="simple-item '+(completed?'inventory-complete':'')+'"><span class="simple-item-number">'+slot+'</span>'+visual+'<b>'+group.map(x=>esc(x.item_name)).join(joiner)+'</b><small>'+label+'</small>'+(completed?'<small class="inventory-state">✓ 已拥有 · 无需重复购买</small>':hasParts?'<small class="inventory-state">◐ 已拥有部分 · 继续合成</small>':'')+'</div>';
+      html+='<div class="simple-item '+(completed?'inventory-complete':'')+'"><span class="simple-item-number">'+slot+'</span>'+visual+'<b>'+group.map(x=>esc(x.item_name)).join(joiner)+'</b><small>'+label+'</small>'+(completed?'<small class="inventory-state">鉁?宸叉嫢鏈?路 鏃犻渶閲嶅璐拱</small>':hasParts?'<small class="inventory-state">鈼?宸叉嫢鏈夐儴鍒?路 缁х画鍚堟垚</small>':'')+'</div>';
     }
     const routeNote=dynamicRouteReady?'\u5df2\u6839\u636e\u5df2\u9009\u6d77\u514b\u65af\u5207\u6362\u4e3a\u300c'+(selectedBuildRule.playstyle_zh||'\u7279\u5316\u6784\u7b51')+'\u300d\u516d\u4ef6\u8def\u7ebf\uff1b\u524d\u4e09\u4ef6\u4f18\u5148\u6210\u578b\uff0c\u540e\u7eed\u683c\u6309\u654c\u65b9\u9635\u5bb9\u8c03\u6574\u3002':(bootInRoute?'\u524d\u4e09\u4ef6\u4f18\u5148\u6210\u578b\uff1b\u7b2c4\u683c\u7eb3\u5165\u5e38\u89c1\u978b\u5b50\uff0c\u7b2c5\u20146\u683c\u8865\u8db3\u5bf9\u5c40\u9700\u6c42\uff0c\u978b\u5b50\u8d2d\u4e70\u65f6\u673a\u53ef\u7075\u6d3b\u8c03\u6574\u3002':'\u524d\u4e09\u4ef6\u4f18\u5148\u6210\u578b\uff1b\u7b2c4\u20146\u683c\u7528\u4e8e\u8865\u8db3\u5bf9\u5c40\u9700\u6c42\uff0c\u540e\u7eed\u88c5\u5907\u53ef\u6839\u636e\u654c\u65b9\u9635\u5bb9\u8c03\u6574\u3002');
     const finalRouteNote=bootDataState==='incomplete'?(bootInRoute?routeNote+'\u978b\u5b50\u7edf\u8ba1\u4e0d\u5b8c\u6574\uff0c\u4f46\u8be5\u978b\u8d2d\u4e70\u6bd4\u4f8b\u8d85\u8fc7\u534a\u6570\u6837\u672c\uff0c\u5df2\u7eb3\u5165\u516d\u683c\u53c2\u8003\u3002':routeNote+'\u978b\u5b50\u7edf\u8ba1\u4e0d\u5b8c\u6574\uff0c\u9ed8\u8ba4\u8def\u7ebf\u672a\u5f3a\u884c\u7eb3\u5165\u978b\u5b50\u3002'):routeNote;
     html+='</div><p class="simple-data-note">'+finalRouteNote+'</p>';
     html+='<p class="simple-data-note">\u5b8c\u6574\u88c5\u5907\u8def\u7ebf\u5df2\u6309\u4f18\u5148\u987a\u5e8f\u5217\u51fa\uff1b\u9875\u9762\u4e0d\u4f1a\u8bfb\u53d6\u6e38\u620f\u5185\u5e93\u5b58\uff1b\u5982\u9700\u663e\u793a\u5df2\u8d2d\u4e70\u6216\u5408\u6210\u8fdb\u5ea6\uff0c\u8bf7\u5728\u88c5\u5907\u5e93\u5b58\u533a\u624b\u52a8\u767b\u8bb0\u3002\u5df2\u8d2d\u88c5\u5907\u65e0\u9700\u51fa\u552e\u3002</p>';
 
-  }else html+='<p class="simple-no-data">暂时没有可靠的六格装备数据，不会用猜测补齐。</p>';
+  }else html+='<p class="simple-no-data">鏆傛椂娌℃湁鍙潬鐨勫叚鏍艰澶囨暟鎹紝涓嶄細鐢ㄧ寽娴嬭ˉ榻愩€?/p>';
   if(boots.length||bootSummary){
-    html+='<div class="simple-item-subrow"><b>鞋子选择</b><div class="simple-item-options">';
+    html+='<div class="simple-item-subrow"><b>闉嬪瓙閫夋嫨</b><div class="simple-item-options">';
     if(bootSummary)html+='<span class="simple-data-note">'+esc(bootSummary)+'</span>';
     boots.slice().sort((a,b)=>{const pa=Number((String(a.recommendation_reason||'').match(/(\d+(?:\.\d+)?)%/)||[])[1]||0),pb=Number((String(b.recommendation_reason||'').match(/(\d+(?:\.\d+)?)%/)||[])[1]||0);return pb-pa;}).forEach(it=>{
       const image=itemImage(it),share=(String(it.recommendation_reason||'').match(/(\d+(?:\.\d+)?)%/)||[])[1];
-      html+='<span class="simple-boot-chip">'+(image?img(image,it.item_name):'')+'<span>'+esc(it.item_name)+(share?' · '+share+'%':'')+'</span></span>';
+      html+='<span class="simple-boot-chip">'+(image?img(image,it.item_name):'')+'<span>'+esc(it.item_name)+(share?' 路 '+share+'%':'')+'</span></span>';
     });
     html+='</div></div>';
   }
   if(alternatives.length){
-    html+='<div class="simple-item-subrow"><b>其他可替换装备</b><div class="simple-item-options">';
+    html+='<div class="simple-item-subrow"><b>鍏朵粬鍙浛鎹㈣澶?/b><div class="simple-item-options">';
     alternatives.forEach(it=>{
       const image=itemImage(it),share=(String(it.recommendation_reason||'').match(/(\d+(?:\.\d+)?)%/)||[])[1];
-      html+='<span class="simple-boot-chip">'+(image?img(image,it.item_name):'')+'<span>'+esc(it.item_name)+(share?' · '+share+'%':'')+'</span></span>';
+      html+='<span class="simple-boot-chip">'+(image?img(image,it.item_name):'')+'<span>'+esc(it.item_name)+(share?' 路 '+share+'%':'')+'</span></span>';
     });
     html+='</div></div>';
   }
@@ -3117,13 +3117,13 @@ function renderAnalysis(){
     html+='<p class="hf-route-note"><b>\u6309\u8ba1\u65f6/\u9009\u62e9\u8f6e\u6b21\u4f30\u7b97</b> '+elapsedLabel+' \u00b7 \u6b63\u5e38\u9009\u62e9 '+normalHexRoundCount()+'/'+hexRoundLimit()+' \u00b7 \u5f53\u524d\u4f18\u5148\u76ee\u6807\uff1a'+(estimatedTarget?esc(estimatedTarget.name):'\u65e0')+'\uff08'+estimateLabel+'\uff09\u00b7 \u5408\u6210\u7ec4\u4ef6\uff1a'+esc(recipeLabel)+'\u3002\u8fd9\u662f\u8d2d\u4e70\u4f18\u5148\u7ea7\u4f30\u7b97\uff0c\u4e0d\u662f\u5b9e\u9645\u80cc\u5305\u8bc6\u522b\uff1b\u4e0d\u4f1a\u81ea\u52a8\u6807\u8bb0\u5df2\u8d2d\uff0c\u4e5f\u4e0d\u4f1a\u8981\u6c42\u51fa\u552e\u5df2\u6709\u88c5\u5907\u3002</p>';
     if(detailItems.length){
      html+='<div class="hf-route-items">';
-     detailItems.slice(0,6).forEach((it,i)=>{const image=itemImage({item_id:it.item_id,item_name_en:it.name_en,item_name:it.name});const manualOwned=manualPurchasedItems.has(String(it.external_key||''));html+='<div class="hf-route-item '+(manualOwned?'is-manual-owned':'')+'"><em>'+(i+1)+'</em>'+(image?img(image,it.name):'<span class="hf-route-item-empty">装备</span>')+'<b>'+esc(it.name)+'</b><button type="button" class="hf-purchase-toggle" data-manual-purchased="'+esc(it.external_key||'')+'">'+(manualOwned?'已标记购买 · 撤销':'标记已购买')+'</button></div>';});
+     detailItems.slice(0,6).forEach((it,i)=>{const image=itemImage({item_id:it.item_id,item_name_en:it.name_en,item_name:it.name});const manualOwned=manualPurchasedItems.has(String(it.external_key||''));html+='<div class="hf-route-item '+(manualOwned?'is-manual-owned':'')+'"><em>'+(i+1)+'</em>'+(image?img(image,it.name):'<span class="hf-route-item-empty">瑁呭</span>')+'<b>'+esc(it.name)+'</b><button type="button" class="hf-purchase-toggle" data-manual-purchased="'+esc(it.external_key||'')+'">'+(manualOwned?'宸叉爣璁拌喘涔?路 鎾ら攢':'鏍囪宸茶喘涔?)+'</button></div>';});
      html+='</div>';
     }else html+='<p class="hf-route-note">\u5f53\u524d\u89c4\u5219\u6ca1\u6709\u989d\u5916\u88c5\u5907\u987a\u5e8f\uff0c\u6cbf\u7528\u4e0a\u65b9\u57fa\u7840\u8def\u7ebf\u3002</p>';
-    if(coreItems.length)html+='<p class="hf-route-note"><b>\u6838\u5fc3\u88c5\u5907</b>'+esc(coreItems.map(x=>x.name).join('、'))+'</p>';
-    if(situItems.length)html+='<p class="hf-route-note"><b>\u60c5\u5883\u88c5\u5907</b>'+esc(situItems.map(x=>x.name).join('、'))+'</p>';
+    if(coreItems.length)html+='<p class="hf-route-note"><b>\u6838\u5fc3\u88c5\u5907</b>'+esc(coreItems.map(x=>x.name).join('銆?))+'</p>';
+    if(situItems.length)html+='<p class="hf-route-note"><b>\u60c5\u5883\u88c5\u5907</b>'+esc(situItems.map(x=>x.name).join('銆?))+'</p>';
     if(selectedBuildRule.explanation_zh)html+='<p class="hf-route-reason">'+esc(selectedBuildRule.explanation_zh)+'</p>';
-    if((selectedBuildRule.mechanism_chain||[]).length)html+='<p class="hf-route-note"><b>\u673a\u5236\u94fe</b>'+esc(selectedBuildRule.mechanism_chain.slice(0,2).join('；'))+'</p>';
+    if((selectedBuildRule.mechanism_chain||[]).length)html+='<p class="hf-route-note"><b>\u673a\u5236\u94fe</b>'+esc(selectedBuildRule.mechanism_chain.slice(0,2).join('锛?))+'</p>';
     html+='<p class="hf-route-disclaimer">\u8def\u7ebf\u6839\u636e\u5df2\u9009\u6d77\u514b\u65af\u751f\u6210\uff1b\u4e0d\u4f1a\u8981\u6c42\u51fa\u552e\u5df2\u8d2d\u88c5\u5907\u3002\u9875\u9762\u4e0d\u4f1a\u81ea\u52a8\u8bfb\u53d6\u5e93\u5b58\uff0c\u8fdb\u5ea6\u9700\u624b\u52a8\u6807\u8bb0\u3002</p></div>';
    }
    html+='</section>';
@@ -3165,19 +3165,19 @@ function renderAnalysis(){
  // Build analysis content is rendered inline with the main build section.
 
   if(matchingCombos.length){
-   html+='<section class="simple-rec-section"><div class="simple-section-title">海克斯联动玩法 <span>'+(selectedHex.length?'根据本局已选重新筛选':'当前英雄可尝试的玩法')+'</span></div><div class="simple-community-list">';
+   html+='<section class="simple-rec-section"><div class="simple-section-title">娴峰厠鏂仈鍔ㄧ帺娉?<span>'+(selectedHex.length?'鏍规嵁鏈眬宸查€夐噸鏂扮瓫閫?:'褰撳墠鑻遍泟鍙皾璇曠殑鐜╂硶')+'</span></div><div class="simple-community-list">';
    matchingCombos.slice(0,selectedHex.length?3:2).forEach(c=>{
     const names=(c.augment_names_zh||[]).filter(Boolean);
-    const title=names.join(' + ')||'属性联动玩法';
+    const title=names.join(' + ')||'灞炴€ц仈鍔ㄧ帺娉?;
     let desc=String(c.description_zh||'').trim();
-    desc=desc.replace(/^(?:S\+?|A|B|C)级(?:联动|组合)?[：:\s]*/,'');
+    desc=desc.replace(/^(?:S\+?|A|B|C)绾??:鑱斿姩|缁勫悎)?[锛?\s]*/,'');
     (dataPackage.augments||[]).forEach(a=>{if(a.name_en&&a.name)desc=desc.split(a.name_en).join(a.name);});
     (dataPackage.items||[]).forEach(it=>{if(it.name_en&&it.name)desc=desc.split(it.name_en).join(it.name);});
     if(current.name_en&&current.name)desc=desc.split(current.name_en).join(current.name);
     const itemIds=c.mentioned_item_ids||[],itemNames=c.mentioned_item_names_zh||[];
-    html+='<article class="simple-community-card"><h4>'+esc(title)+'</h4><p>'+esc(desc||'这组海克斯存在可参考的玩法组合，装备仍需结合本局阵容判断。')+'</p>';
+    html+='<article class="simple-community-card"><h4>'+esc(title)+'</h4><p>'+esc(desc||'杩欑粍娴峰厠鏂瓨鍦ㄥ彲鍙傝€冪殑鐜╂硶缁勫悎锛岃澶囦粛闇€缁撳悎鏈眬闃靛鍒ゆ柇銆?)+'</p>';
     if(itemNames.length){
-     html+='<div class="simple-community-items"><b>联动装备</b>';
+     html+='<div class="simple-community-items"><b>鑱斿姩瑁呭</b>';
      itemNames.forEach((n,i)=>{const image=itemImage({item_id:itemIds[i],item_name:n,item_name_en:''});html+='<span class="simple-boot-chip">'+(image?img(image,n):'')+'<span>'+esc(n)+'</span></span>';});
      html+='</div>';
     }
@@ -3185,51 +3185,51 @@ function renderAnalysis(){
    });
    html+='</div></section>';
   }else if(selectedHex.length){
-   html+='<section class="simple-rec-section"><div class="simple-section-title">海克斯联动玩法</div><p class="simple-dynamic-note">当前选择暂时没有匹配到完整的玩家组合路线；先保留基础六格装备，不为了凑联动强行换装。</p></section>';
+   html+='<section class="simple-rec-section"><div class="simple-section-title">娴峰厠鏂仈鍔ㄧ帺娉?/div><p class="simple-dynamic-note">褰撳墠閫夋嫨鏆傛椂娌℃湁鍖归厤鍒板畬鏁寸殑鐜╁缁勫悎璺嚎锛涘厛淇濈暀鍩虹鍏牸瑁呭锛屼笉涓轰簡鍑戣仈鍔ㄥ己琛屾崲瑁呫€?/p></section>';
   }
   if(matchingGuides.length){
-   html+='<section class="simple-rec-section"><div class="simple-section-title">其他可行玩法 <span>补充玩法路线</span></div><div class="simple-community-list">';
+   html+='<section class="simple-rec-section"><div class="simple-section-title">鍏朵粬鍙鐜╂硶 <span>琛ュ厖鐜╂硶璺嚎</span></div><div class="simple-community-list">';
    matchingGuides.slice(0,2).forEach(guide=>{
-    html+='<article class="simple-community-card"><h4>'+esc(guide.playstyle_zh||'补充玩法路线')+'</h4>';
+    html+='<article class="simple-community-card"><h4>'+esc(guide.playstyle_zh||'琛ュ厖鐜╂硶璺嚎')+'</h4>';
     const publicGuideDescription=String(guide.description||'').trim();
-    if(publicGuideDescription&&!/(?:外号|视频标题|内部备注|内部注释|整理备注)/.test(publicGuideDescription))html+='<p class="simple-community-foot">'+esc(publicGuideDescription)+'</p>';
+    if(publicGuideDescription&&!/(?:澶栧彿|瑙嗛鏍囬|鍐呴儴澶囨敞|鍐呴儴娉ㄩ噴|鏁寸悊澶囨敞)/.test(publicGuideDescription))html+='<p class="simple-community-foot">'+esc(publicGuideDescription)+'</p>';
     (guide.item_sections||[]).forEach(sec=>{
      const its=(sec.items||[]).filter(it=>it.item_id&&it.name_zh&&it.item_key&&(dataPackage.items||[]).some(now=>now.external_key===it.item_key));
      if(!its.length)return;
      const raw=String(sec.section||'');
-     const label=raw==='Start'?'开局购买':raw==='Boots'?'鞋子选择':raw==='Core'?'核心装备':raw==='Options'?'可选装备':raw.toLowerCase().includes('squish')?'对脆皮':raw.toLowerCase().includes('tank')?'对坦克/混合阵容':'其他装备';
+     const label=raw==='Start'?'寮€灞€璐拱':raw==='Boots'?'闉嬪瓙閫夋嫨':raw==='Core'?'鏍稿績瑁呭':raw==='Options'?'鍙€夎澶?:raw.toLowerCase().includes('squish')?'瀵硅剢鐨?:raw.toLowerCase().includes('tank')?'瀵瑰潶鍏?娣峰悎闃靛':'鍏朵粬瑁呭';
      html+='<div class="simple-item-subrow"><b>'+esc(label)+'</b><div class="simple-item-options">';
      its.forEach(it=>{const image=itemImage({item_id:it.item_id,item_name_en:it.name_en,item_name:it.name_zh});html+='<span class="simple-boot-chip">'+(image?img(image,it.name_zh):'')+'<span>'+esc(it.name_zh)+'</span></span>';});
      html+='</div></div>';
     });
     const guideAug=(guide.augment_recommendations||[]).slice(0,6);
     if(guideAug.length){
-     html+='<div class="simple-community-items"><b>适配海克斯</b>';
-     guideAug.forEach(a=>{const ax=(dataPackage.augments||[]).find(z=>z.external_key===a.augment_key);html+='<span class="simple-augment">'+(ax?.image?img(ax.image,a.name_zh):'')+esc(a.name_zh||'海克斯')+'</span>';});
+     html+='<div class="simple-community-items"><b>閫傞厤娴峰厠鏂?/b>';
+     guideAug.forEach(a=>{const ax=(dataPackage.augments||[]).find(z=>z.external_key===a.augment_key);html+='<span class="simple-augment">'+(ax?.image?img(ax.image,a.name_zh):'')+esc(a.name_zh||'娴峰厠鏂?)+'</span>';});
      html+='</div>';
     }
-    const guideFoot=guide.status==='mechanism_inference'?'定位兜底推荐：依据英雄技能机制与强化效果整理，不代表玩家实测或胜率统计。':'补充玩法参考；实际选择仍需结合本局阵容与已选强化。';
+    const guideFoot=guide.status==='mechanism_inference'?'瀹氫綅鍏滃簳鎺ㄨ崘锛氫緷鎹嫳闆勬妧鑳芥満鍒朵笌寮哄寲鏁堟灉鏁寸悊锛屼笉浠ｈ〃鐜╁瀹炴祴鎴栬儨鐜囩粺璁°€?:'琛ュ厖鐜╂硶鍙傝€冿紱瀹為檯閫夋嫨浠嶉渶缁撳悎鏈眬闃靛涓庡凡閫夊己鍖栥€?;
     html+='<p class="simple-community-foot">'+esc(guideFoot)+'</p></article>';
    });
    html+='</div></section>';
   }
 
   if(matchingPlayerClusters.length){
-   html+='<section class="simple-rec-section"><div class="simple-section-title">补充玩法参考 <span>重复出现的组合优先展示</span></div><div class="simple-community-list">';
+   html+='<section class="simple-rec-section"><div class="simple-section-title">琛ュ厖鐜╂硶鍙傝€?<span>閲嶅鍑虹幇鐨勭粍鍚堜紭鍏堝睍绀?/span></div><div class="simple-community-list">';
    matchingPlayerClusters.slice(0,selectedHex.length?3:2).forEach(c=>{
     
-    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(c.playstyle_zh||'其他构筑参考')+'</h4></div>';
+    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(c.playstyle_zh||'鍏朵粬鏋勭瓚鍙傝€?)+'</h4></div>';
     if((c.augment_names_zh||[]).length){
-     html+='<div class="simple-community-items"><b>适配海克斯</b>';
+     html+='<div class="simple-community-items"><b>閫傞厤娴峰厠鏂?/b>';
      (c.augment_names_zh||[]).forEach((n,i)=>{const ax=(dataPackage.augments||[]).find(a=>a.external_key===(c.augment_keys||[])[i]||a.name===n);html+='<span class="simple-augment">'+(ax?.image?img(ax.image,n):'')+esc(n)+'</span>';});
      html+='</div>';
     }
     if((c.item_names_zh||[]).length){
-     html+='<div class="simple-community-items"><b>分享装备</b>';
+     html+='<div class="simple-community-items"><b>鍒嗕韩瑁呭</b>';
      (c.item_names_zh||[]).forEach((n,i)=>{const it=(dataPackage.items||[]).find(x=>x.external_key===(c.item_keys||[])[i]);const image=it?itemImage({item_id:it.item_id,item_name:it.name,item_name_en:it.name_en}):'';html+='<span class="simple-boot-chip">'+(image?img(image,n):'')+'<span>'+esc(n)+'</span></span>';});
      html+='</div>';
     }else{
-     html+='<p class="simple-community-foot">当前构筑没有明确装备顺序，先结合上方当前六格出装。</p>';
+     html+='<p class="simple-community-foot">褰撳墠鏋勭瓚娌℃湁鏄庣‘瑁呭椤哄簭锛屽厛缁撳悎涓婃柟褰撳墠鍏牸鍑鸿銆?/p>';
     }
     
     
@@ -3246,44 +3246,44 @@ function renderAnalysis(){
   }).filter(r=>!selectedBranchKeys.size||r._selectedMatches>0||!r._mentionCount)
    .sort((a,b)=>b._selectedMatches-a._selectedMatches||b.source_count-a.source_count||b._mentionCount-a._mentionCount);
   if(displayPlaystyleBranches.length){
-   html+='<section class="simple-rec-section"><div class="simple-section-title">补充玩法候选 <span>版本未确认 · 方向参考</span></div><div class="simple-community-list">';
+   html+='<section class="simple-rec-section"><div class="simple-section-title">琛ュ厖鐜╂硶鍊欓€?<span>鐗堟湰鏈‘璁?路 鏂瑰悜鍙傝€?/span></div><div class="simple-community-list">';
    displayPlaystyleBranches.slice(0,selectedHex.length?4:3).forEach(branch=>{
-    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(branch.title||'玩家玩法方向')+'</h4><span class="hf-evidence-chip">版本未确认</span></div>';
+    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(branch.title||'鐜╁鐜╂硶鏂瑰悜')+'</h4><span class="hf-evidence-chip">鐗堟湰鏈‘璁?/span></div>';
     if(branch.summary)html+='<p>'+esc(branch.summary)+'</p>';
     const specific=(branch.specific_augment_keys||[]).map(k=>(dataPackage.augments||[]).find(a=>a.external_key===k)).filter(Boolean);
     const pool=(branch.option_pool_augment_keys||[]).map(k=>(dataPackage.augments||[]).find(a=>a.external_key===k)).filter(Boolean);
     if(specific.length){
-     html+='<div class="simple-community-items"><b>具体提及的强化（不代表必须同时选择）</b>';
+     html+='<div class="simple-community-items"><b>鍏蜂綋鎻愬強鐨勫己鍖栵紙涓嶄唬琛ㄥ繀椤诲悓鏃堕€夋嫨锛?/b>';
      specific.forEach(a=>html+='<span class="simple-augment">'+(a.image?img(a.image,a.name):'')+esc(a.name)+'</span>');
      html+='</div>';
     }
     if(pool.length){
-     html+='<div class="simple-community-items"><b>备选池提及（不是固定组合）</b>';
+     html+='<div class="simple-community-items"><b>澶囬€夋睜鎻愬強锛堜笉鏄浐瀹氱粍鍚堬級</b>';
      pool.slice(0,12).forEach(a=>html+='<span class="simple-augment">'+(a.image?img(a.image,a.name):'')+esc(a.name)+'</span>');
-     if(pool.length>12)html+='<span class="simple-boot-chip">另有 '+(pool.length-12)+' 项</span>';
+     if(pool.length>12)html+='<span class="simple-boot-chip">鍙︽湁 '+(pool.length-12)+' 椤?/span>';
      html+='</div>';
     }
     const mentionedItems=(branch.mentioned_item_keys||[]).map(k=>(dataPackage.items||[]).find(it=>it.external_key===k)).filter(Boolean);
     if(mentionedItems.length){
-     html+='<div class="simple-community-items"><b>提及装备（未确认购买顺序）</b>';
+     html+='<div class="simple-community-items"><b>鎻愬強瑁呭锛堟湭纭璐拱椤哄簭锛?/b>';
      mentionedItems.slice(0,12).forEach(it=>{const image=itemImage({item_id:it.item_id,item_name:it.name,item_name_en:it.name_en});html+='<span class="simple-boot-chip">'+(image?img(image,it.name):'')+'<span>'+esc(it.name)+'</span></span>';});
-     if(mentionedItems.length>12)html+='<span class="simple-boot-chip">另有 '+(mentionedItems.length-12)+' 件</span>';
+     if(mentionedItems.length>12)html+='<span class="simple-boot-chip">鍙︽湁 '+(mentionedItems.length-12)+' 浠?/span>';
      html+='</div>';
     }
-    html+='<p class="simple-community-foot">补充玩法参考；当前游戏版本适配尚未确认，不能据此认定胜率或固定出装顺序。整理条目数：'+(Number(branch.source_count)||1)+'</p></article>';
+    html+='<p class="simple-community-foot">琛ュ厖鐜╂硶鍙傝€冿紱褰撳墠娓告垙鐗堟湰閫傞厤灏氭湭纭锛屼笉鑳芥嵁姝よ瀹氳儨鐜囨垨鍥哄畾鍑鸿椤哄簭銆傛暣鐞嗘潯鐩暟锛?+(Number(branch.source_count)||1)+'</p></article>';
    });
    html+='</div></section>';
   }
-  html+='<section class="simple-rec-section"><div class="simple-section-title">本局海克斯 · 实时联动 <span>'+selectedHex.length+' 张已选择</span></div>';
+  html+='<section class="simple-rec-section"><div class="simple-section-title">鏈眬娴峰厠鏂?路 瀹炴椂鑱斿姩 <span>'+selectedHex.length+' 寮犲凡閫夋嫨</span></div>';
   if(selectedHex.length){
    if((selectedAugKeys||[]).includes('upgrade_sheen')){
     const spellbladeItems=(dataPackage.items||[]).filter(it=>/spellblade/i.test(String(it.official_description_en||'')));
     const routeKeys=(selectedBuildRule?.item_order_keys||[]);
     const routeSpellblade=routeKeys.map(k=>spellbladeItems.find(it=>it.external_key===k)).filter(Boolean);
-    html+='<div class="simple-dynamic-note">'+(routeSpellblade.length?'当前路线包含可受 Upgrade Sheen 强化的咒刃装备：'+esc(routeSpellblade.map(it=>it.name).join('、'))+'。':'注意：已选「升级：耀光」，但当前六件主路线没有匹配到带有 Spellblade（咒刃）效果的装备。数据中可识别的候选包括：'+esc(spellbladeItems.map(it=>it.name).join('、'))+'。这些只是效果匹配候选，不代表已经验证适合当前英雄；本轮不会擅自替换装备。')+'</div>';
+    html+='<div class="simple-dynamic-note">'+(routeSpellblade.length?'褰撳墠璺嚎鍖呭惈鍙彈 Upgrade Sheen 寮哄寲鐨勫拻鍒冭澶囷細'+esc(routeSpellblade.map(it=>it.name).join('銆?))+'銆?:'娉ㄦ剰锛氬凡閫夈€屽崌绾э細鑰€鍏夈€嶏紝浣嗗綋鍓嶅叚浠朵富璺嚎娌℃湁鍖归厤鍒板甫鏈?Spellblade锛堝拻鍒冿級鏁堟灉鐨勮澶囥€傛暟鎹腑鍙瘑鍒殑鍊欓€夊寘鎷細'+esc(spellbladeItems.map(it=>it.name).join('銆?))+'銆傝繖浜涘彧鏄晥鏋滃尮閰嶅€欓€夛紝涓嶄唬琛ㄥ凡缁忛獙璇侀€傚悎褰撳墠鑻遍泟锛涙湰杞笉浼氭搮鑷浛鎹㈣澶囥€?)+'</div>';
    }
-   if(normalHexRoundCount()>=hexRoundLimit())html+='<div class="simple-dynamic-note positive"><b>本局海克斯已选满（'+normalHexRoundCount()+'/'+hexRoundLimit()+'）</b><br>以下分析已纳入全部已选强化。没有匹配到专属路线证据的强化会明确保留为未知，不会被虚构成已验证联动。</div>';
-   html+='<div class="simple-augment-list">'+selectedHex.map(x=>'<span class="simple-augment is-picked">'+(x.image?img(x.image,x.name,x.fallbackImage):'')+esc(x.name)+' <i>已选</i></span>').join('')+'</div>';
+   if(normalHexRoundCount()>=hexRoundLimit())html+='<div class="simple-dynamic-note positive"><b>鏈眬娴峰厠鏂凡閫夋弧锛?+normalHexRoundCount()+'/'+hexRoundLimit()+'锛?/b><br>浠ヤ笅鍒嗘瀽宸茬撼鍏ュ叏閮ㄥ凡閫夊己鍖栥€傛病鏈夊尮閰嶅埌涓撳睘璺嚎璇佹嵁鐨勫己鍖栦細鏄庣‘淇濈暀涓烘湭鐭ワ紝涓嶄細琚櫄鏋勬垚宸查獙璇佽仈鍔ㄣ€?/div>';
+   html+='<div class="simple-augment-list">'+selectedHex.map(x=>'<span class="simple-augment is-picked">'+(x.image?img(x.image,x.name,x.fallbackImage):'')+esc(x.name)+' <i>宸查€?/i></span>').join('')+'</div>';
    if(selectedEffectRows.length){
     html+='<div class="simple-augment-effect-list">';
     selectedEffectRows.forEach(x=>html+='<div class="simple-augment-effect"><b>'+esc(x.name)+'</b><span>'+esc(x.effect)+'</span>'+(x.mechanismHint?'<small class="simple-augment-mechanism">'+esc(x.mechanismHint)+'</small>':'')+'</div>');
@@ -3291,44 +3291,44 @@ function renderAnalysis(){
    }
 
    if(selectedPairRelations.length){
-    html+='<div class="simple-pair-list"><b>组合机制提醒</b>';
-    selectedPairRelations.forEach(p=>html+='<div>'+esc(p.explanation||'当前组合存在已记录的机制限制。')+'</div>');
+    html+='<div class="simple-pair-list"><b>缁勫悎鏈哄埗鎻愰啋</b>';
+    selectedPairRelations.forEach(p=>html+='<div>'+esc(p.explanation||'褰撳墠缁勫悎瀛樺湪宸茶褰曠殑鏈哄埗闄愬埗銆?)+'</div>');
     html+='</div>';
    }
    if(selectedChampionFitRows.length){
-    const fitHeading='英雄技能交互关系';
+    const fitHeading='鑻遍泟鎶€鑳戒氦浜掑叧绯?;
     html+='<div class="simple-pair-list"><b>'+fitHeading+'</b>';
-    selectedChampionFitRows.slice(0,6).forEach(r=>html+='<div>'+esc(r.explanation||'存在待验证的技能交互关系')+'</div>');
+    selectedChampionFitRows.slice(0,6).forEach(r=>html+='<div>'+esc(r.explanation||'瀛樺湪寰呴獙璇佺殑鎶€鑳戒氦浜掑叧绯?)+'</div>');
     html+='</div>';
    }
    if(dynamicRouteReady)html+='<p class="simple-dynamic-note positive">\u5df2\u89e6\u53d1\u7279\u5316\u6784\u7b51\uff1a\u5df2\u6309\u5f53\u524d\u6d77\u514b\u65af\u91cd\u65b0\u8ba1\u7b97\u516d\u4ef6\u88c5\u5907\u4e0e\u5c5e\u6027\u953b\u9020\u3002</p>';
    else if(matchedSelected.length)html+='<p class="simple-dynamic-note positive">\u4e0e\u57fa\u7840\u6784\u7b51\u65b9\u5411\u76f8\u7b26\uff0c\u7ee7\u7eed\u5f3a\u5316\u5f53\u524d\u8def\u7ebf\u3002</p>';
    else html+='<p class="simple-dynamic-note">\u5c1a\u672a\u547d\u4e2d\u6709\u5b8c\u6574\u516d\u4ef6\u8def\u7ebf\u7684\u7279\u5316\u89c4\u5219\uff0c\u6682\u65f6\u4fdd\u7559\u57fa\u7840\u88c5\u5907\u3002</p>';
    if(activePairs.length){
-    html+='<div class="simple-pair-list"><b>已触发的组合线索</b>';
-    activePairs.forEach(p=>html+='<div>✦ '+esc(augmentZh(p.augment_a_en))+' + '+esc(augmentZh(p.augment_b_en))+' <small>存在组合方向，仍需结合本局实际效果判断</small></div>');
+    html+='<div class="simple-pair-list"><b>宸茶Е鍙戠殑缁勫悎绾跨储</b>';
+    activePairs.forEach(p=>html+='<div>鉁?'+esc(augmentZh(p.augment_a_en))+' + '+esc(augmentZh(p.augment_b_en))+' <small>瀛樺湪缁勫悎鏂瑰悜锛屼粛闇€缁撳悎鏈眬瀹為檯鏁堟灉鍒ゆ柇</small></div>');
     html+='</div>';
    }else if(nextPairs.length){
-    html+='<div class="simple-pair-list"><b>本轮可留意的联动</b>';
-    nextPairs.forEach(p=>{const a=String(p.augment_a_en||''),b=String(p.augment_b_en||'');const next=selectedKeys.includes(a.toLowerCase())?b:a;html+='<div>✦ '+esc(augmentZh(next))+' <small>与已选海克斯存在搭配方向，优先级仍需结合实际选项判断</small></div>';});
+    html+='<div class="simple-pair-list"><b>鏈疆鍙暀鎰忕殑鑱斿姩</b>';
+    nextPairs.forEach(p=>{const a=String(p.augment_a_en||''),b=String(p.augment_b_en||'');const next=selectedKeys.includes(a.toLowerCase())?b:a;html+='<div>鉁?'+esc(augmentZh(next))+' <small>涓庡凡閫夋捣鍏嬫柉瀛樺湪鎼厤鏂瑰悜锛屼紭鍏堢骇浠嶉渶缁撳悎瀹為檯閫夐」鍒ゆ柇</small></div>';});
     html+='</div>';
-   }else html+='<p class="simple-dynamic-note">暂未找到这组海克斯的直接组合记录。系统会继续按基础构筑推荐，并等待更多可靠证据。</p>';
-  }else html+='<p class="simple-dynamic-note">选择第一张海克斯后，这里会显示它与基础构筑的匹配情况、已知组合线索，以及下一轮值得留意的联动。</p>';
+   }else html+='<p class="simple-dynamic-note">鏆傛湭鎵惧埌杩欑粍娴峰厠鏂殑鐩存帴缁勫悎璁板綍銆傜郴缁熶細缁х画鎸夊熀纭€鏋勭瓚鎺ㄨ崘锛屽苟绛夊緟鏇村鍙潬璇佹嵁銆?/p>';
+  }else html+='<p class="simple-dynamic-note">閫夋嫨绗竴寮犳捣鍏嬫柉鍚庯紝杩欓噷浼氭樉绀哄畠涓庡熀纭€鏋勭瓚鐨勫尮閰嶆儏鍐点€佸凡鐭ョ粍鍚堢嚎绱紝浠ュ強涓嬩竴杞€煎緱鐣欐剰鐨勮仈鍔ㄣ€?/p>';
   html+='</section>';
   const aug=baseAugments.slice().sort((a,b)=>(Number(a.priority)||99)-(Number(b.priority)||99)).slice(0,5);
-  if(aug.length){html+='<section class="simple-rec-section"><div class="simple-section-title">英雄基础海克斯池 <span>整体候选，不代表轮次排名</span></div><div class="simple-augment-list">'+aug.map(a=>{const x=augments.find(z=>String(z.englishName||'').toLowerCase()===String(a.augment_name_en||'').toLowerCase());const picked=selectedKeys.includes(String(a.augment_name_en||'').toLowerCase());return '<span class="simple-augment '+(picked?'is-picked':'')+'">'+(x?.image?img(x.image,a.augment_name,x.fallbackImage):'')+esc(a.augment_name)+(picked?' <i>已选</i>':'')+'</span>';}).join('')+'</div></section>';}
+  if(aug.length){html+='<section class="simple-rec-section"><div class="simple-section-title">鑻遍泟鍩虹娴峰厠鏂睜 <span>鏁翠綋鍊欓€夛紝涓嶄唬琛ㄨ疆娆℃帓鍚?/span></div><div class="simple-augment-list">'+aug.map(a=>{const x=augments.find(z=>String(z.englishName||'').toLowerCase()===String(a.augment_name_en||'').toLowerCase());const picked=selectedKeys.includes(String(a.augment_name_en||'').toLowerCase());return '<span class="simple-augment '+(picked?'is-picked':'')+'">'+(x?.image?img(x.image,a.augment_name,x.fallbackImage):'')+esc(a.augment_name)+(picked?' <i>宸查€?/i>':'')+'</span>';}).join('')+'</div></section>';}
   let paragraph=String(selectedBuildRule?.explanation_zh||g.strengths||'').trim();
-  if(!paragraph||/[A-Za-z]/.test(paragraph))paragraph='当前路线以 '+(g.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'英雄当前常见玩法')+' 为基础，优先完成核心装备；剩余装备格根据敌方阵容补足伤害、穿透或生存属性。';
+  if(!paragraph||/[A-Za-z]/.test(paragraph))paragraph='褰撳墠璺嚎浠?'+(g.playstyle&&!/[A-Za-z]/.test(g.playstyle)?g.playstyle:'鑻遍泟褰撳墠甯歌鐜╂硶')+' 涓哄熀纭€锛屼紭鍏堝畬鎴愭牳蹇冭澶囷紱鍓╀綑瑁呭鏍兼牴鎹晫鏂归樀瀹硅ˉ瓒充激瀹炽€佺┛閫忔垨鐢熷瓨灞炴€с€?;
   if(selectedHex.length){
    if(dynamicRouteReady)paragraph+=' \u5df2\u89e6\u53d1\u7279\u5316\u6784\u7b51\uff0c\u88c5\u5907\u8def\u7ebf\u5df2\u66ff\u6362\u4e3a\u5bf9\u5e94\u516d\u4ef6\u987a\u5e8f\u3002';
    else if(matchedSelected.length)paragraph+=' \u672c\u5c40\u6d77\u514b\u65af\u4e0e\u57fa\u7840\u6784\u7b51\u65b9\u5411\u76f8\u7b26\u3002';
    else paragraph+=' \u5c1a\u672a\u547d\u4e2d\u5b8c\u6574\u7279\u5316\u8def\u7ebf\uff0c\u5148\u4fdd\u6301\u57fa\u7840\u6838\u5fc3\u88c5\u5907\u3002';
-   if(activePairs.length)paragraph+=' 已记录到 '+activePairs.length+' 组组合线索，但它们仍属于待验证研究，不当作确定机制。';
-  }else paragraph+=' 选择海克斯后，这段建议会根据实际选择实时更新。';
-  html+='<section class="simple-explanation"><div class="simple-section-title">本局怎么打</div><p>'+esc(paragraph)+'</p></section>';
-  if(g.skill_order)html+='<div class="simple-skill-line"><span>技能升级</span><b>'+esc(g.skill_order)+'</b></div>';
+   if(activePairs.length)paragraph+=' 宸茶褰曞埌 '+activePairs.length+' 缁勭粍鍚堢嚎绱紝浣嗗畠浠粛灞炰簬寰呴獙璇佺爺绌讹紝涓嶅綋浣滅‘瀹氭満鍒躲€?;
+  }else paragraph+=' 閫夋嫨娴峰厠鏂悗锛岃繖娈靛缓璁細鏍规嵁瀹為檯閫夋嫨瀹炴椂鏇存柊銆?;
+  html+='<section class="simple-explanation"><div class="simple-section-title">鏈眬鎬庝箞鎵?/div><p>'+esc(paragraph)+'</p></section>';
+  if(g.skill_order)html+='<div class="simple-skill-line"><span>鎶€鑳藉崌绾?/span><b>'+esc(g.skill_order)+'</b></div>';
  }else{
-  html+='<section class="simple-explanation"><p>这个英雄暂时没有足够的可靠构筑资料。系统不会把自动生成的猜测当成正式推荐。</p></section>';
+  html+='<section class="simple-explanation"><p>杩欎釜鑻遍泟鏆傛椂娌℃湁瓒冲鐨勫彲闈犳瀯绛戣祫鏂欍€傜郴缁熶笉浼氭妸鑷姩鐢熸垚鐨勭寽娴嬪綋鎴愭寮忔帹鑽愩€?/p></section>';
  }
 
 
@@ -3363,7 +3363,7 @@ function renderAnalysis(){
  if(sourceReviews.length||mechanismReviews.length||guideClaims.length){
   html+='<section class="simple-rec-section"><div class="simple-section-title">\u673a\u5236\u4e0e\u793e\u533a\u8d44\u6599</div>';
   mechanismReviews.forEach(t=>{
-   html+='<div class="result-block"><h3>'+esc(t.ability_slot+' · '+t.ability_name+' · '+t.augment_name)+'</h3><p>'+esc(t.hypothesis)+'</p><p>'+esc(t.source_supported_context)+'</p><p><b>\u6d4b\u8bd5\u6807\u51c6</b>'+esc(t.pass_criteria)+'</p><p><b>\u4e0b\u4e00\u6b65</b>'+esc(t.next_action)+'</p></div>';
+   html+='<div class="result-block"><h3>'+esc(t.ability_slot+' 路 '+t.ability_name+' 路 '+t.augment_name)+'</h3><p>'+esc(t.hypothesis)+'</p><p>'+esc(t.source_supported_context)+'</p><p><b>\u6d4b\u8bd5\u6807\u51c6</b>'+esc(t.pass_criteria)+'</p><p><b>\u4e0b\u4e00\u6b65</b>'+esc(t.next_action)+'</p></div>';
   });
   sourceReviews.forEach(x=>{
    html+='<div class="result-block"><p>'+esc(x.observed_claim)+'</p></div>';
@@ -3374,7 +3374,7 @@ function renderAnalysis(){
  html+='</div>';$('analysis').innerHTML=html;
  $('analysis').querySelectorAll('[data-route-select]').forEach(b=>b.onclick=()=>{if(window.__hfLockedRouteKey)return;const key=String(b.dataset.routeSelect||'');window.__hfSelectedRouteKey=key;renderAnalysis();});
  $('analysis').querySelectorAll('[data-route-lock]').forEach(b=>b.onclick=()=>{if(b.dataset.routeLock==='unlock'){window.__hfLockedRouteKey='';if(!activeSynergyRules.some(r=>String(r.rule_key||'')===String(window.__hfSelectedRouteKey||'')))window.__hfSelectedRouteKey='';}else{const key=String(window.__hfSelectedRouteKey||selectedBuildRule?.rule_key||'');if(key&&activeSynergyRules.some(r=>String(r.rule_key||'')===key)){window.__hfSelectedRouteKey=key;window.__hfLockedRouteKey=key;}}renderAnalysis();});
- $('dataMeta').innerHTML='<span class="simple-data-note">数据版本 '+esc(dataPackage.game_patch)+' · '+esc(displayStatus)+' · 推荐随已选海克斯更新</span>';
+ $('dataMeta').innerHTML='<span class="simple-data-note">鏁版嵁鐗堟湰 '+esc(dataPackage.game_patch)+' 路 '+esc(displayStatus)+' 路 鎺ㄨ崘闅忓凡閫夋捣鍏嬫柉鏇存柊</span>';
 }
 $('heroSearch').addEventListener('input',e=>renderHeroes(e.target.value));
 $('enemySearchStart').addEventListener('input',renderStartEnemies);
@@ -3678,3 +3678,4 @@ input.search:focus,input.field:focus{border-color:#78a994!important;box-shadow:0
 }
 </style>
 </body></html>
+
