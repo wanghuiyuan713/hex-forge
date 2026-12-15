@@ -1529,12 +1529,24 @@ function makeHeroCard(h,{selected=false,blocked=false,onclick=null}={}){
  return b;
 }
 
+async function loadMainDataPackage(){
+ const compressedUrl='./data/26.23/hex-forge-local-experiment.json.gz';
+ try{
+  if('DecompressionStream' in window){
+   const compressed=await fetch(compressedUrl,{cache:'default'});
+   if(compressed.ok&&compressed.body){
+    const stream=compressed.body.pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+   }
+  }
+ }catch(compressedLoadError){console.warn('Compressed data load failed; trying compatibility fallback.',compressedLoadError);}
+ const response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'default'});
+ if(!response.ok)throw new Error('???????????HTTP '+response.status);
+ return await response.json();
+}
 async function init(){
  try{
-  let response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'default'});
-  if(!response.ok)throw new Error('Owner-only experiment data missing; public fallback is disabled.');
-  if(!response.ok)throw new Error('数据库数据包加载失败：HTTP '+response.status);
-  dataPackage=await response.json();
+  dataPackage=await loadMainDataPackage();
   try{
    const branchResponse=await fetch('./data/26.23/community-playstyle-branches.json',{cache:'default'});
    if(branchResponse.ok){
