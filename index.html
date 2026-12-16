@@ -764,7 +764,7 @@ input.search:focus,input.field:focus{border-color:#6b9da8;box-shadow:0 0 0 3px r
 
 
 <style id="hexforge-layout-compact-42">
-/* 4.2?????????????????????????????????????????? */
+/* 4.2 compact layout */
 #buildPage .headrow{margin:0 0 7px;min-height:36px}
 #buildPage .selected-hero{gap:8px}
 #buildPage .selected-hero img,#buildPage .selected-hero .portrait{width:36px;height:36px;border-radius:8px}
@@ -1410,7 +1410,7 @@ input.search,input.field{color:#eff1ff!important}
     <button class="btn" data-tier="gold">黄金</button>
     <button class="btn" data-tier="prismatic">棱彩</button>
    </div>
-   <div class="hf-picker-search"><input id="hexSearch" class="field" placeholder="?????????" autocomplete="off"><button type="button" class="btn ghost" id="toggleHexBrowse">&#27983;&#35272;&#20840;&#37096;&#24378;&#21270;</button></div>
+   <div class="hf-picker-search"><input id="hexSearch" class="field" placeholder="&#25628;&#32034;&#28023;&#20811;&#26031;&#21517;&#31216;" autocomplete="off"><button type="button" class="btn ghost" id="toggleHexBrowse">&#27983;&#35272;&#20840;&#37096;&#24378;&#21270;</button></div>
    <div id="hexCatalog" class="catalog"></div>
   </div>
   <div class="actions"><button class="btn ghost" id="backHero">← 返回英雄选择</button><button class="btn primary" id="resetBuild">清空本次填写</button></div>
@@ -1546,7 +1546,7 @@ async function loadMainDataPackage(){
   if(full)return full;
  }catch(compressedLoadError){console.warn('Compressed data load failed; trying JSON fallback.',compressedLoadError);}
  const response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'default'});
- if(!response.ok)throw new Error('??????? HTTP '+response.status);
+ if(!response.ok)throw new Error('\u6570\u636e\u5305\u52a0\u8f7d\u5931\u8d25 HTTP '+response.status);
  return await response.json();
 }
 async function loadExtendedDataPackage(){
@@ -1558,7 +1558,7 @@ async function loadExtendedDataPackage(){
    if(extended)Object.assign(dataPackage,extended);
    else{
     const full=await readCompressedJson('./data/26.23/hex-forge-local-experiment.json.gz');
-    if(!full)throw new Error('??????????');
+    if(!full)throw new Error('\u6269\u5c55\u8054\u52a8\u8d44\u6599\u52a0\u8f7d\u5931\u8d25');
     Object.assign(dataPackage,full);
    }
    mechanismIndexes=null;rankCacheKey='';rankCacheValue=null;
@@ -1597,7 +1597,7 @@ async function init(){
   augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:String(a.name||'').trim()||'\u4e2d\u6587\u540d\u79f0\u5f85\u8865\u5168',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'效果数值待核实，暂不展示未核实的描述。',image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
   $('loadState').textContent='数据库已连接 · '+heroes.length+' 位英雄 · '+augments.length+' 个海克斯';
   $('loadState').title='SQLite → JSON 数据包：版本 '+dataPackage.schema_version+'；游戏版本 '+dataPackage.game_patch+'；'+items.length+' 件装备；'+dataPackage.builds.length+' 条构筑记录；补充玩法候选 '+(dataPackage.community_playstyle_branches||[]).length+' 条。';
-  $('dataMeta').innerHTML='?????<b>'+dataPackage.game_patch+'</b>??????<b>'+dataPackage.statistics_through+'</b>????????'+new Date(dataPackage.generated_at).toLocaleString('zh-CN')+'?????????????????????';
+  $('dataMeta').innerHTML='\u6570\u636e\u7248\u672c <b>'+dataPackage.game_patch+'</b> · \u6570\u636e\u622a\u81f3 <b>'+dataPackage.statistics_through+'</b> · \u751f\u6210\u4e8e '+new Date(dataPackage.generated_at).toLocaleString('zh-CN');
   renderHeroes();
  }catch(e){
   $('loadState').textContent='数据库连接失败：'+e.message;
@@ -1818,7 +1818,7 @@ function augmentRequiresAllyGrantedHealShield(augmentRow){
  }
 function abilityDirectlyGrantsAllyHealShield(ability){
   const text=[ability?.name_zh,ability?.name_en,ability?.description,ability?.description_en].filter(Boolean).join(' ').toLowerCase();
-  const clauses=text.split(/[.;!??????]+/);
+  const clauses=text.split(/[.;!\u003f\u3002\uff01\uff1f\uff1b]+/);
   return clauses.some(clause=>{
    const receivesFromAlly=/\b(?:you|yourself|this champion)\b.{0,45}\b(?:healed|shielded)\s+by\s+(?:an?\s+)?(?:ally|allies|teammate)|\b(?:allies|allied champions|friendly champions|teammates)\b.{0,35}\b(?:heal|shield)\s+you\b|(?:\u4f60|\u81ea\u8eab).{0,20}(?:\u53d7\u5230|\u88ab).{0,15}(?:\u53cb\u519b|\u961f\u53cb).{0,12}(?:\u6cbb\u7597|\u62a4\u76fe)|(?:\u53cb\u519b|\u961f\u53cb).{0,15}(?:\u6cbb\u7597|\u62a4\u76fe).{0,10}(?:\u4f60|\u81ea\u8eab)/i.test(clause);
    if(receivesFromAlly)return false;
@@ -2830,8 +2830,8 @@ function rankCurrentOffers(){
    addEvidenceDetail('研究假设',r);
    (r.evidence||[]).slice(0,3).forEach(ev=>addEvidenceDetail('假设支持材料',ev,{title:ev.claim_summary||ev.short_excerpt}));
   });
-  if(candidateMechanismLink)addEvidenceDetail('????????',candidateMechanismLink);
-  if(candidateMechanismHypothesisLink)addEvidenceDetail('???????',{...candidateMechanismHypothesisLink,evidence_basis:'ai_inference',explanation:'AI ?????????????????????????????????????????????????'});
+  if(candidateMechanismLink)addEvidenceDetail('\u673a\u5236\u5173\u8054',candidateMechanismLink);
+  if(candidateMechanismHypothesisLink)addEvidenceDetail('\u7814\u7a76\u5047\u8bbe',{...candidateMechanismHypothesisLink,evidence_basis:'ai_inference',explanation:'AI \u751f\u6210\u7684\u63a8\u65ad\u7ebf\u7d22\uff0c\u4ec5\u4f9b\u7814\u7a76\u53c2\u8003\uff0c\u4e0d\u4ee3\u8868\u5df2\u9a8c\u8bc1\u673a\u5236\u3002'});
   candidateItemSignalMatches.slice(0,2).forEach(r=>addEvidenceDetail('装备关联资料',r));
   championFitWarnings.slice(0,2).forEach(r=>addEvidenceDetail('机制限制/冲突',r));
   const evidenceFamilyCount=new Set(evidenceDetails.map(z=>z.family)).size;
@@ -2901,7 +2901,7 @@ function renderAnalysis(){
  const selectedBuildItems=getBuildItemsFromRule(selectedBuildRule);
  const dynamicRouteReady=selectedBuildItems.length===6&&!lockedRouteInvalid;
  const dynamicRouteAmbiguous=!!resolvedActiveRules.tie&&!chosenRouteKey&&!lockedRouteKey;
- const displayStatus=lockedRouteInvalid?'?????????':dynamicRouteReady?'本局特化路线':status;
+ const displayStatus=lockedRouteInvalid?'\u5df2\u9501\u5b9a\u7684\u8def\u7ebf\u5df2\u5931\u6548':dynamicRouteReady?'本局特化路线':status;
  const selectedAugNames=selectedHex.map(x=>String(x.name||''));
  const playerBuildClusters=(dataPackage.community_player_build_clusters||[]).filter(x=>x.champion_id===current.id&&true);
  const matchingPlayerClusters=playerBuildClusters.filter(x=>{
@@ -2942,8 +2942,8 @@ function renderAnalysis(){
  const initialShare=(initialBuildNotes.match(/HF_BUILD_SHARE=([\d.]+)/)||[])[1]||'';
  const initialRouteItems=(g?.items||[]).filter(x=>Number(x.purchase_order)>=1&&Number(x.purchase_order)<=6).slice().sort((a,b)=>Number(a.purchase_order)-Number(b.purchase_order));
  const currentMatchedCombos=matchingCombos.filter(x=>x._matchCount>0);
- const planPhase=lockedRouteInvalid?'?????????? ? ??????':!selectedHex.length?'初始完整构建预案':dynamicRouteAmbiguous?'多条特化路线并列 · 待进一步比较':dynamicRouteReady?'已切换为本局特化构建':selectedBuildRule?'已命中构建规则 · 装备路线待确认':currentMatchedCombos.length?'原方案基础上调整海克斯方向':matchedSelected.length?'沿用并强化初始构建':'暂时沿用初始装备路线';
- const planReason=lockedRouteInvalid?'?????????????????????????????????????????????????????????????????':!selectedHex.length
+ const planPhase=lockedRouteInvalid?'\u5df2\u9501\u5b9a\u8def\u7ebf\u5931\u6548 · \u8bf7\u91cd\u65b0\u9009\u62e9':!selectedHex.length?'初始完整构建预案':dynamicRouteAmbiguous?'多条特化路线并列 · 待进一步比较':dynamicRouteReady?'已切换为本局特化构建':selectedBuildRule?'已命中构建规则 · 装备路线待确认':currentMatchedCombos.length?'原方案基础上调整海克斯方向':matchedSelected.length?'沿用并强化初始构建':'暂时沿用初始装备路线';
+ const planReason=lockedRouteInvalid?'\u5f53\u524d\u9501\u5b9a\u7684\u88c5\u5907\u8def\u7ebf\u5df2\u4e0d\u518d\u6ee1\u8db3\u5df2\u9009\u6d77\u514b\u65af\u6761\u4ef6\u3002\u8bf7\u89e3\u9664\u9501\u5b9a\u6216\u91cd\u65b0\u9009\u62e9\u8def\u7ebf\uff0c\u907f\u514d\u7ee7\u7eed\u6cbf\u7528\u4e0d\u5339\u914d\u7684\u88c5\u5907\u65b9\u6848\u3002':!selectedHex.length
   ?(g?'先以当前版本可用的英雄构筑资料建立完整预案；后续每次海克斯选择都会重新评估。':'当前没有足够可靠的完整六格构筑资料，先展示可用的组合与玩法线索，不拼凑虚假的最优方案。')
   :dynamicRouteAmbiguous?'同时满足多条证据排序并列、装备路线不同的特化规则；暂以默认参考路线展示，并列出其他路线，不将其视为唯一最优。'
   :dynamicRouteReady?'已匹配到包含六件装备的本局专属构建规则，下面的装备路线已按已选海克斯切换。'
