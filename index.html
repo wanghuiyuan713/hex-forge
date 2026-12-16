@@ -1515,7 +1515,7 @@ function startMatchTimer(){
 }
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
 function safeText(s){return String(s??'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ')}
-function img(src,alt='',fallback=''){const safe=String(src||'').replace(/"/g,'&quot;');const fb=String(fallback||'').replace(/"/g,'&quot;');return `<img src="${safe}" alt="${alt}" loading="lazy" data-fallback="${fb}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.style.opacity='.2';this.style.background='#263651'}">`}
+function img(src,alt='',fallback=''){const safe=String(src||'').replace(/"/g,'&quot;');const fb=String(fallback||'').replace(/"/g,'&quot;');if(!safe)return `<span class="hf-icon-placeholder" role="img" aria-label="${String(alt||'图标待补').replace(/"/g,'&quot;')}">图标待补</span>`;return `<img src="${safe}" alt="${String(alt||'').replace(/"/g,'&quot;')}" loading="lazy" data-fallback="${fb}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.onerror=null;this.classList.add('hf-icon-missing');this.alt='图标待补'}">`}
 
 /* 唯一的英雄卡片构造器：左右两侧都调用它，只有点击回调不同 */
 function makeHeroCard(h,{selected=false,blocked=false,onclick=null}={}){
@@ -1569,7 +1569,7 @@ async function init(){
   if(!['2.6','2.7'].includes(String(dataPackage.schema_version)))throw new Error('数据包版本不兼容：'+dataPackage.schema_version+'（当前网页需要 2.5）');
   heroes=(dataPackage.champions||[]).map(c=>({id:c.champion_key,name:c.name,title:'',icon:c.image,aliases:c.aliases||[],abilities:c.abilities||[]}));
   items=(dataPackage.items||[]).map(x=>({id:String(x.item_id),slug:x.external_key,name:x.name,englishName:x.name_en,description:getSafeItemDescription(x),image:x.image,price:Number(x.cost)||0,category:'mayhem',tags:[]}));
-  augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:a.name||a.name_en||a.external_key||'\u672a\u77e5\u6d77\u514b\u65af',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'效果数值待核实，暂不展示未核实的描述。',image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
+  augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:String(a.name||'').trim()||'\u4e2d\u6587\u540d\u79f0\u5f85\u8865\u5168',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'效果数值待核实，暂不展示未核实的描述。',image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
   $('loadState').textContent='数据库已连接 · '+heroes.length+' 位英雄 · '+augments.length+' 个海克斯';
   $('loadState').title='SQLite → JSON 数据包：版本 '+dataPackage.schema_version+'；游戏版本 '+dataPackage.game_patch+'；'+items.length+' 件装备；'+dataPackage.builds.length+' 条构筑记录；补充玩法候选 '+(dataPackage.community_playstyle_branches||[]).length+' 条。';
   $('dataMeta').innerHTML='?????<b>'+dataPackage.game_patch+'</b>??????<b>'+dataPackage.statistics_through+'</b>????????'+new Date(dataPackage.generated_at).toLocaleString('zh-CN')+'?????????????????????';
@@ -1656,7 +1656,7 @@ function chips(el,arr,remove,kind){
 }
 function renderCatalog(el,arr,q,chosen,add,kind){
  el.innerHTML='';
- arr.filter(x=>String(x.name||x.englishName||x.id||'').toLowerCase().includes(String(q||'').toLowerCase()) && (kind!=='hex'||(currentTier==='all'||x.rarity===currentTier)&&!isAugmentAlreadySelected(x))).forEach(x=>{
+ arr.filter(x=>[x.name,x.englishName,x.id].some(v=>String(v||'').toLowerCase().includes(String(q||'').toLowerCase())) && (kind!=='hex'||(currentTier==='all'||x.rarity===currentTier)&&!isAugmentAlreadySelected(x))).forEach(x=>{
   const b=document.createElement('button');b.className='pick';
   const eligibility=kind==='hex'?getAugmentEligibility(x,current):{status:'eligible'};
   b.disabled=chosen.some(y=>y.id===x.id)||eligibility.status==='ineligible';
@@ -1750,7 +1750,7 @@ function renderOfferRanking(){
   return '<div class="recommend-row"><div class="recommend-main"><b>'+(x.tie?'\u5e76\u5217 \u00b7 '+esc(x.name):(i+1)+'. '+esc(x.name))+'</b><span>'+esc(x.reason)+'</span>'+routeText+'</div><button class="btn '+(i===0&&!x.tie?'primary':'')+' recommend-add" data-offer-id="'+esc(String(x.id))+'">\u9009\u62e9</button></div>';
  }).join('')+'<p class="small">'+note+'</p></div>';
 }
-function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return a?.name||a?.name_en||String(nameEn||'未知海克斯').replace(/_/g,' ');}
+function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return String(a?.name||'').trim()||'中文名称待补全';}
 function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:(rule?.rule_key||'特化构建');}
 function buildRulePriority(r){
  const all=(r.trigger_all_augment_keys||[]).length,any=(r.trigger_any_augment_keys||[]).length,none=(r.trigger_none_augment_keys||[]).length;
@@ -3688,5 +3688,31 @@ input.search:focus,input.field:focus{border-color:#78a994!important;box-shadow:0
  #buildPage .layout.v12-layout>div{grid-column:1!important;grid-row:1!important;width:100%!important}
  #buildPage .workflow-panel{position:relative!important;top:auto!important;max-height:none!important}
 }
+
+/* Hex Forge 5.0 mobile picker and resilient icon fallbacks */
+.hf-icon-placeholder,.hf-icon-missing{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;overflow:hidden;border:1px solid #40536d;border-radius:8px;background:#17263b;color:#a9bad0;font-size:9px;line-height:1.15;text-align:center;object-fit:contain}
+.hf-icon-placeholder{width:40px;height:40px;padding:3px}
+img.hf-icon-missing{width:40px;height:40px;padding:3px;object-fit:contain}
+@media(max-width:760px){
+ .layout.v12-layout{display:flex;flex-direction:column;gap:12px}
+ .layout.v12-layout>.workflow-panel,.layout.v12-layout>div{order:1;width:100%;min-width:0}
+ .layout.v12-layout>.v12-live{order:2;width:100%;position:static;max-height:none;overflow:visible}
+ .workflow-panel{min-width:0}
+ .workflow-panel #hexSelected{position:sticky;top:0;z-index:8;background:#101a2b;padding:7px 0;border-bottom:1px solid #344a66}
+ .workflow-panel .hf-picker-search{position:sticky;top:54px;z-index:7;padding:7px 0;background:#101a2b}
+ .workflow-panel #tierFilters{position:sticky;top:108px;z-index:6;padding:5px 0;background:#101a2b;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+ .workflow-panel #tierFilters .btn{flex:none}
+ .workflow-panel #hexCatalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:44svh;min-height:180px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px 3px 10px;scrollbar-gutter:stable}
+ .workflow-panel #hexCatalog .pick{min-width:0;min-height:58px;padding:7px;gap:7px;align-items:center}
+ .workflow-panel #hexCatalog .pick img,.workflow-panel #hexCatalog .pick .hf-icon-placeholder{width:34px;height:34px}
+ .workflow-panel #hexCatalog .pick span{min-width:0;overflow-wrap:anywhere;font-size:12px}
+ .workflow-panel .offer-box{margin:8px 0}
+ .workflow-panel .offer-box .chips{max-height:96px;overflow-y:auto}
+}
+@media(max-width:380px){
+ .workflow-panel #hexCatalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .workflow-panel #hexCatalog .pick{padding:5px;font-size:11px}
+}
+
 </style>
 </body></html>
