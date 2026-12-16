@@ -1681,7 +1681,14 @@ function chips(el,arr,remove,kind){
 }
 function renderCatalog(el,arr,q,chosen,add,kind){
  el.innerHTML='';
- arr.filter(x=>[x.name,x.englishName,x.id].some(v=>String(v||'').toLowerCase().includes(String(q||'').toLowerCase())) && (kind!=='hex'||(currentTier==='all'||x.rarity===currentTier)&&!isAugmentAlreadySelected(x))).forEach(x=>{
+ const filtered=arr.filter(x=>[x.name,x.englishName,x.id].some(v=>String(v||'').toLowerCase().includes(String(q||'').toLowerCase())) && (kind!=='hex'||(currentTier==='all'||x.rarity===currentTier)&&!isAugmentAlreadySelected(x)));
+ if(kind==='hex')filtered.sort((a,b)=>{
+  const an=String(a.name||'').trim(),bn=String(b.name||'').trim();
+  const al=!!an&&an!=='中文名称待补全',bl=!!bn&&bn!=='中文名称待补全';
+  const ai=!!a.image&&!/placeholder/i.test(a.image),bi=!!b.image&&!/placeholder/i.test(b.image);
+  return Number(bl)-Number(al)||Number(bi)-Number(ai)||an.localeCompare(bn,'zh-CN');
+ });
+ filtered.forEach(x=>{
   const b=document.createElement('button');b.className='pick';
   const eligibility=kind==='hex'?getAugmentEligibility(x,current):{status:'eligible'};
   b.disabled=chosen.some(y=>y.id===x.id)||eligibility.status==='ineligible';
