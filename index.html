@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hex Forge 4.3</title>
+<title>Hex Forge 5.0 Preview</title>
 <style>
 /* =====================================================================
    海克斯构筑助手 0.9
@@ -1782,7 +1782,7 @@ function renderOfferRanking(){
   return '<div class="recommend-row"><div class="recommend-main"><b>'+(x.tie?'\u5e76\u5217 \u00b7 '+esc(x.name):(i+1)+'. '+esc(x.name))+'</b><span>'+esc(x.reason)+'</span>'+routeText+'</div><button class="btn '+(i===0&&!x.tie?'primary':'')+' recommend-add" data-offer-id="'+esc(String(x.id))+'">\u9009\u62e9</button></div>';
  }).join('')+'<p class="small">'+note+'</p></div>';
 }
-function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return String(a?.name||'').trim()||'中文名称待补全';}
+function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);const label=String(a?.name||'').trim();return label&&!/^\?+$/.test(label)?label:'\u4e2d\u6587\u540d\u79f0\u5f85\u8865\u5168';}
 function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:'构筑规则名称待补全';}
 function buildRulePriority(r){
  const all=(r.trigger_all_augment_keys||[]).length,any=(r.trigger_any_augment_keys||[]).length,none=(r.trigger_none_augment_keys||[]).length;
@@ -3300,9 +3300,12 @@ function renderAnalysis(){
   if(displayPlaystyleBranches.length){
    html+='<section class="simple-rec-section"><div class="simple-section-title">补充玩法候选 <span>版本未确认 · 方向参考</span></div><div class="simple-community-list">';
    displayPlaystyleBranches.slice(0,selectedHex.length?4:3).forEach(branch=>{
-    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(branch.title||'玩家玩法方向')+'</h4><span class="hf-evidence-chip">版本未确认</span></div>';
-    if(branch.summary)html+='<p>'+esc(branch.summary)+'</p>';
-    const specific=(branch.specific_augment_keys||[]).map(k=>(dataPackage.augments||[]).find(a=>a.external_key===k)).filter(Boolean);
+    const rawBranchTitle=String(branch.title||'\u73a9\u5bb6\u73a9\u6cd5\u65b9\u5411');
+    const displayBranchTitle=/[A-Za-z]{3,}/.test(rawBranchTitle)?'\u73a9\u5bb6\u5206\u4eab\u73a9\u6cd5\u7ebf\u7d22':rawBranchTitle;
+    const rawBranchSummary=String(branch.summary||'');
+    const displayBranchSummary=/[A-Za-z]{3,}/.test(rawBranchSummary)?'\u8be5\u65b9\u5411\u6765\u81ea\u793e\u533a\u5206\u4eab\uff0c\u7248\u672c\u4e0e\u9002\u7528\u6027\u5c1a\u5f85\u6838\u5b9e\u3002':rawBranchSummary;
+    html+='<article class="simple-community-card"><div class="simple-rule-heading"><h4>'+esc(displayBranchTitle)+'</h4><span class="hf-evidence-chip">\u7248\u672c\u672a\u786e\u8ba4</span></div>';
+    if(displayBranchSummary)html+='<p>'+esc(displayBranchSummary)+'</p>';    const specific=(branch.specific_augment_keys||[]).map(k=>(dataPackage.augments||[]).find(a=>a.external_key===k)).filter(Boolean);
     const pool=(branch.option_pool_augment_keys||[]).map(k=>(dataPackage.augments||[]).find(a=>a.external_key===k)).filter(Boolean);
     if(specific.length){
      html+='<div class="simple-community-items"><b>具体提及的强化（不代表必须同时选择）</b>';
