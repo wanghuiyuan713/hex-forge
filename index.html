@@ -1431,9 +1431,9 @@ const aliasMap={
  '暗夜猎手':['VN'],'疾风剑豪':['亚索'],'赏金猎人':['女枪','好运姐'],'圣枪游侠':['卢锡安','奥巴马'],'符文法师':['瑞兹','Ryze','流瑞','流浪法师'],'诡术妖姬':['妖姬','乐芙兰'],'影流之主':['劫'],'刀锋舞者':['刀妹','艾瑞莉娅'],'无双剑姬':['剑姬'],'暗黑元首':['辛德拉'],'虚空之女':['卡莎'],'暴走萝莉':['金克丝'],'皮城女警':['女警'],'蒸汽机器人':['机器人','布里茨'],'曙光女神':['日女','蕾欧娜'],'魂锁典狱长':['锤石'],'探险家':['EZ','伊泽瑞尔'],'寒冰射手':['寒冰','艾希'],'德玛西亚皇子':['皇子','嘉文'],'狂野女猎手':['豹女','奈德丽'],'机械先驱':['三只手','维克托'],'沙漠皇帝':['沙皇','阿兹尔'],'盲僧':['李青','瞎子'],'虚空掠夺者':['螳螂','卡兹克'],'生化魔人':['扎克'],'潮汐海灵':['小鱼人','菲兹'],'九尾妖狐':['狐狸','阿狸'],'爆破鬼才':['炸弹人','吉格斯'],'麦林炮手':['小炮','崔丝塔娜'],'大发明家':['大头','黑默丁格'],'远古巫灵':['泽拉斯'],'英勇投弹手':['飞机','库奇'],'复仇之矛':['滑板鞋','卡莉丝塔'],'惩戒之箭':['韦鲁斯'],'虚空行者':['卡萨丁'],'猩红收割者':['吸血鬼','弗拉基米尔'],'蛮族之王':['蛮王'],'熔岩巨兽':['石头人','墨菲特']
 };
 let dataPackage=null;
-
 let mechanismIndexes=null;
 let rankCacheKey='',rankCacheValue=null;
+let extendedDataReady=false,extendedDataPromise=null;
 function getMechanismIndexes(){
  if(mechanismIndexes&&mechanismIndexes.package===dataPackage)return mechanismIndexes;
  const group=(rows,keyFn)=>{const m=new Map();(rows||[]).forEach(r=>{const k=keyFn(r);if(k===null||k===undefined)return;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;};
@@ -1529,24 +1529,49 @@ function makeHeroCard(h,{selected=false,blocked=false,onclick=null}={}){
  return b;
 }
 
+async function readCompressedJson(url){
+ if(!('DecompressionStream' in window))return null;
+ const response=await fetch(url,{cache:'default'});
+ if(!response.ok||!response.body)return null;
+ const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(stream).text());
+}
 async function loadMainDataPackage(){
- const compressedUrl='./data/26.23/hex-forge-local-experiment.json.gz';
  try{
-  if('DecompressionStream' in window){
-   const compressed=await fetch(compressedUrl,{cache:'default'});
-   if(compressed.ok&&compressed.body){
-    const stream=compressed.body.pipeThrough(new DecompressionStream('gzip'));
-    return JSON.parse(await new Response(stream).text());
-   }
-  }
- }catch(compressedLoadError){console.warn('Compressed data load failed; trying compatibility fallback.',compressedLoadError);}
+  const core=await readCompressedJson('./data/26.23/hex-forge-core.json.gz');
+  if(core)return core;
+ }catch(coreLoadError){console.warn('Core package load failed; trying full compatibility package.',coreLoadError);}
+ try{
+  const full=await readCompressedJson('./data/26.23/hex-forge-local-experiment.json.gz');
+  if(full)return full;
+ }catch(compressedLoadError){console.warn('Compressed data load failed; trying JSON fallback.',compressedLoadError);}
  const response=await fetch('./data/26.23/hex-forge-local-experiment.json',{cache:'default'});
- if(!response.ok)throw new Error('???????????HTTP '+response.status);
+ if(!response.ok)throw new Error('??????? HTTP '+response.status);
  return await response.json();
+}
+async function loadExtendedDataPackage(){
+ if(extendedDataReady)return true;
+ if(!extendedDataPromise){
+  extendedDataPromise=(async()=>{
+   let extended=null;
+   try{extended=await readCompressedJson('./data/26.23/hex-forge-extended.json.gz');}catch(extendedLoadError){console.warn('Extended package load failed; using full package fallback.',extendedLoadError);}
+   if(extended)Object.assign(dataPackage,extended);
+   else{
+    const full=await readCompressedJson('./data/26.23/hex-forge-local-experiment.json.gz');
+    if(!full)throw new Error('??????????');
+    Object.assign(dataPackage,full);
+   }
+   mechanismIndexes=null;rankCacheKey='';rankCacheValue=null;
+   extendedDataReady=true;
+   return true;
+  })().catch(error=>{extendedDataPromise=null;throw error;});
+ }
+ return extendedDataPromise;
 }
 async function init(){
  try{
   dataPackage=await loadMainDataPackage();
+  extendedDataReady=!!(dataPackage.commercial_research&&dataPackage.mechanism_relations&&dataPackage.mechanism_entity_terms);
   try{
    const branchResponse=await fetch('./data/26.23/community-playstyle-branches.json',{cache:'default'});
    if(branchResponse.ok){
@@ -2838,6 +2863,11 @@ function renderAnalysis(){
   return (byId||byName||byZh)?.image||'';
  };
  if(!current||!dataPackage){$('analysis').innerHTML='<div class="empty">等待英雄与数据库资料…</div>';return;}
+ if(!extendedDataReady){
+  $('analysis').innerHTML='<div class="loading">\u6b63\u5728\u52a0\u8f7d\u672c\u82f1\u96c4\u7684\u6d77\u514b\u65af\u4e0e\u88c5\u5907\u8054\u52a8\u8d44\u6599\u2026</div>';
+  loadExtendedDataPackage().then(()=>{if(current)renderAnalysis();}).catch(error=>{$('analysis').innerHTML='<div class="empty">\u8054\u52a8\u8d44\u6599\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u5237\u65b0\u91cd\u8bd5\u3002</div>';console.error(error);});
+  return;
+ }
  const guides=(dataPackage.builds||[]).filter(b=>b.champion_id===current.id);
   const routeCount=b=>(b.items||[]).filter(x=>Number(x.purchase_order)>=1&&Number(x.purchase_order)<=6).length;
   guides.sort((a,b)=>routeCount(b)-routeCount(a));
