@@ -3747,5 +3747,15 @@ img.hf-icon-missing{width:40px;height:40px;padding:3px;object-fit:contain}
  .workflow-panel #hexCatalog .pick{padding:5px;font-size:11px}
 }
 
+/* Stable mobile picker toolbar: prevent selected chips from covering search */
+@media(max-width:760px){
+ .workflow-panel #hexSelected{height:46px;max-height:46px;min-height:46px;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+ .workflow-panel #hexSelected .chip{flex:none;max-width:76vw}
+ .workflow-panel #hexSelected .chip>span{white-space:nowrap}
+ .workflow-panel .hf-picker-search{top:46px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px}
+ .workflow-panel .hf-picker-search .field{min-width:0;flex:1}
+ .workflow-panel .hf-picker-search .btn{flex:none;white-space:nowrap;padding-left:9px;padding-right:9px}
+ .workflow-panel #tierFilters{top:92px;min-height:40px;box-sizing:border-box}
+}
 </style>
 </body></html>
