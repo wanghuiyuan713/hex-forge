@@ -1593,7 +1593,7 @@ async function init(){
   }catch(roleGuideLoadError){}
   if(!['2.6','2.7'].includes(String(dataPackage.schema_version)))throw new Error('数据包版本不兼容：'+dataPackage.schema_version+'（当前网页需要 2.5）');
   heroes=(dataPackage.champions||[]).map(c=>({id:c.champion_key,name:c.name,title:'',icon:c.image,aliases:c.aliases||[],abilities:c.abilities||[]}));
-  items=(dataPackage.items||[]).map(x=>({id:String(x.item_id),slug:x.external_key,name:x.name,englishName:x.name_en,description:getSafeItemDescription(x),image:x.image,price:Number(x.cost)||0,category:'mayhem',tags:[]}));
+  items=(dataPackage.items||[]).map(x=>({id:String(x.item_id),slug:x.external_key,name:String(x.name||'').trim()||'中文名称待补全',englishName:x.name_en,description:getSafeItemDescription(x),image:x.image,price:Number(x.cost)||0,category:'mayhem',tags:[]}));
   augments=(dataPackage.augments||[]).filter(a=>['silver','gold','prismatic'].includes(String(a.rarity||'').toLowerCase())&&(a.patch_status==null||a.patch_status==='active')).map(a=>({id:String(a.external_key||a.augment_id),dbId:a.augment_id,slug:a.external_key,name:String(a.name||'').trim()||'\u4e2d\u6587\u540d\u79f0\u5f85\u8865\u5168',englishName:a.name_en,rarity:String(a.rarity||'').toLowerCase(),description:getSafeAugmentEffectText(a)||'效果数值待核实，暂不展示未核实的描述。',image:a.image,fallbackImage:a.fallback_image,verificationStatus:a.verification_status,effectStatus:a.effect_text_status,patchStatus:a.patch_status||'legacy_package'}));
   $('loadState').textContent='数据库已连接 · '+heroes.length+' 位英雄 · '+augments.length+' 个海克斯';
   $('loadState').title='SQLite → JSON 数据包：版本 '+dataPackage.schema_version+'；游戏版本 '+dataPackage.game_patch+'；'+items.length+' 件装备；'+dataPackage.builds.length+' 条构筑记录；补充玩法候选 '+(dataPackage.community_playstyle_branches||[]).length+' 条。';
@@ -1776,7 +1776,7 @@ function renderOfferRanking(){
  }).join('')+'<p class="small">'+note+'</p></div>';
 }
 function localizedAugmentName(nameEn){const key=String(nameEn||'').toLowerCase();const a=(dataPackage?.augments||[]).find(x=>String(x.external_key||'').toLowerCase()===key||String(x.name_en||'').toLowerCase()===key);return String(a?.name||'').trim()||'中文名称待补全';}
-function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:(rule?.rule_key||'特化构建');}
+function displayBuildRuleName(rule){const zh=String(rule?.playstyle_zh||'').trim();return zh&&!zh.includes('?')?zh:'构筑规则名称待补全';}
 function buildRulePriority(r){
  const all=(r.trigger_all_augment_keys||[]).length,any=(r.trigger_any_augment_keys||[]).length,none=(r.trigger_none_augment_keys||[]).length;
  // Evidence/status fields are deliberately neutral. Only trigger specificity and route structure affect ordering.
@@ -1969,7 +1969,7 @@ function getAugmentMechanismContext(augmentId,selectedAugmentIds){
  const candidate=new Set((idx.tagsByEntity.get('augment:'+Number(augmentId))||[]).filter(valid).map(t=>Number(t.term_id)));
  const selectedIds=new Set(selectedAugmentIds||[]);
  const selected=new Set([...selectedIds].flatMap(id=>(idx.tagsByEntity.get('augment:'+Number(id))||[]).filter(valid).map(t=>Number(t.term_id))));
- const label=id=>{const t=terms.get(id);return t?.term_name_zh||t?.term_name_en||'';};
+ const label=id=>{const t=terms.get(id);return String(t?.term_name_zh||'').trim()||'中文术语待补全';};
  const rank=id=>{const rows=(idx.tagsByEntity.get('augment:'+Number(augmentId))||[]).filter(t=>Number(t.term_id)===id&&valid(t));return rows.some(t=>Number(t.patch_id)===Number(dataPackage?.active_patch_id))?1:0;};
  return {shared:[...candidate].filter(id=>selected.has(id)).sort((a,b)=>rank(b)-rank(a)).map(label).filter(Boolean).slice(0,4),added:[...candidate].filter(id=>!selected.has(id)).map(label).filter(Boolean).slice(0,4)};
 }
