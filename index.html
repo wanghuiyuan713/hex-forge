@@ -1433,7 +1433,7 @@ const aliasMap={
 let dataPackage=null;
 let mechanismIndexes=null;
 let rankCacheKey='',rankCacheValue=null;
-let extendedDataReady=false,extendedDataPromise=null;
+let extendedDataReady=false,extendedDataPromise=null,extendedRenderQueued=false;
 function getMechanismIndexes(){
  if(mechanismIndexes&&mechanismIndexes.package===dataPackage)return mechanismIndexes;
  const group=(rows,keyFn)=>{const m=new Map();(rows||[]).forEach(r=>{const k=keyFn(r);if(k===null||k===undefined)return;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;};
@@ -2865,7 +2865,10 @@ function renderAnalysis(){
  if(!current||!dataPackage){$('analysis').innerHTML='<div class="empty">等待英雄与数据库资料…</div>';return;}
  if(!extendedDataReady){
   $('analysis').innerHTML='<div class="loading">\u6b63\u5728\u52a0\u8f7d\u672c\u82f1\u96c4\u7684\u6d77\u514b\u65af\u4e0e\u88c5\u5907\u8054\u52a8\u8d44\u6599\u2026</div>';
-  loadExtendedDataPackage().then(()=>{if(current)renderAnalysis();}).catch(error=>{$('analysis').innerHTML='<div class="empty">\u8054\u52a8\u8d44\u6599\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u5237\u65b0\u91cd\u8bd5\u3002</div>';console.error(error);});
+  if(!extendedRenderQueued){
+   extendedRenderQueued=true;
+   loadExtendedDataPackage().then(()=>{extendedRenderQueued=false;if(current)renderAnalysis();}).catch(error=>{$('analysis').innerHTML='<div class="empty">\u8054\u52a8\u8d44\u6599\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u5237\u65b0\u91cd\u8bd5\u3002</div>';extendedRenderQueued=false;console.error(error);});
+  }
   return;
  }
  const guides=(dataPackage.builds||[]).filter(b=>b.champion_id===current.id);
