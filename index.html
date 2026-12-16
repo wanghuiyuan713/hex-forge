@@ -3757,5 +3757,11 @@ img.hf-icon-missing{width:40px;height:40px;padding:3px;object-fit:contain}
  .workflow-panel .hf-picker-search .btn{flex:none;white-space:nowrap;padding-left:9px;padding-right:9px}
  .workflow-panel #tierFilters{top:92px;min-height:40px;box-sizing:border-box}
 }
+/* Final mobile order override: interaction before analysis */
+@media(max-width:760px){
+ #buildPage .layout.v12-layout{display:flex!important;flex-direction:column!important}
+ #buildPage .layout.v12-layout>.v12-live{order:2!important;grid-row:2!important}
+ #buildPage .layout.v12-layout>div{order:1!important;grid-row:1!important}
+}
 </style>
 </body></html>
